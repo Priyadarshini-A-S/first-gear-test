@@ -1,0 +1,5 @@
+invoice_id,enrollment_id,invoice_number,issue_date,due_date,school_fee,government_fee,taxable_amount,gst_rate,gst_amount,total_amount,invoice_status
+2001,501,FG-2026-0001,2026-12-01,2026-12-15,7500.0,0.0,7500.0,0.0,0.0,7500.0,partially_paid
+2002,502,FG-2026-0002,2026-12-02,2026-12-16,10500.0,1200.0,10500.0,0.0,0.0,11700.0,paid
+2003,503,FG-2026-0003,2026-12-03,2026-12-17,3500.0,0.0,3500.0,0.0,0.0,3500.0,unpaid
+2004,504,FG-2026-0004,2026-12-05,2026-12-19,700.0,0.0,700.0,0.0,0.0,700.0,paid
