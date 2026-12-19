@@ -1,0 +1,6 @@
+expense_id,vehicle_id,expense_date,expense_type,description,amount,vendor_name,receipt_reference
+5001,301,2026-12-02,fuel,Petrol refill,2200.0,City Fuel Station,FUEL-301-1202
+5002,302,2026-12-04,maintenance,Periodic servicing,4800.0,Pune Auto Service,SRV-302-1204
+5003,303,2026-12-08,fuel,Petrol refill,1600.0,Highway Fuel Point,FUEL-303-1208
+5004,304,2026-12-10,repair,Battery replacement,3500.0,Metro Motors,REP-304-1210
+5005,305,2026-12-12,insurance,Annual insurance renewal,9200.0,Sample Insurance Co.,INS-305-1212

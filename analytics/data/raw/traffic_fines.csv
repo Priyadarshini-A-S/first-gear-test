@@ -1,0 +1,5 @@
+fine_id,vehicle_id,instructor_id,booking_id,fine_reference,violation_date,violation_type,fine_amount,payment_status,paid_at
+3001,301,201,701,MH-PN-2026-00081,2026-12-06 09:20:00+05:30,signal_violation,1000.0,unpaid,
+3002,302,202,702,MH-PN-2026-00082,2026-12-07 16:10:00+05:30,speed_limit,500.0,paid,2026-12-10 12:00:00+05:30
+3003,303,203,703,MH-PN-2026-00083,2026-12-09 08:45:00+05:30,no_parking,750.0,under_review,
+3004,301,201,704,MH-PN-2026-00084,2026-12-11 11:30:00+05:30,document_violation,500.0,paid,2026-12-12 10:15:00+05:30

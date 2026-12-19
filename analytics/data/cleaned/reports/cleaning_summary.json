@@ -1,0 +1,149 @@
+{
+  "datasets": {
+    "booking_actual_times": {
+      "input_rows": 500,
+      "cleaned_rows": 500,
+      "rejected_rows": 0,
+      "duplicate_rows": 0
+    },
+    "bookings": {
+      "input_rows": 500,
+      "cleaned_rows": 500,
+      "rejected_rows": 0,
+      "duplicate_rows": 0
+    },
+    "courses": {
+      "input_rows": 4,
+      "cleaned_rows": 4,
+      "rejected_rows": 0,
+      "duplicate_rows": 0
+    },
+    "documents": {
+      "input_rows": 5,
+      "cleaned_rows": 5,
+      "rejected_rows": 0,
+      "duplicate_rows": 0
+    },
+    "enquiries": {
+      "input_rows": 160,
+      "cleaned_rows": 160,
+      "rejected_rows": 0,
+      "duplicate_rows": 0
+    },
+    "enrollments": {
+      "input_rows": 120,
+      "cleaned_rows": 120,
+      "rejected_rows": 0,
+      "duplicate_rows": 0
+    },
+    "instructor_analytics_profile": {
+      "input_rows": 10,
+      "cleaned_rows": 10,
+      "rejected_rows": 0,
+      "duplicate_rows": 0
+    },
+    "instructor_attendance": {
+      "input_rows": 300,
+      "cleaned_rows": 300,
+      "rejected_rows": 0,
+      "duplicate_rows": 0
+    },
+    "instructors": {
+      "input_rows": 10,
+      "cleaned_rows": 10,
+      "rejected_rows": 0,
+      "duplicate_rows": 0
+    },
+    "invoices": {
+      "input_rows": 4,
+      "cleaned_rows": 4,
+      "rejected_rows": 0,
+      "duplicate_rows": 0
+    },
+    "learner_feedback": {
+      "input_rows": 276,
+      "cleaned_rows": 276,
+      "rejected_rows": 0,
+      "duplicate_rows": 0
+    },
+    "learners": {
+      "input_rows": 120,
+      "cleaned_rows": 120,
+      "rejected_rows": 0,
+      "duplicate_rows": 0
+    },
+    "lesson_records": {
+      "input_rows": 276,
+      "cleaned_rows": 276,
+      "rejected_rows": 0,
+      "duplicate_rows": 0
+    },
+    "licences": {
+      "input_rows": 90,
+      "cleaned_rows": 90,
+      "rejected_rows": 0,
+      "duplicate_rows": 0
+    },
+    "maintenance": {
+      "input_rows": 55,
+      "cleaned_rows": 55,
+      "rejected_rows": 0,
+      "duplicate_rows": 0
+    },
+    "payments": {
+      "input_rows": 186,
+      "cleaned_rows": 186,
+      "rejected_rows": 0,
+      "duplicate_rows": 0
+    },
+    "payroll": {
+      "input_rows": 4,
+      "cleaned_rows": 3,
+      "rejected_rows": 1,
+      "duplicate_rows": 0
+    },
+    "roles": {
+      "input_rows": 6,
+      "cleaned_rows": 6,
+      "rejected_rows": 0,
+      "duplicate_rows": 0
+    },
+    "test_results": {
+      "input_rows": 4,
+      "cleaned_rows": 4,
+      "rejected_rows": 0,
+      "duplicate_rows": 0
+    },
+    "traffic_fines": {
+      "input_rows": 4,
+      "cleaned_rows": 4,
+      "rejected_rows": 0,
+      "duplicate_rows": 0
+    },
+    "users": {
+      "input_rows": 135,
+      "cleaned_rows": 135,
+      "rejected_rows": 0,
+      "duplicate_rows": 0
+    },
+    "vehicle_expenses": {
+      "input_rows": 5,
+      "cleaned_rows": 5,
+      "rejected_rows": 0,
+      "duplicate_rows": 0
+    },
+    "vehicles": {
+      "input_rows": 18,
+      "cleaned_rows": 18,
+      "rejected_rows": 0,
+      "duplicate_rows": 0
+    }
+  },
+  "load_errors": [],
+  "methodology": {
+    "completeness_pct": "Non-missing source cells divided by all source cells. Optional missing values affect completeness only.",
+    "validity_pct": "Accepted rows divided by source rows after parsing, domain rules, enforced foreign keys, and conflict checks.",
+    "uniqueness_pct": "Distinct, non-missing values in the configured candidate primary key divided by source rows.",
+    "referential_integrity_pct": "Matched non-missing references divided by all rows evaluated for verified relationships; unverified candidates are excluded."
+  }
+}

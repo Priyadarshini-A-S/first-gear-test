@@ -1,0 +1,5 @@
+test_result_id,learner_id,licence_id,test_date,test_type,attempt_number,result,failure_reason,rto_location,next_test_date
+6001,101,801,2026-12-12T00:00:00,DRIVING_TEST,1,FAILED,Reverse parking,Pune RTO,2026-12-28T00:00:00
+6002,102,802,2026-12-13T00:00:00,LEARNER_LICENCE_TEST,1,PASSED,,Pune RTO,
+6003,103,803,2026-12-14T00:00:00,DRIVING_TEST,1,PASSED,,Pimpri-Chinchwad RTO,
+6004,104,804,2026-12-16T00:00:00,DRIVING_TEST,2,FAILED,Hill start control,Pune RTO,2026-12-30T00:00:00

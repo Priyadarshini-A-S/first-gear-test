@@ -1,0 +1,236 @@
+classDiagram
+    %% =========================================================
+    %% FirstGear - Driving School Management ERP (UML Class Diagram)
+    %% =========================================================
+
+    class Role {
+        +UUID roleId
+        +String roleName
+        +String description
+        +Boolean isActive
+    }
+
+    class User {
+        +UUID userId
+        +String fullName
+        +String email
+        +String passwordHash
+        +String phoneNumber
+        +String accountStatus
+    }
+
+    class Learner {
+        +UUID learnerId
+        +Date dateOfBirth
+        +String address
+        +String guardianName
+        +String guardianPhone
+    }
+
+    class Instructor {
+        +UUID instructorId
+        +String gender
+        +String qualification
+        +String employmentStatus
+    }
+
+    class InstructorAnalyticsProfile {
+        +UUID instructorId
+        +Decimal monthlySalary
+        +Decimal experienceYears
+        +String employmentStatus
+        +Integer weeklyWorkingHours
+        +Date joiningDate
+    }
+
+    class InstructorAttendance {
+        +UUID attendanceId
+        +Date attendanceDate
+        +String attendanceStatus
+        +Time checkInTime
+        +Time checkOutTime
+    }
+
+    class Payroll {
+        +UUID payrollId
+        +Date payPeriodStart
+        +Date payPeriodEnd
+        +Decimal regularHours
+        +Decimal overtimeHours
+        +Decimal grossAmount
+        +Decimal netAmount
+        +String paymentStatus
+    }
+
+    class Course {
+        +UUID courseId
+        +String courseName
+        +Decimal coursePrice
+        +String vehicleType
+        +Integer totalLessons
+        +Integer lessonDurationMinutes
+    }
+
+    class Enquiry {
+        +UUID enquiryId
+        +String name
+        +String phone
+        +String enquirySource
+        +String enquiryStatus
+    }
+
+    class Enrollment {
+        +UUID enrollmentId
+        +Date enrollmentDate
+        +Integer totalLessons
+        +Integer completedLessons
+        +Decimal agreedPrice
+        +String enrollmentStatus
+    }
+
+    class Vehicle {
+        +UUID vehicleId
+        +String registrationNumber
+        +String vehicleType
+        +String model
+        +String vehicleStatus
+        +Date insuranceExpiry
+    }
+
+    class Booking {
+        +UUID bookingId
+        +DateTime startTime
+        +DateTime endTime
+        +String bookingStatus
+    }
+
+    class BookingActualTime {
+        +UUID bookingId
+        +DateTime actualStartTime
+        +DateTime actualEndTime
+        +Integer actualDurationMinutes
+        +Boolean instructorAttended
+    }
+
+    class LessonRecord {
+        +UUID lessonRecordId
+        +String topicsCovered
+        +JSON skillScores
+        +String remarks
+        +Short rating
+    }
+
+    class LearnerFeedback {
+        +UUID feedbackId
+        +Short rating
+        +String feedbackComment
+        +DateTime submittedAt
+    }
+
+    class Payment {
+        +UUID paymentId
+        +Decimal amount
+        +String paymentMethod
+        +String paymentStatus
+        +String transactionReference
+    }
+
+    class Invoice {
+        +UUID invoiceId
+        +String invoiceNumber
+        +Decimal schoolFee
+        +Decimal governmentFee
+        +Decimal gstAmount
+        +Decimal totalAmount
+        +String invoiceStatus
+    }
+
+    class Document {
+        +UUID documentId
+        +String documentType
+        +String fileName
+        +String fileUrl
+        +String verificationStatus
+    }
+
+    class Licence {
+        +UUID licenceId
+        +String licenceNumber
+        +Date issueDate
+        +Date expiryDate
+        +String licenceStatus
+    }
+
+    class TestResult {
+        +UUID testResultId
+        +Date testDate
+        +String testType
+        +Integer attemptNumber
+        +String result
+    }
+
+    class Maintenance {
+        +UUID maintenanceId
+        +String description
+        +Decimal cost
+        +Date serviceDate
+        +String maintenanceStatus
+    }
+
+    class VehicleExpense {
+        +UUID expenseId
+        +Date expenseDate
+        +String expenseType
+        +Decimal amount
+        +String vendorName
+    }
+
+    class TrafficFine {
+        +UUID fineId
+        +String fineReference
+        +Date violationDate
+        +String violationType
+        +Decimal fineAmount
+        +String paymentStatus
+    }
+
+    Role "1" --> "0..*" User : grants
+    User "1" --> "0..1" Learner : has
+    User "1" --> "0..1" Instructor : has
+    User "1" --> "0..*" Document : verifies
+
+    Course "1" --> "0..*" Enquiry : targets
+    Course "1" --> "0..*" Enrollment : includes
+    Learner "1" --> "0..*" Enrollment : enrolls
+
+    Learner "1" --> "0..*" Booking : schedules
+    Instructor "1" --> "0..*" Booking : conducts
+    Vehicle "1" --> "0..*" Booking : used in
+
+    Booking "1" --> "0..1" BookingActualTime : records
+    Booking "1" --> "0..1" LessonRecord : completes
+    Instructor "1" --> "0..*" LessonRecord : authors
+
+    LessonRecord "1" --> "0..*" LearnerFeedback : receives
+    Booking "1" --> "0..*" LearnerFeedback : references
+    Learner "1" --> "0..*" LearnerFeedback : submits
+    Instructor "1" --> "0..*" LearnerFeedback : rated in
+
+    Instructor "1" --> "0..1" InstructorAnalyticsProfile : has
+    Instructor "1" --> "0..*" InstructorAttendance : logs
+    Instructor "1" --> "0..*" Payroll : receives
+
+    Learner "1" --> "0..*" Document : submits
+    Learner "1" --> "0..*" Licence : holds
+    Learner "1" --> "0..*" TestResult : takes
+    Licence "0..1" --> "0..*" TestResult : tracks
+
+    Vehicle "1" --> "0..*" Maintenance : undergoes
+    Vehicle "1" --> "0..*" VehicleExpense : incurs
+    Vehicle "1" --> "0..*" TrafficFine : receives
+    Instructor "1" --> "0..*" TrafficFine : assigned
+    Booking "0..1" --> "0..*" TrafficFine : during
+
+    Learner "1" --> "0..*" Payment : pays
+    Enrollment "1" --> "0..*" Payment : settles
+    Enrollment "1" --> "0..*" Invoice : generates

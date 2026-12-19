@@ -1,0 +1,3742 @@
+{
+  "datasets": {
+    "booking_actual_times": {
+      "dataset": "booking_actual_times",
+      "row_count": 500,
+      "column_count": 5,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "booking_id"
+      ],
+      "column_names": [
+        "booking_id",
+        "actual_start_at",
+        "actual_end_at",
+        "actual_duration_minutes",
+        "instructor_attended"
+      ],
+      "columns": [
+        {
+          "name": "booking_id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 500,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "actual_start_at",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 490,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "actual_end_at",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 493,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "actual_duration_minutes",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 9,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "25",
+            "30",
+            "35",
+            "40",
+            "45",
+            "50",
+            "55",
+            "60",
+            "65"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "instructor_attended",
+          "source_dtype": "string",
+          "inferred_value_type": "boolean",
+          "missing_count": 0,
+          "distinct_non_missing": 2,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "False",
+            "True"
+          ],
+          "categorical_values_redacted": false
+        }
+      ]
+    },
+    "bookings": {
+      "dataset": "bookings",
+      "row_count": 500,
+      "column_count": 7,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "id"
+      ],
+      "column_names": [
+        "id",
+        "learner_id",
+        "instructor_id",
+        "vehicle_id",
+        "start_at",
+        "end_at",
+        "status"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 500,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "learner_id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 118,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "instructor_id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 9,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "3136d434-d4d7-486f-afc4-ba88035295a2",
+            "46f0b785-dd37-437e-9f1b-44288c80d126",
+            "5ed452ef-9271-4f53-9108-4b8cbf510dfa",
+            "67490f8d-37a1-4db5-b133-7bc227f1f9bc",
+            "a67c2752-9c9f-4660-91c3-e0117973683c",
+            "c266ce1f-0a97-413c-b69b-5b9875bb4368",
+            "c8bdf4ba-5e59-40db-8b15-322b63542f48",
+            "cd2addfd-3849-4aca-af57-bcbc823eb6cc",
+            "ee9bb174-2d56-4ea6-b6c8-0949f081d73a"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "vehicle_id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 16,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "0b979f9f-a8d7-4df5-9c2c-9aaf576366ed",
+            "0cea8333-111a-4086-9cc8-8538df3ffaab",
+            "2b6d122e-b395-48ab-b0d6-5889f644b95f",
+            "64d6b8b6-218b-4dab-9f3a-0a60d25c3f6f",
+            "6ee90a4f-0a65-46af-90e8-c8d8fbe6e7c4",
+            "81a75b16-c489-4814-a1f6-237b383d4064",
+            "8205933d-bde2-4bbf-830f-085e9ce6685e",
+            "92276fc9-fc15-485a-be59-0f68a98bbab9",
+            "b4a5ff71-4379-4b6e-b99b-70c30d6d52ac",
+            "ce7ab66e-b149-40cb-b6f0-3faa882c2867",
+            "daaf33ea-e797-4e67-a01e-e2b90da05174",
+            "e35c5960-7a10-41a4-b2b6-d9de10234120",
+            "f06927fe-79f4-43af-9d18-6f0e230772cf",
+            "f9c5fbe9-e037-4a80-a7ae-8c8e9f5ee0b9",
+            "fe51bc49-03b8-4197-86c2-691e4edeef92",
+            "ff3967f6-f8a6-4cdf-9550-201902bb23b6"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "start_at",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 473,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "end_at",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 476,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "status",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "CANCELLED_EARLY",
+            "CANCELLED_LATE",
+            "COMPLETED",
+            "SCHEDULED"
+          ],
+          "categorical_values_redacted": false
+        }
+      ]
+    },
+    "courses": {
+      "dataset": "courses",
+      "row_count": 4,
+      "column_count": 6,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "id"
+      ],
+      "column_names": [
+        "id",
+        "name",
+        "price",
+        "vehicle_type",
+        "total_lessons",
+        "lesson_duration"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "24f9ee99-e3f8-4910-9729-095d69c591d4",
+            "590eba4f-a3ce-4732-9aef-10155b9f21cf",
+            "7b004bb7-c26e-4fba-80b7-94e556cc0fe1",
+            "9ca3c74d-0be2-4e64-a94d-c81acb2c967c"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "name",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": true
+        },
+        {
+          "name": "price",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "10500",
+            "3500",
+            "700",
+            "7500"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "vehicle_type",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 2,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "CAR",
+            "TWO_WHEELER"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "total_lessons",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 3,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "1",
+            "10",
+            "20"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "lesson_duration",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 3,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "30",
+            "45",
+            "60"
+          ],
+          "categorical_values_redacted": false
+        }
+      ]
+    },
+    "documents": {
+      "dataset": "documents",
+      "row_count": 5,
+      "column_count": 9,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "document_id"
+      ],
+      "column_names": [
+        "document_id",
+        "learner_id",
+        "document_type",
+        "file_name",
+        "file_url",
+        "uploaded_at",
+        "verification_status",
+        "verified_by_user_id",
+        "expiry_date"
+      ],
+      "columns": [
+        {
+          "name": "document_id",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 5,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "1001",
+            "1002",
+            "1003",
+            "1004",
+            "1005"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "learner_id",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "101",
+            "102",
+            "103",
+            "104"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "document_type",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "address_proof",
+            "identity_proof",
+            "learner_licence",
+            "photograph"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "file_name",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 5,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "arun_aadhaar_sample.pdf",
+            "arun_address_sample.pdf",
+            "divya_ll_sample.pdf",
+            "karthik_id_sample.pdf",
+            "meena_photo_sample.jpg"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "file_url",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 5,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": true
+        },
+        {
+          "name": "uploaded_at",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 5,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": [
+            "2026-12-01 09:15:00+05:30",
+            "2026-12-01 09:18:00+05:30",
+            "2026-12-02 11:05:00+05:30",
+            "2026-12-03 10:20:00+05:30",
+            "2026-12-04 14:30:00+05:30"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "verification_status",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 3,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "pending",
+            "rejected",
+            "verified"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "verified_by_user_id",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 1,
+          "distinct_non_missing": 1,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "2"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "expiry_date",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 4,
+          "distinct_non_missing": 1,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": [
+            "2027-06-04"
+          ],
+          "categorical_values_redacted": false
+        }
+      ]
+    },
+    "enquiries": {
+      "dataset": "enquiries",
+      "row_count": 160,
+      "column_count": 6,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "id"
+      ],
+      "column_names": [
+        "id",
+        "name",
+        "phone",
+        "course_id",
+        "source",
+        "status"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 160,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "name",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 160,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": true
+        },
+        {
+          "name": "phone",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 160,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": true
+        },
+        {
+          "name": "course_id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "24f9ee99-e3f8-4910-9729-095d69c591d4",
+            "590eba4f-a3ce-4732-9aef-10155b9f21cf",
+            "7b004bb7-c26e-4fba-80b7-94e556cc0fe1",
+            "9ca3c74d-0be2-4e64-a94d-c81acb2c967c"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "source",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 5,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "CALL",
+            "REFERRAL",
+            "WALK_IN",
+            "WEBSITE",
+            "WHATSAPP"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "status",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 5,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "CONTACTED",
+            "CONVERTED",
+            "LOST",
+            "NEW",
+            "TRIAL_BOOKED"
+          ],
+          "categorical_values_redacted": false
+        }
+      ]
+    },
+    "enrollments": {
+      "dataset": "enrollments",
+      "row_count": 120,
+      "column_count": 8,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "id",
+        "learner_id"
+      ],
+      "column_names": [
+        "id",
+        "learner_id",
+        "course_id",
+        "enrolled_at",
+        "total_lessons",
+        "completed_lessons",
+        "agreed_price",
+        "status"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 120,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "learner_id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 120,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "course_id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "24f9ee99-e3f8-4910-9729-095d69c591d4",
+            "590eba4f-a3ce-4732-9aef-10155b9f21cf",
+            "7b004bb7-c26e-4fba-80b7-94e556cc0fe1",
+            "9ca3c74d-0be2-4e64-a94d-c81acb2c967c"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "enrolled_at",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 83,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "total_lessons",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 3,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "1",
+            "10",
+            "20"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "completed_lessons",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 21,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "0",
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "2",
+            "20",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "agreed_price",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "10500",
+            "3500",
+            "700",
+            "7500"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "status",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 3,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "ACTIVE",
+            "COMPLETED",
+            "PAUSED"
+          ],
+          "categorical_values_redacted": false
+        }
+      ]
+    },
+    "instructor_analytics_profile": {
+      "dataset": "instructor_analytics_profile",
+      "row_count": 10,
+      "column_count": 6,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "instructor_id"
+      ],
+      "column_names": [
+        "instructor_id",
+        "monthly_salary",
+        "experience_years",
+        "employment_status",
+        "weekly_working_hours",
+        "joined_date"
+      ],
+      "columns": [
+        {
+          "name": "instructor_id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 10,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "3136d434-d4d7-486f-afc4-ba88035295a2",
+            "46f0b785-dd37-437e-9f1b-44288c80d126",
+            "504c7192-15b0-4299-8529-f7dcc5b913ef",
+            "5ed452ef-9271-4f53-9108-4b8cbf510dfa",
+            "67490f8d-37a1-4db5-b133-7bc227f1f9bc",
+            "a67c2752-9c9f-4660-91c3-e0117973683c",
+            "c266ce1f-0a97-413c-b69b-5b9875bb4368",
+            "c8bdf4ba-5e59-40db-8b15-322b63542f48",
+            "cd2addfd-3849-4aca-af57-bcbc823eb6cc",
+            "ee9bb174-2d56-4ea6-b6c8-0949f081d73a"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "monthly_salary",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 6,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "18000",
+            "20000",
+            "22000",
+            "24000",
+            "26000",
+            "30000"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "experience_years",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 7,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "1",
+            "10",
+            "12",
+            "3",
+            "4",
+            "5",
+            "8"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "employment_status",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 2,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "ACTIVE",
+            "ON_LEAVE"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "weekly_working_hours",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 5,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "30",
+            "35",
+            "40",
+            "42",
+            "45"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "joined_date",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 10,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": [
+            "2022-08-09",
+            "2022-08-11",
+            "2023-01-01",
+            "2023-03-04",
+            "2023-06-09",
+            "2024-08-22",
+            "2024-09-16",
+            "2024-12-01",
+            "2025-05-19",
+            "2025-09-24"
+          ],
+          "categorical_values_redacted": false
+        }
+      ]
+    },
+    "instructor_attendance": {
+      "dataset": "instructor_attendance",
+      "row_count": 300,
+      "column_count": 6,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "id"
+      ],
+      "column_names": [
+        "id",
+        "instructor_id",
+        "attendance_date",
+        "status",
+        "check_in",
+        "check_out"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 300,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "instructor_id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 10,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "3136d434-d4d7-486f-afc4-ba88035295a2",
+            "46f0b785-dd37-437e-9f1b-44288c80d126",
+            "504c7192-15b0-4299-8529-f7dcc5b913ef",
+            "5ed452ef-9271-4f53-9108-4b8cbf510dfa",
+            "67490f8d-37a1-4db5-b133-7bc227f1f9bc",
+            "a67c2752-9c9f-4660-91c3-e0117973683c",
+            "c266ce1f-0a97-413c-b69b-5b9875bb4368",
+            "c8bdf4ba-5e59-40db-8b15-322b63542f48",
+            "cd2addfd-3849-4aca-af57-bcbc823eb6cc",
+            "ee9bb174-2d56-4ea6-b6c8-0949f081d73a"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "attendance_date",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 30,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": [
+            "2026-11-01",
+            "2026-11-02",
+            "2026-11-03",
+            "2026-11-04",
+            "2026-11-05",
+            "2026-11-06",
+            "2026-11-07",
+            "2026-11-08",
+            "2026-11-09",
+            "2026-11-10",
+            "2026-11-11",
+            "2026-11-12",
+            "2026-11-13",
+            "2026-11-14",
+            "2026-11-15",
+            "2026-11-16",
+            "2026-11-17",
+            "2026-11-18",
+            "2026-11-19",
+            "2026-11-20",
+            "2026-11-21",
+            "2026-11-22",
+            "2026-11-23",
+            "2026-11-24",
+            "2026-11-25",
+            "2026-11-26",
+            "2026-11-27",
+            "2026-11-28",
+            "2026-11-29",
+            "2026-11-30"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "status",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "ABSENT",
+            "HALF_DAY",
+            "LEAVE",
+            "PRESENT"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "check_in",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 24,
+          "distinct_non_missing": 16,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": [
+            "05:00:00",
+            "05:15:00",
+            "05:30:00",
+            "05:45:00",
+            "06:00:00",
+            "06:15:00",
+            "06:30:00",
+            "06:45:00",
+            "07:00:00",
+            "07:15:00",
+            "07:30:00",
+            "07:45:00",
+            "08:00:00",
+            "08:15:00",
+            "08:30:00",
+            "08:45:00"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "check_out",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 24,
+          "distinct_non_missing": 32,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        }
+      ]
+    },
+    "instructors": {
+      "dataset": "instructors",
+      "row_count": 10,
+      "column_count": 5,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "id",
+        "user_id"
+      ],
+      "column_names": [
+        "id",
+        "user_id",
+        "gender",
+        "qualification",
+        "status"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 10,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "3136d434-d4d7-486f-afc4-ba88035295a2",
+            "46f0b785-dd37-437e-9f1b-44288c80d126",
+            "504c7192-15b0-4299-8529-f7dcc5b913ef",
+            "5ed452ef-9271-4f53-9108-4b8cbf510dfa",
+            "67490f8d-37a1-4db5-b133-7bc227f1f9bc",
+            "a67c2752-9c9f-4660-91c3-e0117973683c",
+            "c266ce1f-0a97-413c-b69b-5b9875bb4368",
+            "c8bdf4ba-5e59-40db-8b15-322b63542f48",
+            "cd2addfd-3849-4aca-af57-bcbc823eb6cc",
+            "ee9bb174-2d56-4ea6-b6c8-0949f081d73a"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "user_id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 10,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "11aa7ba6-803f-4451-b6dc-70a9deae5f92",
+            "1a7d2393-195a-4689-9bd4-ce79f6a82345",
+            "215be2b7-c334-4ccc-acd7-fbbbb40dc7b4",
+            "3662494d-18c8-41e4-a46a-230d056fb2f2",
+            "4acef2b2-d402-4401-8b19-102e1d3c6f8d",
+            "78708ad1-e406-4528-b65a-fcca835aa9ac",
+            "8140ad5f-396a-4b66-b43e-5a6ddfab12e0",
+            "d11932de-d552-4f42-a48c-94098ce7938e",
+            "d148d0f2-9fba-48b3-8ece-ec6a4d95b902",
+            "f5c4ed5e-3f1a-4291-8557-705dc91e1554"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "gender",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 2,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "FEMALE",
+            "MALE"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "qualification",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 3,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "LMV",
+            "LMV,MCWG",
+            "MCWG"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "status",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 2,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "ACTIVE",
+            "ON_LEAVE"
+          ],
+          "categorical_values_redacted": false
+        }
+      ]
+    },
+    "invoices": {
+      "dataset": "invoices",
+      "row_count": 4,
+      "column_count": 12,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "invoice_id",
+        "enrollment_id"
+      ],
+      "column_names": [
+        "invoice_id",
+        "enrollment_id",
+        "invoice_number",
+        "issue_date",
+        "due_date",
+        "school_fee",
+        "government_fee",
+        "taxable_amount",
+        "gst_rate",
+        "gst_amount",
+        "total_amount",
+        "invoice_status"
+      ],
+      "columns": [
+        {
+          "name": "invoice_id",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": [
+            "2001",
+            "2002",
+            "2003",
+            "2004"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "enrollment_id",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "501",
+            "502",
+            "503",
+            "504"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "invoice_number",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "FG-2026-0001",
+            "FG-2026-0002",
+            "FG-2026-0003",
+            "FG-2026-0004"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "issue_date",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": [
+            "2026-12-01",
+            "2026-12-02",
+            "2026-12-03",
+            "2026-12-05"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "due_date",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": [
+            "2026-12-15",
+            "2026-12-16",
+            "2026-12-17",
+            "2026-12-19"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "school_fee",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "10500.0",
+            "3500.0",
+            "700.0",
+            "7500.0"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "government_fee",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 2,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "0.0",
+            "1200.0"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "taxable_amount",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "10500.0",
+            "3500.0",
+            "700.0",
+            "7500.0"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "gst_rate",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 1,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "0.0"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "gst_amount",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 1,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "0.0"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "total_amount",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "11700.0",
+            "3500.0",
+            "700.0",
+            "7500.0"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "invoice_status",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 3,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "paid",
+            "partially_paid",
+            "unpaid"
+          ],
+          "categorical_values_redacted": false
+        }
+      ]
+    },
+    "learner_feedback": {
+      "dataset": "learner_feedback",
+      "row_count": 276,
+      "column_count": 8,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "id",
+        "lesson_record_id",
+        "booking_id"
+      ],
+      "column_names": [
+        "id",
+        "lesson_record_id",
+        "booking_id",
+        "learner_id",
+        "instructor_id",
+        "rating",
+        "feedback_comment",
+        "submitted_at"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 276,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "lesson_record_id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 276,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "booking_id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 276,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "learner_id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 112,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "instructor_id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 9,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "3136d434-d4d7-486f-afc4-ba88035295a2",
+            "46f0b785-dd37-437e-9f1b-44288c80d126",
+            "5ed452ef-9271-4f53-9108-4b8cbf510dfa",
+            "67490f8d-37a1-4db5-b133-7bc227f1f9bc",
+            "a67c2752-9c9f-4660-91c3-e0117973683c",
+            "c266ce1f-0a97-413c-b69b-5b9875bb4368",
+            "c8bdf4ba-5e59-40db-8b15-322b63542f48",
+            "cd2addfd-3849-4aca-af57-bcbc823eb6cc",
+            "ee9bb174-2d56-4ea6-b6c8-0949f081d73a"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "rating",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 5,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "feedback_comment",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 6,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": true
+        },
+        {
+          "name": "submitted_at",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 270,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        }
+      ]
+    },
+    "learners": {
+      "dataset": "learners",
+      "row_count": 120,
+      "column_count": 6,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "id",
+        "user_id"
+      ],
+      "column_names": [
+        "id",
+        "user_id",
+        "dob",
+        "address",
+        "guardian_name",
+        "guardian_phone"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 120,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "user_id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 120,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "dob",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 120,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "address",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 8,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": true
+        },
+        {
+          "name": "guardian_name",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 96,
+          "distinct_non_missing": 24,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": true
+        },
+        {
+          "name": "guardian_phone",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 96,
+          "distinct_non_missing": 24,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": true
+        }
+      ]
+    },
+    "lesson_records": {
+      "dataset": "lesson_records",
+      "row_count": 276,
+      "column_count": 7,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "id",
+        "booking_id"
+      ],
+      "column_names": [
+        "id",
+        "booking_id",
+        "instructor_id",
+        "topics",
+        "skill_scores",
+        "remarks",
+        "rating"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 276,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "booking_id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 276,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "instructor_id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 9,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "3136d434-d4d7-486f-afc4-ba88035295a2",
+            "46f0b785-dd37-437e-9f1b-44288c80d126",
+            "5ed452ef-9271-4f53-9108-4b8cbf510dfa",
+            "67490f8d-37a1-4db5-b133-7bc227f1f9bc",
+            "a67c2752-9c9f-4660-91c3-e0117973683c",
+            "c266ce1f-0a97-413c-b69b-5b9875bb4368",
+            "c8bdf4ba-5e59-40db-8b15-322b63542f48",
+            "cd2addfd-3849-4aca-af57-bcbc823eb6cc",
+            "ee9bb174-2d56-4ea6-b6c8-0949f081d73a"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "topics",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 193,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "skill_scores",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 222,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "remarks",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 5,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "Confident session",
+            "Good progress",
+            "Needs more clutch practice",
+            "Ready to advance",
+            "Work on mirror checks"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "rating",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "categorical_values_redacted": false
+        }
+      ]
+    },
+    "licences": {
+      "dataset": "licences",
+      "row_count": 90,
+      "column_count": 7,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "id",
+        "learner_id"
+      ],
+      "column_names": [
+        "id",
+        "learner_id",
+        "licence_number",
+        "issue_date",
+        "expiry_date",
+        "test_date",
+        "test_result"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 90,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "learner_id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 90,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "licence_number",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 90,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "issue_date",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 83,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "expiry_date",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 83,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "test_date",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 79,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "test_result",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "FAIL",
+            "NOT_BOOKED",
+            "PASS",
+            "PENDING"
+          ],
+          "categorical_values_redacted": false
+        }
+      ]
+    },
+    "maintenance": {
+      "dataset": "maintenance",
+      "row_count": 55,
+      "column_count": 6,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "id"
+      ],
+      "column_names": [
+        "id",
+        "vehicle_id",
+        "description",
+        "cost",
+        "service_date",
+        "status"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 55,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "vehicle_id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 18,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "0b979f9f-a8d7-4df5-9c2c-9aaf576366ed",
+            "0cea8333-111a-4086-9cc8-8538df3ffaab",
+            "1b7452b2-2bc3-48b2-ac31-1ba38208297b",
+            "2b6d122e-b395-48ab-b0d6-5889f644b95f",
+            "64d6b8b6-218b-4dab-9f3a-0a60d25c3f6f",
+            "6ec614ae-fb4c-412e-80ef-d7070ab02e5b",
+            "6ee90a4f-0a65-46af-90e8-c8d8fbe6e7c4",
+            "81a75b16-c489-4814-a1f6-237b383d4064",
+            "8205933d-bde2-4bbf-830f-085e9ce6685e",
+            "92276fc9-fc15-485a-be59-0f68a98bbab9",
+            "b4a5ff71-4379-4b6e-b99b-70c30d6d52ac",
+            "ce7ab66e-b149-40cb-b6f0-3faa882c2867",
+            "daaf33ea-e797-4e67-a01e-e2b90da05174",
+            "e35c5960-7a10-41a4-b2b6-d9de10234120",
+            "f06927fe-79f4-43af-9d18-6f0e230772cf",
+            "f9c5fbe9-e037-4a80-a7ae-8c8e9f5ee0b9",
+            "fe51bc49-03b8-4197-86c2-691e4edeef92",
+            "ff3967f6-f8a6-4cdf-9550-201902bb23b6"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "description",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 6,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "Accident repair",
+            "Brake inspection",
+            "Engine check",
+            "Oil change",
+            "Periodic servicing",
+            "Tyre replacement"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "cost",
+          "source_dtype": "string",
+          "inferred_value_type": "number",
+          "missing_count": 0,
+          "distinct_non_missing": 55,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "service_date",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 52,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "status",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 3,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "COMPLETED",
+            "IN_PROGRESS",
+            "SCHEDULED"
+          ],
+          "categorical_values_redacted": false
+        }
+      ]
+    },
+    "payments": {
+      "dataset": "payments",
+      "row_count": 186,
+      "column_count": 7,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "id"
+      ],
+      "column_names": [
+        "id",
+        "learner_id",
+        "enrollment_id",
+        "amount",
+        "method",
+        "status",
+        "payment_date"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 186,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "learner_id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 120,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "enrollment_id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 120,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "amount",
+          "source_dtype": "string",
+          "inferred_value_type": "number",
+          "missing_count": 0,
+          "distinct_non_missing": 119,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "method",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 3,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "CARD",
+            "CASH",
+            "UPI"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "status",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 2,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "FAILED",
+            "SUCCESS"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "payment_date",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 109,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        }
+      ]
+    },
+    "payroll": {
+      "dataset": "payroll",
+      "row_count": 4,
+      "column_count": 14,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "payroll_id",
+        "instructor_id"
+      ],
+      "column_names": [
+        "payroll_id",
+        "instructor_id",
+        "pay_period_start",
+        "pay_period_end",
+        "regular_hours",
+        "overtime_hours",
+        "hourly_rate",
+        "overtime_rate",
+        "bonus_amount",
+        "deduction_amount",
+        "gross_amount",
+        "net_amount",
+        "payment_status",
+        "paid_date"
+      ],
+      "columns": [
+        {
+          "name": "payroll_id",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "4001",
+            "4002",
+            "4003",
+            "4004"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "instructor_id",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "201",
+            "202",
+            "203",
+            "204"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "pay_period_start",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 1,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": [
+            "2026-12-01"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "pay_period_end",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 1,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": [
+            "2026-12-15"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "regular_hours",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "48.0",
+            "55.0",
+            "60.0",
+            "62.0"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "overtime_hours",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "0.0",
+            "2.0",
+            "3.0",
+            "4.0"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "hourly_rate",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 3,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "200.0",
+            "210.0",
+            "220.0"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "overtime_rate",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 3,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "300.0",
+            "315.0",
+            "330.0"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "bonus_amount",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "0.0",
+            "250.0",
+            "300.0",
+            "500.0"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "deduction_amount",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 3,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "0.0",
+            "100.0",
+            "200.0"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "gross_amount",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "12760.0",
+            "13700.0",
+            "14125.0",
+            "9900.0"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "net_amount",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "12560.0",
+            "13700.0",
+            "14025.0",
+            "9900.0"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "payment_status",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 2,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "paid",
+            "pending"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "paid_date",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 2,
+          "distinct_non_missing": 1,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": [
+            "2026-12-17"
+          ],
+          "categorical_values_redacted": false
+        }
+      ]
+    },
+    "roles": {
+      "dataset": "roles",
+      "row_count": 6,
+      "column_count": 4,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "role_id"
+      ],
+      "column_names": [
+        "role_id",
+        "role_name",
+        "description",
+        "is_active"
+      ],
+      "columns": [
+        {
+          "name": "role_id",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 6,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "role_name",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 6,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "accountant",
+            "admin",
+            "instructor",
+            "learner",
+            "parent",
+            "receptionist"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "description",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 6,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "Book lessons and view own progress",
+            "Full system administration access",
+            "Manage enquiries, learners, enrolments and payments",
+            "Manage invoices, payments, expenses and payroll",
+            "View assigned lessons and update training records",
+            "View linked learner progress and payment status"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "is_active",
+          "source_dtype": "string",
+          "inferred_value_type": "boolean",
+          "missing_count": 0,
+          "distinct_non_missing": 1,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "True"
+          ],
+          "categorical_values_redacted": false
+        }
+      ]
+    },
+    "test_results": {
+      "dataset": "test_results",
+      "row_count": 4,
+      "column_count": 10,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "test_result_id",
+        "learner_id",
+        "licence_id"
+      ],
+      "column_names": [
+        "test_result_id",
+        "learner_id",
+        "licence_id",
+        "test_date",
+        "test_type",
+        "attempt_number",
+        "result",
+        "failure_reason",
+        "rto_location",
+        "next_test_date"
+      ],
+      "columns": [
+        {
+          "name": "test_result_id",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "6001",
+            "6002",
+            "6003",
+            "6004"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "learner_id",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "101",
+            "102",
+            "103",
+            "104"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "licence_id",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "801",
+            "802",
+            "803",
+            "804"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "test_date",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": [
+            "2026-12-12",
+            "2026-12-13",
+            "2026-12-14",
+            "2026-12-16"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "test_type",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 2,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "driving_test",
+            "learner_licence_test"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "attempt_number",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 2,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "1",
+            "2"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "result",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 2,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "failed",
+            "passed"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "failure_reason",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 2,
+          "distinct_non_missing": 2,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "Hill start control",
+            "Reverse parking"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "rto_location",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 2,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "Pimpri-Chinchwad RTO",
+            "Pune RTO"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "next_test_date",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 2,
+          "distinct_non_missing": 2,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": [
+            "2026-12-28",
+            "2026-12-30"
+          ],
+          "categorical_values_redacted": false
+        }
+      ]
+    },
+    "traffic_fines": {
+      "dataset": "traffic_fines",
+      "row_count": 4,
+      "column_count": 10,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "fine_id",
+        "booking_id"
+      ],
+      "column_names": [
+        "fine_id",
+        "vehicle_id",
+        "instructor_id",
+        "booking_id",
+        "fine_reference",
+        "violation_date",
+        "violation_type",
+        "fine_amount",
+        "payment_status",
+        "paid_at"
+      ],
+      "columns": [
+        {
+          "name": "fine_id",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "3001",
+            "3002",
+            "3003",
+            "3004"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "vehicle_id",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 3,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "301",
+            "302",
+            "303"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "instructor_id",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 3,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "201",
+            "202",
+            "203"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "booking_id",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "701",
+            "702",
+            "703",
+            "704"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "fine_reference",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "MH-PN-2026-00081",
+            "MH-PN-2026-00082",
+            "MH-PN-2026-00083",
+            "MH-PN-2026-00084"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "violation_date",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": [
+            "2026-12-06 09:20:00+05:30",
+            "2026-12-07 16:10:00+05:30",
+            "2026-12-09 08:45:00+05:30",
+            "2026-12-11 11:30:00+05:30"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "violation_type",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "document_violation",
+            "no_parking",
+            "signal_violation",
+            "speed_limit"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "fine_amount",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 3,
+          "unique_non_missing": false,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "1000.0",
+            "500.0",
+            "750.0"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "payment_status",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 3,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "paid",
+            "under_review",
+            "unpaid"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "paid_at",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 2,
+          "distinct_non_missing": 2,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": [
+            "2026-12-10 12:00:00+05:30",
+            "2026-12-12 10:15:00+05:30"
+          ],
+          "categorical_values_redacted": false
+        }
+      ]
+    },
+    "users": {
+      "dataset": "users",
+      "row_count": 135,
+      "column_count": 6,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "id"
+      ],
+      "column_names": [
+        "id",
+        "name",
+        "email",
+        "password_hash",
+        "role",
+        "phone"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 135,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "name",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 135,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": true
+        },
+        {
+          "name": "email",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 135,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": true
+        },
+        {
+          "name": "password_hash",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 1,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": true
+        },
+        {
+          "name": "role",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "ADMIN",
+            "INSTRUCTOR",
+            "LEARNER",
+            "STAFF"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "phone",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 135,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": null,
+          "categorical_values_redacted": true
+        }
+      ]
+    },
+    "vehicle_expenses": {
+      "dataset": "vehicle_expenses",
+      "row_count": 5,
+      "column_count": 8,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "expense_id",
+        "vehicle_id"
+      ],
+      "column_names": [
+        "expense_id",
+        "vehicle_id",
+        "expense_date",
+        "expense_type",
+        "description",
+        "amount",
+        "vendor_name",
+        "receipt_reference"
+      ],
+      "columns": [
+        {
+          "name": "expense_id",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 5,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "5001",
+            "5002",
+            "5003",
+            "5004",
+            "5005"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "vehicle_id",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 5,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "301",
+            "302",
+            "303",
+            "304",
+            "305"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "expense_date",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 5,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": [
+            "2026-12-02",
+            "2026-12-04",
+            "2026-12-08",
+            "2026-12-10",
+            "2026-12-12"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "expense_type",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "fuel",
+            "insurance",
+            "maintenance",
+            "repair"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "description",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 4,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "Annual insurance renewal",
+            "Battery replacement",
+            "Periodic servicing",
+            "Petrol refill"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "amount",
+          "source_dtype": "string",
+          "inferred_value_type": "integer",
+          "missing_count": 0,
+          "distinct_non_missing": 5,
+          "unique_non_missing": true,
+          "numeric_candidate": true,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "1600.0",
+            "2200.0",
+            "3500.0",
+            "4800.0",
+            "9200.0"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "vendor_name",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 5,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "City Fuel Station",
+            "Highway Fuel Point",
+            "Metro Motors",
+            "Pune Auto Service",
+            "Sample Insurance Co."
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "receipt_reference",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 5,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "FUEL-301-1202",
+            "FUEL-303-1208",
+            "INS-305-1212",
+            "REP-304-1210",
+            "SRV-302-1204"
+          ],
+          "categorical_values_redacted": false
+        }
+      ]
+    },
+    "vehicles": {
+      "dataset": "vehicles",
+      "row_count": 18,
+      "column_count": 6,
+      "duplicate_row_count": 0,
+      "candidate_primary_keys": [
+        "id"
+      ],
+      "column_names": [
+        "id",
+        "registration_number",
+        "vehicle_type",
+        "model",
+        "status",
+        "insurance_expiry"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 18,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "0b979f9f-a8d7-4df5-9c2c-9aaf576366ed",
+            "0cea8333-111a-4086-9cc8-8538df3ffaab",
+            "1b7452b2-2bc3-48b2-ac31-1ba38208297b",
+            "2b6d122e-b395-48ab-b0d6-5889f644b95f",
+            "64d6b8b6-218b-4dab-9f3a-0a60d25c3f6f",
+            "6ec614ae-fb4c-412e-80ef-d7070ab02e5b",
+            "6ee90a4f-0a65-46af-90e8-c8d8fbe6e7c4",
+            "81a75b16-c489-4814-a1f6-237b383d4064",
+            "8205933d-bde2-4bbf-830f-085e9ce6685e",
+            "92276fc9-fc15-485a-be59-0f68a98bbab9",
+            "b4a5ff71-4379-4b6e-b99b-70c30d6d52ac",
+            "ce7ab66e-b149-40cb-b6f0-3faa882c2867",
+            "daaf33ea-e797-4e67-a01e-e2b90da05174",
+            "e35c5960-7a10-41a4-b2b6-d9de10234120",
+            "f06927fe-79f4-43af-9d18-6f0e230772cf",
+            "f9c5fbe9-e037-4a80-a7ae-8c8e9f5ee0b9",
+            "fe51bc49-03b8-4197-86c2-691e4edeef92",
+            "ff3967f6-f8a6-4cdf-9550-201902bb23b6"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "registration_number",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 18,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "MH12A8096",
+            "MH12B9307",
+            "MH12C2676",
+            "MH12D3520",
+            "MH12E6306",
+            "MH12F3710",
+            "MH12G1209",
+            "MH12H8348",
+            "MH12I8085",
+            "MH12J1521",
+            "MH12K4749",
+            "MH12L2537",
+            "MH12M3808",
+            "MH12N1351",
+            "MH12O6578",
+            "MH12P2066",
+            "MH12Q6355",
+            "MH12R6238"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "vehicle_type",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 2,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "CAR",
+            "TWO_WHEELER"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "model",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 5,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "Honda Activa",
+            "Hyundai i10",
+            "Maruti Alto",
+            "Maruti Swift",
+            "TVS Jupiter"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "status",
+          "source_dtype": "string",
+          "inferred_value_type": "string",
+          "missing_count": 0,
+          "distinct_non_missing": 2,
+          "unique_non_missing": false,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": false,
+          "categorical_values": [
+            "IN_SERVICE",
+            "MAINTENANCE"
+          ],
+          "categorical_values_redacted": false
+        },
+        {
+          "name": "insurance_expiry",
+          "source_dtype": "string",
+          "inferred_value_type": "datetime",
+          "missing_count": 0,
+          "distinct_non_missing": 18,
+          "unique_non_missing": true,
+          "numeric_candidate": false,
+          "date_or_timestamp_candidate": true,
+          "categorical_values": [
+            "2027-02-13",
+            "2027-04-26",
+            "2027-05-21",
+            "2027-06-26",
+            "2027-07-05",
+            "2027-07-07",
+            "2027-07-18",
+            "2027-07-25",
+            "2027-08-07",
+            "2027-08-21",
+            "2027-08-26",
+            "2027-08-29",
+            "2027-10-30",
+            "2027-11-07",
+            "2027-11-18",
+            "2027-11-28",
+            "2027-12-02",
+            "2027-12-06"
+          ],
+          "categorical_values_redacted": false
+        }
+      ]
+    }
+  },
+  "relationships": {
+    "verified": [
+      {
+        "child_dataset": "booking_actual_times",
+        "child_column": "booking_id",
+        "parent_dataset": "bookings",
+        "parent_key": "id"
+      },
+      {
+        "child_dataset": "bookings",
+        "child_column": "learner_id",
+        "parent_dataset": "learners",
+        "parent_key": "id"
+      },
+      {
+        "child_dataset": "bookings",
+        "child_column": "instructor_id",
+        "parent_dataset": "instructors",
+        "parent_key": "id"
+      },
+      {
+        "child_dataset": "bookings",
+        "child_column": "vehicle_id",
+        "parent_dataset": "vehicles",
+        "parent_key": "id"
+      },
+      {
+        "child_dataset": "enquiries",
+        "child_column": "course_id",
+        "parent_dataset": "courses",
+        "parent_key": "id"
+      },
+      {
+        "child_dataset": "enrollments",
+        "child_column": "learner_id",
+        "parent_dataset": "learners",
+        "parent_key": "id"
+      },
+      {
+        "child_dataset": "enrollments",
+        "child_column": "course_id",
+        "parent_dataset": "courses",
+        "parent_key": "id"
+      },
+      {
+        "child_dataset": "instructor_analytics_profile",
+        "child_column": "instructor_id",
+        "parent_dataset": "instructors",
+        "parent_key": "id"
+      },
+      {
+        "child_dataset": "instructor_attendance",
+        "child_column": "instructor_id",
+        "parent_dataset": "instructors",
+        "parent_key": "id"
+      },
+      {
+        "child_dataset": "instructors",
+        "child_column": "user_id",
+        "parent_dataset": "users",
+        "parent_key": "id"
+      },
+      {
+        "child_dataset": "learner_feedback",
+        "child_column": "lesson_record_id",
+        "parent_dataset": "lesson_records",
+        "parent_key": "id"
+      },
+      {
+        "child_dataset": "learner_feedback",
+        "child_column": "booking_id",
+        "parent_dataset": "bookings",
+        "parent_key": "id"
+      },
+      {
+        "child_dataset": "learner_feedback",
+        "child_column": "learner_id",
+        "parent_dataset": "learners",
+        "parent_key": "id"
+      },
+      {
+        "child_dataset": "learner_feedback",
+        "child_column": "instructor_id",
+        "parent_dataset": "instructors",
+        "parent_key": "id"
+      },
+      {
+        "child_dataset": "learners",
+        "child_column": "user_id",
+        "parent_dataset": "users",
+        "parent_key": "id"
+      },
+      {
+        "child_dataset": "lesson_records",
+        "child_column": "booking_id",
+        "parent_dataset": "bookings",
+        "parent_key": "id"
+      },
+      {
+        "child_dataset": "lesson_records",
+        "child_column": "instructor_id",
+        "parent_dataset": "instructors",
+        "parent_key": "id"
+      },
+      {
+        "child_dataset": "licences",
+        "child_column": "learner_id",
+        "parent_dataset": "learners",
+        "parent_key": "id"
+      },
+      {
+        "child_dataset": "maintenance",
+        "child_column": "vehicle_id",
+        "parent_dataset": "vehicles",
+        "parent_key": "id"
+      },
+      {
+        "child_dataset": "payments",
+        "child_column": "learner_id",
+        "parent_dataset": "learners",
+        "parent_key": "id"
+      },
+      {
+        "child_dataset": "payments",
+        "child_column": "enrollment_id",
+        "parent_dataset": "enrollments",
+        "parent_key": "id"
+      }
+    ],
+    "inferred_candidates": [
+      {
+        "child_dataset": "booking_actual_times",
+        "child_column": "booking_id",
+        "parent_dataset": "bookings",
+        "parent_key": "id",
+        "status": "verified",
+        "tested_non_missing_values": 500,
+        "matched_values": 500,
+        "match_pct": 100.0,
+        "missing_values": 0,
+        "orphan_rows": 0
+      },
+      {
+        "child_dataset": "bookings",
+        "child_column": "learner_id",
+        "parent_dataset": "learners",
+        "parent_key": "id",
+        "status": "verified",
+        "tested_non_missing_values": 500,
+        "matched_values": 500,
+        "match_pct": 100.0,
+        "missing_values": 0,
+        "orphan_rows": 0
+      },
+      {
+        "child_dataset": "bookings",
+        "child_column": "instructor_id",
+        "parent_dataset": "instructors",
+        "parent_key": "id",
+        "status": "verified",
+        "tested_non_missing_values": 500,
+        "matched_values": 500,
+        "match_pct": 100.0,
+        "missing_values": 0,
+        "orphan_rows": 0
+      },
+      {
+        "child_dataset": "bookings",
+        "child_column": "vehicle_id",
+        "parent_dataset": "vehicles",
+        "parent_key": "id",
+        "status": "verified",
+        "tested_non_missing_values": 500,
+        "matched_values": 500,
+        "match_pct": 100.0,
+        "missing_values": 0,
+        "orphan_rows": 0
+      },
+      {
+        "child_dataset": "enquiries",
+        "child_column": "course_id",
+        "parent_dataset": "courses",
+        "parent_key": "id",
+        "status": "verified",
+        "tested_non_missing_values": 160,
+        "matched_values": 160,
+        "match_pct": 100.0,
+        "missing_values": 0,
+        "orphan_rows": 0
+      },
+      {
+        "child_dataset": "enrollments",
+        "child_column": "learner_id",
+        "parent_dataset": "learners",
+        "parent_key": "id",
+        "status": "verified",
+        "tested_non_missing_values": 120,
+        "matched_values": 120,
+        "match_pct": 100.0,
+        "missing_values": 0,
+        "orphan_rows": 0
+      },
+      {
+        "child_dataset": "enrollments",
+        "child_column": "course_id",
+        "parent_dataset": "courses",
+        "parent_key": "id",
+        "status": "verified",
+        "tested_non_missing_values": 120,
+        "matched_values": 120,
+        "match_pct": 100.0,
+        "missing_values": 0,
+        "orphan_rows": 0
+      },
+      {
+        "child_dataset": "instructor_analytics_profile",
+        "child_column": "instructor_id",
+        "parent_dataset": "instructors",
+        "parent_key": "id",
+        "status": "verified",
+        "tested_non_missing_values": 10,
+        "matched_values": 10,
+        "match_pct": 100.0,
+        "missing_values": 0,
+        "orphan_rows": 0
+      },
+      {
+        "child_dataset": "instructor_attendance",
+        "child_column": "instructor_id",
+        "parent_dataset": "instructors",
+        "parent_key": "id",
+        "status": "verified",
+        "tested_non_missing_values": 300,
+        "matched_values": 300,
+        "match_pct": 100.0,
+        "missing_values": 0,
+        "orphan_rows": 0
+      },
+      {
+        "child_dataset": "instructors",
+        "child_column": "user_id",
+        "parent_dataset": "users",
+        "parent_key": "id",
+        "status": "verified",
+        "tested_non_missing_values": 10,
+        "matched_values": 10,
+        "match_pct": 100.0,
+        "missing_values": 0,
+        "orphan_rows": 0
+      },
+      {
+        "child_dataset": "learner_feedback",
+        "child_column": "lesson_record_id",
+        "parent_dataset": "lesson_records",
+        "parent_key": "id",
+        "status": "verified",
+        "tested_non_missing_values": 276,
+        "matched_values": 276,
+        "match_pct": 100.0,
+        "missing_values": 0,
+        "orphan_rows": 0
+      },
+      {
+        "child_dataset": "learner_feedback",
+        "child_column": "booking_id",
+        "parent_dataset": "bookings",
+        "parent_key": "id",
+        "status": "verified",
+        "tested_non_missing_values": 276,
+        "matched_values": 276,
+        "match_pct": 100.0,
+        "missing_values": 0,
+        "orphan_rows": 0
+      },
+      {
+        "child_dataset": "learner_feedback",
+        "child_column": "learner_id",
+        "parent_dataset": "learners",
+        "parent_key": "id",
+        "status": "verified",
+        "tested_non_missing_values": 276,
+        "matched_values": 276,
+        "match_pct": 100.0,
+        "missing_values": 0,
+        "orphan_rows": 0
+      },
+      {
+        "child_dataset": "learner_feedback",
+        "child_column": "instructor_id",
+        "parent_dataset": "instructors",
+        "parent_key": "id",
+        "status": "verified",
+        "tested_non_missing_values": 276,
+        "matched_values": 276,
+        "match_pct": 100.0,
+        "missing_values": 0,
+        "orphan_rows": 0
+      },
+      {
+        "child_dataset": "learners",
+        "child_column": "user_id",
+        "parent_dataset": "users",
+        "parent_key": "id",
+        "status": "verified",
+        "tested_non_missing_values": 120,
+        "matched_values": 120,
+        "match_pct": 100.0,
+        "missing_values": 0,
+        "orphan_rows": 0
+      },
+      {
+        "child_dataset": "lesson_records",
+        "child_column": "booking_id",
+        "parent_dataset": "bookings",
+        "parent_key": "id",
+        "status": "verified",
+        "tested_non_missing_values": 276,
+        "matched_values": 276,
+        "match_pct": 100.0,
+        "missing_values": 0,
+        "orphan_rows": 0
+      },
+      {
+        "child_dataset": "lesson_records",
+        "child_column": "instructor_id",
+        "parent_dataset": "instructors",
+        "parent_key": "id",
+        "status": "verified",
+        "tested_non_missing_values": 276,
+        "matched_values": 276,
+        "match_pct": 100.0,
+        "missing_values": 0,
+        "orphan_rows": 0
+      },
+      {
+        "child_dataset": "licences",
+        "child_column": "learner_id",
+        "parent_dataset": "learners",
+        "parent_key": "id",
+        "status": "verified",
+        "tested_non_missing_values": 90,
+        "matched_values": 90,
+        "match_pct": 100.0,
+        "missing_values": 0,
+        "orphan_rows": 0
+      },
+      {
+        "child_dataset": "maintenance",
+        "child_column": "vehicle_id",
+        "parent_dataset": "vehicles",
+        "parent_key": "id",
+        "status": "verified",
+        "tested_non_missing_values": 55,
+        "matched_values": 55,
+        "match_pct": 100.0,
+        "missing_values": 0,
+        "orphan_rows": 0
+      },
+      {
+        "child_dataset": "payments",
+        "child_column": "learner_id",
+        "parent_dataset": "learners",
+        "parent_key": "id",
+        "status": "verified",
+        "tested_non_missing_values": 186,
+        "matched_values": 186,
+        "match_pct": 100.0,
+        "missing_values": 0,
+        "orphan_rows": 0
+      },
+      {
+        "child_dataset": "payments",
+        "child_column": "enrollment_id",
+        "parent_dataset": "enrollments",
+        "parent_key": "id",
+        "status": "verified",
+        "tested_non_missing_values": 186,
+        "matched_values": 186,
+        "match_pct": 100.0,
+        "missing_values": 0,
+        "orphan_rows": 0
+      },
+      {
+        "child_dataset": "documents",
+        "child_column": "learner_id",
+        "parent_dataset": "learners",
+        "parent_key": "id",
+        "status": "unverified_not_enforced",
+        "tested_non_missing_values": 5,
+        "matched_values": 0,
+        "match_pct": 0.0,
+        "missing_values": 0,
+        "orphan_rows": null
+      },
+      {
+        "child_dataset": "documents",
+        "child_column": "verified_by_user_id",
+        "parent_dataset": "users",
+        "parent_key": "id",
+        "status": "unverified_not_enforced",
+        "tested_non_missing_values": 4,
+        "matched_values": 0,
+        "match_pct": 0.0,
+        "missing_values": 1,
+        "orphan_rows": null
+      },
+      {
+        "child_dataset": "invoices",
+        "child_column": "enrollment_id",
+        "parent_dataset": "enrollments",
+        "parent_key": "id",
+        "status": "unverified_not_enforced",
+        "tested_non_missing_values": 4,
+        "matched_values": 0,
+        "match_pct": 0.0,
+        "missing_values": 0,
+        "orphan_rows": null
+      },
+      {
+        "child_dataset": "payroll",
+        "child_column": "instructor_id",
+        "parent_dataset": "instructors",
+        "parent_key": "id",
+        "status": "unverified_not_enforced",
+        "tested_non_missing_values": 3,
+        "matched_values": 0,
+        "match_pct": 0.0,
+        "missing_values": 0,
+        "orphan_rows": null
+      },
+      {
+        "child_dataset": "test_results",
+        "child_column": "learner_id",
+        "parent_dataset": "learners",
+        "parent_key": "id",
+        "status": "unverified_not_enforced",
+        "tested_non_missing_values": 4,
+        "matched_values": 0,
+        "match_pct": 0.0,
+        "missing_values": 0,
+        "orphan_rows": null
+      },
+      {
+        "child_dataset": "test_results",
+        "child_column": "licence_id",
+        "parent_dataset": "licences",
+        "parent_key": "id",
+        "status": "unverified_not_enforced",
+        "tested_non_missing_values": 4,
+        "matched_values": 0,
+        "match_pct": 0.0,
+        "missing_values": 0,
+        "orphan_rows": null
+      },
+      {
+        "child_dataset": "traffic_fines",
+        "child_column": "vehicle_id",
+        "parent_dataset": "vehicles",
+        "parent_key": "id",
+        "status": "unverified_not_enforced",
+        "tested_non_missing_values": 4,
+        "matched_values": 0,
+        "match_pct": 0.0,
+        "missing_values": 0,
+        "orphan_rows": null
+      },
+      {
+        "child_dataset": "traffic_fines",
+        "child_column": "instructor_id",
+        "parent_dataset": "instructors",
+        "parent_key": "id",
+        "status": "unverified_not_enforced",
+        "tested_non_missing_values": 4,
+        "matched_values": 0,
+        "match_pct": 0.0,
+        "missing_values": 0,
+        "orphan_rows": null
+      },
+      {
+        "child_dataset": "traffic_fines",
+        "child_column": "booking_id",
+        "parent_dataset": "bookings",
+        "parent_key": "id",
+        "status": "unverified_not_enforced",
+        "tested_non_missing_values": 4,
+        "matched_values": 0,
+        "match_pct": 0.0,
+        "missing_values": 0,
+        "orphan_rows": null
+      },
+      {
+        "child_dataset": "vehicle_expenses",
+        "child_column": "vehicle_id",
+        "parent_dataset": "vehicles",
+        "parent_key": "id",
+        "status": "unverified_not_enforced",
+        "tested_non_missing_values": 5,
+        "matched_values": 0,
+        "match_pct": 0.0,
+        "missing_values": 0,
+        "orphan_rows": null
+      },
+      {
+        "child_dataset": "users",
+        "child_column": "role",
+        "parent_dataset": "roles",
+        "parent_key": "role_name",
+        "status": "unverified_not_enforced",
+        "tested_non_missing_values": 135,
+        "matched_values": 131,
+        "match_pct": 97.04,
+        "missing_values": 0,
+        "orphan_rows": null
+      }
+    ]
+  },
+  "load_errors": []
+}

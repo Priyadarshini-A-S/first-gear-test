@@ -1,0 +1,6 @@
+document_id,learner_id,document_type,file_name,file_url,uploaded_at,verification_status,verified_by_user_id,expiry_date
+1001,101,identity_proof,arun_aadhaar_sample.pdf,https://example.com/docs/arun_aadhaar_sample.pdf,2026-12-01 09:15:00+05:30,verified,2,
+1002,101,address_proof,arun_address_sample.pdf,https://example.com/docs/arun_address_sample.pdf,2026-12-01 09:18:00+05:30,verified,2,
+1003,102,photograph,meena_photo_sample.jpg,https://example.com/docs/meena_photo_sample.jpg,2026-12-02 11:05:00+05:30,pending,,
+1004,103,identity_proof,karthik_id_sample.pdf,https://example.com/docs/karthik_id_sample.pdf,2026-12-03 10:20:00+05:30,rejected,2,
+1005,104,learner_licence,divya_ll_sample.pdf,https://example.com/docs/divya_ll_sample.pdf,2026-12-04 14:30:00+05:30,verified,2,2027-06-04

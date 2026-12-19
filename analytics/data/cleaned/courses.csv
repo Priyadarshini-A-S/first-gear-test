@@ -1,0 +1,5 @@
+id,name,price,vehicle_type,total_lessons,lesson_duration
+7b004bb7-c26e-4fba-80b7-94e556cc0fe1,Two-Wheeler Training,3500.0,TWO_WHEELER,10,30
+590eba4f-a3ce-4732-9aef-10155b9f21cf,Car Learner,7500.0,CAR,20,45
+9ca3c74d-0be2-4e64-a94d-c81acb2c967c,Car + Licence,10500.0,CAR,20,45
+24f9ee99-e3f8-4910-9729-095d69c591d4,Refresher Lesson,700.0,CAR,1,60
