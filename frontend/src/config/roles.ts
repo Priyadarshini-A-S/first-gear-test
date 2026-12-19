@@ -11,25 +11,25 @@ export const ROLE_META: Record<Role, RoleMeta> = {
   [ROLES.ADMIN]: {
     label: 'Admin',
     defaultPath: '/dashboard',
-    badgeClass: 'bg-teal-50 text-teal-700 border-teal-200',
+    badgeClass: 'bg-[#F7C8D3]/60 text-[#2D3A47] border-[#B46A72]/40',
     description: 'Full platform oversight, operations, and user administration.',
   },
   [ROLES.STAFF]: {
     label: 'Staff',
     defaultPath: '/dashboard',
-    badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
+    badgeClass: 'bg-[#A9B7C6]/35 text-[#2D3A47] border-[#A9B7C6]',
     description: 'Front-desk coordination, learners, bookings, and billing.',
   },
   [ROLES.INSTRUCTOR]: {
     label: 'Instructor',
     defaultPath: '/dashboard',
-    badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+    badgeClass: 'bg-[#FFF7E6] text-[#2D3A47] border-[#E4DCCB]',
     description: 'Schedule management, learner progress, and lesson records.',
   },
   [ROLES.LEARNER]: {
     label: 'Learner',
     defaultPath: '/dashboard',
-    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    badgeClass: 'bg-[#A8B58A]/35 text-[#2D3A47] border-[#A8B58A]',
     description: 'Course overview, bookings, progress, and licence status.',
   },
 };

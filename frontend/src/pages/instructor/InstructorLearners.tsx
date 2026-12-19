@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import DataTable from '../../components/common/DataTable';
 import type { TableColumn } from '../../components/common/DataTable';
 import EmptyState from '../../components/common/EmptyState';
@@ -55,10 +55,10 @@ export default function InstructorLearners() {
       header: 'Learner',
       render: (item) => (
         <div>
-          <p className="font-medium text-[#0F172A]">
+          <p className="font-medium text-[#2D3A47]">
             {item.user?.name || 'Unknown'}
           </p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#374151]">
             {item.user?.phone || '—'} · DOB: {item.learner.dob || '—'}
           </p>
         </div>
@@ -68,7 +68,7 @@ export default function InstructorLearners() {
       key: 'address',
       header: 'Address',
       headerClassName: 'hidden md:table-cell',
-      cellClassName: 'hidden md:table-cell text-xs text-slate-600',
+      cellClassName: 'hidden md:table-cell text-xs text-[#2D3A47]',
       render: (item) => item.learner.address || '—',
     },
     {
@@ -79,15 +79,15 @@ export default function InstructorLearners() {
       render: (item) =>
         item.learner.guardian_name ? (
           <div>
-            <p className="text-xs font-medium text-[#0F172A]">
+            <p className="text-xs font-medium text-[#2D3A47]">
               {item.learner.guardian_name}
             </p>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-[#374151]">
               {item.learner.guardian_phone || '—'}
             </p>
           </div>
         ) : (
-          <span className="text-xs text-slate-400">—</span>
+          <span className="text-xs text-[#374151]">—</span>
         ),
     },
     {
@@ -96,7 +96,7 @@ export default function InstructorLearners() {
       render: (item) => {
         const primary = item.enrollments[0];
         if (!primary) {
-          return <span className="text-xs text-slate-400">No enrollment</span>;
+          return <span className="text-xs text-[#374151]">No enrollment</span>;
         }
         const { enrollment, course } = primary;
         const pct = Math.round(
@@ -106,17 +106,17 @@ export default function InstructorLearners() {
         );
         return (
           <div className="min-w-[160px]">
-            <p className="text-xs font-medium text-[#0F172A]">
+            <p className="text-xs font-medium text-[#2D3A47]">
               {course?.name || 'Course'}
             </p>
             <div className="mt-1 flex items-center gap-2">
               <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100">
                 <div
-                  className="h-full rounded-full bg-[#0D9488]"
+                  className="h-full rounded-full bg-[#B46A72]"
                   style={{ width: `${pct}%` }}
                 />
               </div>
-              <span className="text-[11px] text-slate-500">
+              <span className="text-[11px] text-[#374151]">
                 {enrollment.completed_lessons}/{enrollment.total_lessons}
               </span>
             </div>
@@ -135,7 +135,7 @@ export default function InstructorLearners() {
             tone={ENROLLMENT_TONE[primary.enrollment.status]}
           />
         ) : (
-          <span className="text-xs text-slate-400">—</span>
+          <span className="text-xs text-[#374151]">—</span>
         );
       },
     },

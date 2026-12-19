@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+﻿import { useMemo } from 'react';
 import DataTable from '../../components/common/DataTable';
 import type { TableColumn } from '../../components/common/DataTable';
 import EmptyState from '../../components/common/EmptyState';
@@ -46,8 +46,8 @@ export default function LearnerBookings() {
       header: 'Date & Time',
       render: (item) => (
         <div>
-          <p className="font-medium text-[#0F172A]">{item.date}</p>
-          <p className="text-xs text-slate-500">
+          <p className="font-medium text-[#2D3A47]">{item.date}</p>
+          <p className="text-xs text-[#374151]">
             {item.startTime} – {item.endTime}
           </p>
         </div>
@@ -57,7 +57,7 @@ export default function LearnerBookings() {
       key: 'instructor',
       header: 'Instructor',
       render: (item) => (
-        <span className="text-sm font-medium text-[#0F172A]">
+        <span className="text-sm font-medium text-[#2D3A47]">
           {item.instructorUser?.name || 'Assigned Instructor'}
         </span>
       ),
@@ -68,15 +68,15 @@ export default function LearnerBookings() {
       render: (item) =>
         item.vehicle ? (
           <div>
-            <p className="text-xs font-medium text-[#0F172A]">
+            <p className="text-xs font-medium text-[#2D3A47]">
               {item.vehicle.model}
             </p>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-[#374151]">
               {item.vehicle.registration_number} · {item.vehicle.vehicle_type}
             </p>
           </div>
         ) : (
-          <span className="text-xs text-slate-400">Not assigned</span>
+          <span className="text-xs text-[#374151]">Not assigned</span>
         ),
     },
     {
@@ -100,7 +100,7 @@ export default function LearnerBookings() {
       />
 
       <section className="space-y-3">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
+        <h3 className="text-sm font-semibold uppercase tracking-wider text-[#374151]">
           Upcoming Bookings ({upcoming.length})
         </h3>
         <DataTable
@@ -113,7 +113,7 @@ export default function LearnerBookings() {
       </section>
 
       <section className="space-y-3">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
+        <h3 className="text-sm font-semibold uppercase tracking-wider text-[#374151]">
           Booking History ({history.length})
         </h3>
         <DataTable

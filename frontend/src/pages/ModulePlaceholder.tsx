@@ -1,4 +1,4 @@
-import { useLocation } from 'react-router-dom';
+﻿import { useLocation } from 'react-router-dom';
 import { Layers } from 'lucide-react';
 import { getNavItemByPath } from '../config/navigation';
 import { ROLE_META } from '../config/roles';
@@ -24,25 +24,25 @@ export default function ModulePlaceholder() {
             {roleInfo.label}
           </span>
           {activeItem && (
-            <span className="text-xs font-medium text-slate-400">
+            <span className="text-xs font-medium text-[#374151]">
               / {activeItem.label}
             </span>
           )}
         </div>
 
-        <h2 className="mt-4 text-2xl font-semibold tracking-tight text-[#0F172A]">
+        <h2 className="mt-4 text-2xl font-semibold tracking-tight text-[#2D3A47]">
           {activeItem?.label || 'Module'}
         </h2>
 
-        <div className="mt-6 flex items-start gap-3.5 rounded-xl border border-dashed border-slate-200 bg-[#F8FAFC] p-5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-[#0D9488]">
+        <div className="mt-6 flex items-start gap-3.5 rounded-xl border border-dashed border-slate-200 bg-[#FFF7E6] p-5">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F7C8D3]/40 text-[#B46A72]">
             <Layers className="h-4 w-4" />
           </div>
           <div>
-            <p className="text-sm font-medium text-[#0F172A]">
+            <p className="text-sm font-medium text-[#2D3A47]">
               {activeItem?.label || 'Module'} Placeholder
             </p>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-[#374151]">
               Detailed features for{' '}
               <span className="font-medium text-slate-700">
                 {activeItem?.label || 'this module'}

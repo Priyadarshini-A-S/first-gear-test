@@ -54,7 +54,7 @@ export const ADMIN_RECENT_ACTIVITY: RecentActivityItem[] = [
   {
     id: 'act-1',
     title: 'New learner enrolled',
-    description: 'Amara Patel joined the Complete Manual Package (15 lessons).',
+    description: 'Amara Patel joined the Car Learner course (20 lessons).',
     timestamp: '18 mins ago',
     category: 'learner',
   },

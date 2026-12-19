@@ -1,23 +1,31 @@
 import type { ReactElement, ReactNode } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import MainLayout from '../components/layout/MainLayout';
+import { hasPermission } from '../config/permissions';
 import { NAVIGATION_BY_ROLE, getNavigationForRole } from '../config/navigation';
 import { ROLE_META, ROLES } from '../config/roles';
 import { useAuth } from '../context/AuthContext';
 import AdminRegister from '../pages/AdminRegister';
+import Attendance from '../pages/Attendance';
 import Bookings from '../pages/Bookings';
 import Courses from '../pages/Courses';
 import Dashboard from '../pages/Dashboard';
+import Home from '../pages/Home';
 import Instructors from '../pages/Instructors';
-import Learners from '../pages/Learners';
+import LearnerAssignment from '../pages/LearnerAssignment';
 import LearnerRegister from '../pages/LearnerRegister';
+import Learners from '../pages/Learners';
+import LeaveManagement from '../pages/LeaveManagement';
 import LicenceTracking from '../pages/LicenceTracking';
 import Login from '../pages/Login';
 import ModulePlaceholder from '../pages/ModulePlaceholder';
 import NotFound from '../pages/NotFound';
 import Payments from '../pages/Payments';
 import Settings from '../pages/Settings';
-import Vehicles from '../pages/Vehicles';
+import FleetDocuments from '../pages/fleet/FleetDocuments';
+import FleetMaintenance from '../pages/fleet/FleetMaintenance';
+import FleetOverview from '../pages/fleet/FleetOverview';
+import InstructorAttendance from '../pages/instructor/InstructorAttendance';
 import InstructorBookings from '../pages/instructor/InstructorBookings';
 import InstructorLearners from '../pages/instructor/InstructorLearners';
 import InstructorLessonRecords from '../pages/instructor/InstructorLessonRecords';
@@ -31,11 +39,14 @@ import LearnerProgress from '../pages/learner/LearnerProgress';
 import type { Role } from '../types/auth';
 
 const ALL_MODULE_PATHS: string[] = Array.from(
-  new Set(
-    Object.values(NAVIGATION_BY_ROLE)
+  new Set([
+    ...Object.values(NAVIGATION_BY_ROLE)
       .flat()
-      .map((item) => item.path)
-  )
+      .flatMap((item) =>
+        item.children ? [item.path, ...item.children.map((c) => c.path)] : [item.path]
+      ),
+    '/vehicles',
+  ])
 );
 
 function renderPageForPath(path: string, role?: Role): ReactElement {
@@ -47,14 +58,51 @@ function renderPageForPath(path: string, role?: Role): ReactElement {
     switch (path) {
       case '/learners':
         return <Learners />;
+      case '/learner-assignment':
+        return hasPermission(role, 'learners:assign_instructor') ? (
+          <LearnerAssignment />
+        ) : (
+          <Navigate to="/dashboard" replace />
+        );
       case '/instructors':
         return <Instructors />;
       case '/courses':
         return <Courses />;
       case '/bookings':
         return <Bookings />;
+      case '/attendance':
+        return <Attendance />;
+      case '/leave-management':
+        return hasPermission(role, 'leave:manage') ? (
+          <LeaveManagement />
+        ) : (
+          <Navigate to="/dashboard" replace />
+        );
+      case '/my-leave-requests':
+        return hasPermission(role, 'leave:staff_self') ? (
+          <LeaveManagement />
+        ) : (
+          <Navigate to="/dashboard" replace />
+        );
       case '/vehicles':
-        return <Vehicles />;
+      case '/fleet/overview':
+        return hasPermission(role, 'vehicles:manage') ? (
+          <FleetOverview />
+        ) : (
+          <Navigate to="/dashboard" replace />
+        );
+      case '/fleet/maintenance':
+        return hasPermission(role, 'vehicles:manage') ? (
+          <FleetMaintenance />
+        ) : (
+          <Navigate to="/dashboard" replace />
+        );
+      case '/fleet/documents':
+        return hasPermission(role, 'vehicles:manage') ? (
+          <FleetDocuments />
+        ) : (
+          <Navigate to="/dashboard" replace />
+        );
       case '/payments':
         return <Payments />;
       case '/licence-tracking':
@@ -74,6 +122,10 @@ function renderPageForPath(path: string, role?: Role): ReactElement {
         return <InstructorLearners />;
       case '/lesson-records':
         return <InstructorLessonRecords />;
+      case '/my-attendance':
+        return <InstructorAttendance />;
+      case '/leave-management':
+        return <LeaveManagement />;
       case '/my-profile':
         return <InstructorProfile />;
       default:
@@ -93,6 +145,8 @@ function renderPageForPath(path: string, role?: Role): ReactElement {
         return <LearnerPayments />;
       case '/licence-details':
         return <LearnerLicences />;
+      case '/my-absence-requests':
+        return <LeaveManagement />;
       case '/my-profile':
         return <LearnerProfile />;
       default:
@@ -127,12 +181,27 @@ function PublicOnlyRoute({ children }: RouteGuardProps) {
 export default function AppRoutes() {
   const { user } = useAuth();
   const allowedPaths = new Set(
-    getNavigationForRole(user?.role).map((item) => item.path)
+    getNavigationForRole(user?.role).flatMap((item) =>
+      item.children
+        ? [item.path, ...item.children.map((c) => c.path)]
+        : [item.path]
+    )
   );
   const landingPath = (user && ROLE_META[user.role]?.defaultPath) || '/dashboard';
 
   return (
     <Routes>
+      <Route
+        path="/"
+        element={
+          <PublicOnlyRoute>
+            <Home />
+          </PublicOnlyRoute>
+        }
+      />
+
+      <Route path="/home" element={<Home />} />
+
       <Route
         path="/login"
         element={
@@ -145,9 +214,13 @@ export default function AppRoutes() {
       <Route
         path="/register"
         element={
-          <PublicOnlyRoute>
-            <LearnerRegister />
-          </PublicOnlyRoute>
+          <ProtectedRoute>
+            {hasPermission(user?.role, 'learners:manage') ? (
+              <LearnerRegister />
+            ) : (
+              <Navigate to={landingPath} replace />
+            )}
+          </ProtectedRoute>
         }
       />
 
@@ -167,8 +240,6 @@ export default function AppRoutes() {
           </ProtectedRoute>
         }
       >
-        <Route index element={<Navigate to={landingPath} replace />} />
-
         {ALL_MODULE_PATHS.map((path) => (
           <Route
             key={path}

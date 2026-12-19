@@ -113,3 +113,26 @@ export interface CsvVehicle {
   status: string;
   insurance_expiry: string;
 }
+
+export type CsvInstructorAttendanceStatus =
+  | 'PRESENT'
+  | 'HALF_DAY'
+  | 'ABSENT'
+  | 'LEAVE';
+
+export interface CsvInstructorAttendance {
+  id: string;
+  instructor_id: string;
+  attendance_date: string;
+  status: CsvInstructorAttendanceStatus;
+  check_in: string;
+  check_out: string;
+}
+
+export interface CsvBookingActualTime {
+  booking_id: string;
+  actual_start_at: string;
+  actual_end_at: string;
+  actual_duration_minutes: number;
+  instructor_attended: boolean;
+}

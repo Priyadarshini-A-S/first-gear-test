@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+﻿import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 
 interface ContentCardProps {
@@ -22,24 +22,24 @@ export default function ContentCard({
 }: ContentCardProps) {
   return (
     <section
-      className={`rounded-xl border border-slate-200/90 bg-white shadow-xs ${className}`}
+      className={`rounded-2xl border border-[#E4DCCB] bg-white shadow-xs ${className}`}
     >
       {(title || headerAction) && (
-        <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[#E4DCCB]/80 px-5 py-4">
           <div className="min-w-0">
             {title && (
-              <h3 className="text-base font-semibold tracking-tight text-[#0F172A]">
+              <h3 className="text-base font-semibold tracking-tight text-[#2D3A47]">
                 {title}
               </h3>
             )}
             {subtitle && (
-              <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>
+              <p className="mt-0.5 text-xs text-[#374151]">{subtitle}</p>
             )}
           </div>
           {headerAction ? (
             <div className="shrink-0">{headerAction}</div>
           ) : (
-            Icon && <Icon className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+            Icon && <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#374151]" />
           )}
         </div>
       )}

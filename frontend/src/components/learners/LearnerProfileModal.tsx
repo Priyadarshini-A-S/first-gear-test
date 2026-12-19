@@ -9,6 +9,10 @@ import {
 import Modal from '../common/Modal';
 import StatusBadge from '../common/StatusBadge';
 import type { BadgeTone } from '../common/StatusBadge';
+import {
+  loadLearnerAssignmentsMap,
+  loadLearnerPrefsMap,
+} from '../../data/learnerPreferencesStore';
 import { MOCK_BOOKINGS, MOCK_PAYMENTS } from '../../data/mockAdminData';
 import type {
   LearnerAccountStatus,
@@ -115,8 +119,8 @@ export default function LearnerProfileModal({
               onClick={() => setActiveTab(tab.id)}
               className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 activeTab === tab.id
-                  ? 'bg-[#0F172A] text-white'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70'
+                  ? 'bg-[#2D3A47] text-white'
+                  : 'bg-slate-100 text-[#2D3A47] hover:bg-slate-200/70'
               }`}
             >
               {tab.label}
@@ -128,19 +132,19 @@ export default function LearnerProfileModal({
         {activeTab === 'overview' && (
           <div className="space-y-4">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-xl border border-slate-200/80 bg-[#F8FAFC] p-3.5">
-                <p className="text-xs text-slate-500">Course Progress</p>
-                <p className="mt-1 text-lg font-semibold text-[#0F172A]">
+              <div className="rounded-xl border border-slate-200/80 bg-[#FFF7E6] p-3.5">
+                <p className="text-xs text-[#374151]">Course Progress</p>
+                <p className="mt-1 text-lg font-semibold text-[#2D3A47]">
                   {learner.lessonsCompleted} / {learner.totalLessons}
                 </p>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-[#374151]">
                   {progressPct}% completed
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200/80 bg-[#F8FAFC] p-3.5">
-                <p className="text-xs text-slate-500">Outstanding Balance</p>
-                <p className="mt-1 text-lg font-semibold text-[#0F172A]">
+              <div className="rounded-xl border border-slate-200/80 bg-[#FFF7E6] p-3.5">
+                <p className="text-xs text-[#374151]">Outstanding Balance</p>
+                <p className="mt-1 text-lg font-semibold text-[#2D3A47]">
                   ${outstandingBalance.toLocaleString()}
                 </p>
                 <div className="mt-1">
@@ -151,8 +155,8 @@ export default function LearnerProfileModal({
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200/80 bg-[#F8FAFC] p-3.5">
-                <p className="text-xs text-slate-500">Training Eligibility</p>
+              <div className="rounded-xl border border-slate-200/80 bg-[#FFF7E6] p-3.5">
+                <p className="text-xs text-[#374151]">Training Eligibility</p>
                 <div className="mt-1.5">
                   <StatusBadge
                     label={learner.trainingAccess}
@@ -160,15 +164,15 @@ export default function LearnerProfileModal({
                     dot
                   />
                 </div>
-                <p className="mt-1.5 text-[11px] text-slate-400">
+                <p className="mt-1.5 text-[11px] text-[#374151]">
                   {learner.trainingPermissionManualOverride
                     ? 'Manual Admin override'
                     : 'Rule-based'}
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200/80 bg-[#F8FAFC] p-3.5">
-                <p className="text-xs text-slate-500">Account &amp; Licence</p>
+              <div className="rounded-xl border border-slate-200/80 bg-[#FFF7E6] p-3.5">
+                <p className="text-xs text-[#374151]">Account &amp; Licence</p>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
                   <StatusBadge
                     label={learner.accountStatus}
@@ -182,25 +186,61 @@ export default function LearnerProfileModal({
               </div>
             </div>
 
+            {/* Primary Instructor & Training Preferences */}
+            {(() => {
+              const prefs =
+                learner.trainingPreferences ||
+                loadLearnerPrefsMap()[learner.id];
+              const assignment = loadLearnerAssignmentsMap()[learner.id];
+              const primaryName =
+                learner.primaryInstructorName ||
+                assignment?.instructorName ||
+                'Not assigned yet';
+              return (
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 rounded-xl border border-slate-200/80 bg-[#FFF7E6]/60 p-4 text-xs text-[#2D3A47]">
+                  <div>
+                    <p className="font-bold uppercase tracking-wider text-[#B46A72]">
+                      Primary Instructor
+                    </p>
+                    <p className="mt-1 font-semibold text-sm">{primaryName}</p>
+                  </div>
+                  <div>
+                    <p className="font-bold uppercase tracking-wider text-[#B46A72]">
+                      Training Preferences
+                    </p>
+                    {prefs ? (
+                      <p className="mt-1">
+                        {prefs.preferredDays.join(', ')} ·{' '}
+                        {prefs.preferredTimePeriods.join(', ')} ·{' '}
+                        {prefs.lessonsPerWeek}/wk
+                      </p>
+                    ) : (
+                      <p className="mt-1 text-[#2D3A47]/70">Not specified</p>
+                    )}
+                  </div>
+                </div>
+              );
+            })()}
+
             {/* Training Eligibility Detail Box */}
             <div className="rounded-xl border border-slate-200 bg-white p-4">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-2.5">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]" />
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#B46A72]" />
                   <div>
-                    <p className="text-sm font-semibold text-[#0F172A]">
+                    <p className="text-sm font-semibold text-[#2D3A47]">
                       Training Permission: {learner.trainingAccess}
                     </p>
                     {learner.trainingApproval ? (
-                      <p className="mt-0.5 text-xs text-slate-600">
+                      <p className="mt-0.5 text-xs text-[#2D3A47]">
                         {learner.trainingApproval.reason} —{' '}
-                        <span className="text-slate-400">
+                        <span className="text-[#374151]">
                           {learner.trainingApproval.approvedBy} on{' '}
                           {learner.trainingApproval.approvedAt}
                         </span>
                       </p>
                     ) : (
-                      <p className="mt-0.5 text-xs text-slate-500">
+                      <p className="mt-0.5 text-xs text-[#374151]">
                         {learner.paymentStatus === 'Paid'
                           ? 'Eligible based on full payment.'
                           : 'Placed On Hold until full payment or Admin approval.'}
@@ -213,7 +253,7 @@ export default function LearnerProfileModal({
                   <button
                     type="button"
                     onClick={() => onRequestAction(learner, 'training')}
-                    className="shrink-0 rounded-lg border border-slate-200 bg-[#F8FAFC] px-3 py-1.5 text-xs font-medium text-[#0F172A] hover:border-[#0D9488] cursor-pointer"
+                    className="shrink-0 rounded-lg border border-slate-200 bg-[#FFF7E6] px-3 py-1.5 text-xs font-medium text-[#2D3A47] hover:border-[#B46A72] cursor-pointer"
                   >
                     Change Eligibility
                   </button>
@@ -250,7 +290,7 @@ export default function LearnerProfileModal({
                     </>
                   ) : (
                     <>
-                      <UserCheck className="h-3.5 w-3.5 text-[#0D9488]" />
+                      <UserCheck className="h-3.5 w-3.5 text-[#B46A72]" />
                       <span>Activate Account</span>
                     </>
                   )}
@@ -263,59 +303,59 @@ export default function LearnerProfileModal({
         {/* 2. Personal Information */}
         {activeTab === 'personal' && (
           <div className="space-y-4">
-            <div className="grid grid-cols-1 gap-4 rounded-xl bg-[#F8FAFC] p-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 rounded-xl bg-[#FFF7E6] p-4 sm:grid-cols-2">
               <div>
-                <p className="text-xs text-slate-400">Full Name</p>
-                <p className="text-sm font-medium text-[#0F172A]">
+                <p className="text-xs text-[#374151]">Full Name</p>
+                <p className="text-sm font-medium text-[#2D3A47]">
                   {learner.name}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-400">Learner ID</p>
-                <p className="text-sm font-medium text-[#0F172A]">
+                <p className="text-xs text-[#374151]">Learner ID</p>
+                <p className="text-sm font-medium text-[#2D3A47]">
                   {learner.id}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-400">Email</p>
-                <p className="text-sm font-medium text-[#0F172A]">
+                <p className="text-xs text-[#374151]">Email</p>
+                <p className="text-sm font-medium text-[#2D3A47]">
                   {learner.email}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-400">Phone</p>
-                <p className="text-sm font-medium text-[#0F172A]">
+                <p className="text-xs text-[#374151]">Phone</p>
+                <p className="text-sm font-medium text-[#2D3A47]">
                   {learner.phone}
                 </p>
               </div>
               <div className="sm:col-span-2">
-                <p className="text-xs text-slate-400">Address</p>
-                <p className="text-sm font-medium text-[#0F172A]">
+                <p className="text-xs text-[#374151]">Address</p>
+                <p className="text-sm font-medium text-[#2D3A47]">
                   {learner.address || 'Not provided'}
                 </p>
               </div>
             </div>
 
             <div className="rounded-xl border border-slate-200 p-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#374151]">
                 Emergency Contact
               </p>
               <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div>
-                  <p className="text-xs text-slate-400">Name</p>
-                  <p className="text-sm font-medium text-[#0F172A]">
+                  <p className="text-xs text-[#374151]">Name</p>
+                  <p className="text-sm font-medium text-[#2D3A47]">
                     {learner.emergencyContact.name || 'Not provided'}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-slate-400">Relationship</p>
-                  <p className="text-sm font-medium text-[#0F172A]">
+                  <p className="text-xs text-[#374151]">Relationship</p>
+                  <p className="text-sm font-medium text-[#2D3A47]">
                     {learner.emergencyContact.relation || '—'}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-slate-400">Phone</p>
-                  <p className="text-sm font-medium text-[#0F172A]">
+                  <p className="text-xs text-[#374151]">Phone</p>
+                  <p className="text-sm font-medium text-[#2D3A47]">
                     {learner.emergencyContact.phone || '—'}
                   </p>
                 </div>
@@ -326,17 +366,17 @@ export default function LearnerProfileModal({
 
         {/* 3. Course & Enrolment */}
         {activeTab === 'course' && (
-          <div className="space-y-4 rounded-xl bg-[#F8FAFC] p-4">
+          <div className="space-y-4 rounded-xl bg-[#FFF7E6] p-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <p className="text-xs text-slate-400">Enrolled Course</p>
-                <p className="text-sm font-semibold text-[#0F172A]">
+                <p className="text-xs text-[#374151]">Enrolled Course</p>
+                <p className="text-sm font-semibold text-[#2D3A47]">
                   {learner.courseName}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-400">Enrolment Date</p>
-                <p className="text-sm font-medium text-[#0F172A]">
+                <p className="text-xs text-[#374151]">Enrolment Date</p>
+                <p className="text-sm font-medium text-[#2D3A47]">
                   {learner.enrolledDate}
                 </p>
               </div>
@@ -344,17 +384,17 @@ export default function LearnerProfileModal({
 
             <div>
               <div className="flex items-center justify-between text-xs">
-                <span className="font-medium text-slate-600">
+                <span className="font-medium text-[#2D3A47]">
                   Lesson Progress
                 </span>
-                <span className="font-semibold text-[#0D9488]">
+                <span className="font-semibold text-[#B46A72]">
                   {learner.lessonsCompleted} / {learner.totalLessons} lessons (
                   {progressPct}%)
                 </span>
               </div>
               <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
                 <div
-                  className="h-full rounded-full bg-[#0D9488]"
+                  className="h-full rounded-full bg-[#B46A72]"
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
@@ -366,7 +406,7 @@ export default function LearnerProfileModal({
         {activeTab === 'bookings' && (
           <div className="space-y-2.5">
             {learnerBookings.length === 0 ? (
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-[#374151]">
                 No bookings recorded for this learner yet.
               </p>
             ) : (
@@ -376,8 +416,8 @@ export default function LearnerProfileModal({
                   className="flex items-center justify-between rounded-lg border border-slate-200 p-3 text-sm"
                 >
                   <div>
-                    <p className="font-medium text-[#0F172A]">{b.lessonType}</p>
-                    <p className="text-xs text-slate-500">
+                    <p className="font-medium text-[#2D3A47]">{b.lessonType}</p>
+                    <p className="text-xs text-[#374151]">
                       {b.date} at {b.time} · {b.instructorName} ({b.vehicleLabel})
                     </p>
                   </div>
@@ -391,21 +431,21 @@ export default function LearnerProfileModal({
         {/* 5. Payments */}
         {activeTab === 'payments' && (
           <div className="space-y-4">
-            <div className="grid grid-cols-3 gap-3 rounded-xl bg-[#F8FAFC] p-4 text-sm">
+            <div className="grid grid-cols-3 gap-3 rounded-xl bg-[#FFF7E6] p-4 text-sm">
               <div>
-                <p className="text-xs text-slate-400">Total Fee</p>
-                <p className="font-semibold text-[#0F172A]">
+                <p className="text-xs text-[#374151]">Total Fee</p>
+                <p className="font-semibold text-[#2D3A47]">
                   ${learner.totalFee}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-400">Amount Paid</p>
+                <p className="text-xs text-[#374151]">Amount Paid</p>
                 <p className="font-semibold text-emerald-700">
                   ${learner.amountPaid}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-400">Outstanding</p>
+                <p className="text-xs text-[#374151]">Outstanding</p>
                 <p className="font-semibold text-rose-700">
                   ${outstandingBalance}
                 </p>
@@ -414,7 +454,7 @@ export default function LearnerProfileModal({
 
             <div className="space-y-2">
               {learnerPayments.length === 0 ? (
-                <p className="text-sm text-slate-500">
+                <p className="text-sm text-[#374151]">
                   No individual payment transactions logged yet.
                 </p>
               ) : (
@@ -424,10 +464,10 @@ export default function LearnerProfileModal({
                     className="flex items-center justify-between rounded-lg border border-slate-200 p-3 text-sm"
                   >
                     <div>
-                      <p className="font-medium text-[#0F172A]">
+                      <p className="font-medium text-[#2D3A47]">
                         ${p.amountPaid} paid ({p.method})
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-[#374151]">
                         {p.date} · {p.id}
                       </p>
                     </div>
@@ -442,9 +482,9 @@ export default function LearnerProfileModal({
         {/* 6. Licence & Documents */}
         {activeTab === 'licence' && (
           <div className="space-y-4">
-            <div className="grid grid-cols-1 gap-4 rounded-xl bg-[#F8FAFC] p-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 rounded-xl bg-[#FFF7E6] p-4 sm:grid-cols-3">
               <div>
-                <p className="text-xs text-slate-400">Licence Status</p>
+                <p className="text-xs text-[#374151]">Licence Status</p>
                 <div className="mt-1">
                   <StatusBadge
                     label={learner.licenceStatus}
@@ -453,14 +493,14 @@ export default function LearnerProfileModal({
                 </div>
               </div>
               <div>
-                <p className="text-xs text-slate-400">Permit / Licence #</p>
-                <p className="mt-1 text-sm font-medium text-[#0F172A]">
+                <p className="text-xs text-[#374151]">Permit / Licence #</p>
+                <p className="mt-1 text-sm font-medium text-[#2D3A47]">
                   {learner.licenceNumber || 'Not yet issued'}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-400">Scheduled Test</p>
-                <p className="mt-1 text-sm font-medium text-[#0F172A]">
+                <p className="text-xs text-[#374151]">Scheduled Test</p>
+                <p className="mt-1 text-sm font-medium text-[#2D3A47]">
                   {learner.testDate || 'Not scheduled'}
                 </p>
               </div>
@@ -472,7 +512,7 @@ export default function LearnerProfileModal({
                   key={doc.name}
                   className="flex items-center justify-between rounded-lg border border-slate-200 p-3 text-sm"
                 >
-                  <span className="font-medium text-[#0F172A]">{doc.name}</span>
+                  <span className="font-medium text-[#2D3A47]">{doc.name}</span>
                   {doc.verified ? (
                     <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
                       <CheckCircle2 className="h-4 w-4" />
@@ -494,20 +534,20 @@ export default function LearnerProfileModal({
         {activeTab === 'activity' && (
           <div className="space-y-2">
             {learner.activityHistory.length === 0 ? (
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-[#374151]">
                 No activity recorded yet.
               </p>
             ) : (
               learner.activityHistory.map((act) => (
                 <div
                   key={act.id}
-                  className="flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-[#F8FAFC] p-3 text-sm"
+                  className="flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-[#FFF7E6] p-3 text-sm"
                 >
                   <div>
-                    <p className="font-medium text-[#0F172A]">{act.action}</p>
-                    <p className="text-xs text-slate-500">By {act.actor}</p>
+                    <p className="font-medium text-[#2D3A47]">{act.action}</p>
+                    <p className="text-xs text-[#374151]">By {act.actor}</p>
                   </div>
-                  <span className="shrink-0 text-xs text-slate-400">
+                  <span className="shrink-0 text-xs text-[#374151]">
                     {act.date}
                   </span>
                 </div>

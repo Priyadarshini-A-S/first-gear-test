@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Pencil, Plus, Wrench } from 'lucide-react';
 import DataTable from '../components/common/DataTable';
@@ -165,8 +165,8 @@ export default function Vehicles() {
       header: 'Vehicle & Reg #',
       render: (item) => (
         <div>
-          <p className="font-medium text-[#0F172A]">{item.model}</p>
-          <p className="text-xs text-slate-500">
+          <p className="font-medium text-[#2D3A47]">{item.model}</p>
+          <p className="text-xs text-[#374151]">
             Reg: {item.registrationNumber} · {item.category}
           </p>
         </div>
@@ -179,10 +179,10 @@ export default function Vehicles() {
       cellClassName: 'hidden md:table-cell',
       render: (item) => (
         <div>
-          <p className="text-xs font-medium text-[#0F172A]">
+          <p className="text-xs font-medium text-[#2D3A47]">
             {item.insuranceProvider}
           </p>
-          <p className="text-[11px] text-slate-400">
+          <p className="text-[11px] text-[#374151]">
             Expires {item.insuranceExpiry}
           </p>
         </div>
@@ -192,7 +192,7 @@ export default function Vehicles() {
       key: 'service',
       header: 'Last Service',
       headerClassName: 'hidden sm:table-cell',
-      cellClassName: 'hidden sm:table-cell text-xs text-slate-600',
+      cellClassName: 'hidden sm:table-cell text-xs text-[#2D3A47]',
       render: (item) => item.lastServiceDate,
     },
     {
@@ -211,7 +211,7 @@ export default function Vehicles() {
               handleStatusChange(item.id, e.target.value as VehicleStatus)
             }
             aria-label={`Update status for ${item.registrationNumber}`}
-            className="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-600 focus:border-[#0D9488] focus:outline-none"
+            className="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-[#2D3A47] focus:border-[#B46A72] focus:outline-none"
           >
             <option value="Available">Available</option>
             <option value="In Lesson">In Lesson</option>
@@ -256,7 +256,7 @@ export default function Vehicles() {
           <button
             type="button"
             onClick={openAdd}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#0D9488] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#B46A72] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#9C565E] cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>Add Vehicle</span>
@@ -274,7 +274,7 @@ export default function Vehicles() {
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
               aria-label="Filter by category"
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#2D3A47] focus:border-[#B46A72] focus:outline-none"
             >
               <option value="all">All Categories</option>
               <option value="Manual">Manual</option>
@@ -284,7 +284,7 @@ export default function Vehicles() {
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               aria-label="Filter by status"
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#2D3A47] focus:border-[#B46A72] focus:outline-none"
             >
               <option value="all">All Statuses</option>
               <option value="Available">Available</option>
@@ -311,7 +311,7 @@ export default function Vehicles() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#2D3A47]">
                 Vehicle Model
               </label>
               <input
@@ -322,11 +322,11 @@ export default function Vehicles() {
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, model: e.target.value }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#2D3A47]">
                 Registration Number
               </label>
               <input
@@ -340,11 +340,11 @@ export default function Vehicles() {
                     registrationNumber: e.target.value,
                   }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#2D3A47]">
                 Category
               </label>
               <select
@@ -355,14 +355,14 @@ export default function Vehicles() {
                     category: e.target.value as VehicleCategory,
                   }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
               >
                 <option value="Automatic">Automatic</option>
                 <option value="Manual">Manual</option>
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#2D3A47]">
                 Status
               </label>
               <select
@@ -373,7 +373,7 @@ export default function Vehicles() {
                     status: e.target.value as VehicleStatus,
                   }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
               >
                 <option value="Available">Available</option>
                 <option value="In Lesson">In Lesson</option>
@@ -381,7 +381,7 @@ export default function Vehicles() {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#2D3A47]">
                 Insurance Provider
               </label>
               <input
@@ -393,11 +393,11 @@ export default function Vehicles() {
                     insuranceProvider: e.target.value,
                   }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#2D3A47]">
                 Insurance Expiry
               </label>
               <input
@@ -409,7 +409,7 @@ export default function Vehicles() {
                     insuranceExpiry: e.target.value,
                   }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
               />
             </div>
           </div>
@@ -418,13 +418,13 @@ export default function Vehicles() {
             <button
               type="button"
               onClick={() => setIsFormOpen(false)}
-              className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
+              className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-[#2D3A47] hover:bg-slate-50 cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+              className="rounded-lg bg-[#B46A72] px-4 py-2 text-sm font-medium text-white hover:bg-[#9C565E] cursor-pointer"
             >
               {editing ? 'Save Changes' : 'Add Vehicle'}
             </button>
@@ -448,7 +448,7 @@ export default function Vehicles() {
           <div className="space-y-5">
             <form
               onSubmit={handleAddMaintenance}
-              className="flex flex-col gap-2.5 rounded-xl bg-[#F8FAFC] p-4 sm:flex-row"
+              className="flex flex-col gap-2.5 rounded-xl bg-[#FFF7E6] p-4 sm:flex-row"
             >
               <input
                 required
@@ -456,18 +456,18 @@ export default function Vehicles() {
                 placeholder="Log service or repair..."
                 value={newMaintSummary}
                 onChange={(e) => setNewMaintSummary(e.target.value)}
-                className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
               />
               <input
                 type="text"
                 placeholder="Cost (e.g. $150)"
                 value={newMaintCost}
                 onChange={(e) => setNewMaintCost(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm sm:w-28 focus:border-[#0D9488] focus:outline-none"
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm sm:w-28 focus:border-[#B46A72] focus:outline-none"
               />
               <button
                 type="submit"
-                className="rounded-lg bg-[#0D9488] px-3.5 py-2 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+                className="rounded-lg bg-[#B46A72] px-3.5 py-2 text-sm font-medium text-white hover:bg-[#9C565E] cursor-pointer"
               >
                 Log
               </button>
@@ -475,7 +475,7 @@ export default function Vehicles() {
 
             <div className="space-y-2">
               {viewingMaintenance.maintenanceRecords.length === 0 ? (
-                <p className="text-sm text-slate-500">
+                <p className="text-sm text-[#374151]">
                   No maintenance records logged yet.
                 </p>
               ) : (
@@ -485,10 +485,10 @@ export default function Vehicles() {
                     className="flex items-center justify-between rounded-lg border border-slate-200 p-3 text-sm"
                   >
                     <div>
-                      <p className="font-medium text-[#0F172A]">{m.summary}</p>
-                      <p className="text-xs text-slate-400">{m.date}</p>
+                      <p className="font-medium text-[#2D3A47]">{m.summary}</p>
+                      <p className="text-xs text-[#374151]">{m.date}</p>
                     </div>
-                    <span className="font-semibold text-[#0F172A]">
+                    <span className="font-semibold text-[#2D3A47]">
                       {m.cost}
                     </span>
                   </div>
