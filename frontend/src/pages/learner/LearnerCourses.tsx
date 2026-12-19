@@ -1,134 +1,46 @@
-﻿import { useMemo } from 'react';
-import EmptyState from '../../components/common/EmptyState';
+﻿import { Link } from 'react-router-dom';
+import { BookOpen } from 'lucide-react';
+import ContentCard from '../../components/common/ContentCard';
 import PageHeader from '../../components/common/PageHeader';
 import StatusBadge from '../../components/common/StatusBadge';
-import type { BadgeTone } from '../../components/common/StatusBadge';
-import { useAuth } from '../../context/AuthContext';
-import {
-  getEnrollmentsForLearner,
-  getLearnerByUserId,
-} from '../../data/csvQueries';
-import type { CsvEnrollmentStatus } from '../../types/csv';
-
-const STATUS_TONE: Record<CsvEnrollmentStatus, BadgeTone> = {
-  ACTIVE: 'teal',
-  COMPLETED: 'emerald',
-  PAUSED: 'amber',
-};
+import { ErrorState, KeyValue, LoadingState, ProgressBar } from '../../components/common/ui';
+import { useApi } from '../../hooks/useApi';
+import { api } from '../../lib/api';
+import { BALANCE_STATUS, ENROLLMENT_STATUS, formatCurrency, formatDate, titleCase } from '../../lib/format';
+import type { Learner } from '../../types/api';
 
 export default function LearnerCourses() {
-  const { user } = useAuth();
-  const learner = user ? getLearnerByUserId(user.id) : null;
-
-  const enrollments = useMemo(
-    () => (learner ? getEnrollmentsForLearner(learner.id) : []),
-    [learner]
-  );
-
-  if (!learner) {
-    return (
-      <div className="mx-auto max-w-4xl rounded-xl border border-slate-200 bg-white p-6">
-        <EmptyState title="Learner profile not found" />
-      </div>
-    );
-  }
-
+  const { data, loading, error, reload } = useApi(() => api.get<Learner>('/learners/me'), []);
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
-      <PageHeader
-        title="My Courses"
-        description="Your enrolled driving courses and lesson counts."
-      />
-
-      {enrollments.length === 0 ? (
-        <div className="rounded-xl border border-slate-200 bg-white">
-          <EmptyState
-            title="No course enrollments"
-            description="You are not enrolled in any courses yet."
-          />
-        </div>
-      ) : (
-        <div className="space-y-4">
-          {enrollments.map(({ enrollment, course, remainingLessons }) => {
-            const pct = Math.round(
-              (enrollment.completed_lessons /
-                Math.max(enrollment.total_lessons, 1)) *
-                100
-            );
-            return (
-              <div
-                key={enrollment.id}
-                className="rounded-xl border border-slate-200/90 bg-white p-6 shadow-xs space-y-4"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
-                  <div>
-                    <h3 className="text-lg font-semibold text-[#2D3A47]">
-                      {course?.name || 'Course'}
-                    </h3>
-                    <p className="text-xs text-[#374151]">
-                      Enrolled on {enrollment.enrolled_at} ·{' '}
-                      {course
-                        ? `${course.vehicle_type} · ${course.lesson_duration} mins/lesson`
-                        : ''}
-                    </p>
-                  </div>
-                  <StatusBadge
-                    label={enrollment.status}
-                    tone={STATUS_TONE[enrollment.status]}
-                    dot
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
-                  <div>
-                    <p className="text-xs text-[#374151]">Course Price</p>
-                    <p className="mt-0.5 text-sm font-semibold text-[#2D3A47]">
-                      ₹{course ? course.price.toLocaleString() : '—'}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-[#374151]">Agreed Price</p>
-                    <p className="mt-0.5 text-sm font-semibold text-[#2D3A47]">
-                      ₹{enrollment.agreed_price.toLocaleString()}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-[#374151]">Total Lessons</p>
-                    <p className="mt-0.5 text-sm font-semibold text-[#2D3A47]">
-                      {enrollment.total_lessons}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-[#374151]">Completed</p>
-                    <p className="mt-0.5 text-sm font-semibold text-emerald-700">
-                      {enrollment.completed_lessons}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-[#374151]">Remaining</p>
-                    <p className="mt-0.5 text-sm font-semibold text-[#B46A72]">
-                      {remainingLessons}
-                    </p>
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex items-center justify-between text-xs text-[#374151]">
-                    <span>Lesson Progress</span>
-                    <span className="font-medium text-[#2D3A47]">{pct}%</span>
-                  </div>
-                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
-                    <div
-                      className="h-full rounded-full bg-[#B46A72]"
-                      style={{ width: `${pct}%` }}
-                    />
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+    <div className="mx-auto max-w-5xl space-y-5" data-tour="page-my-courses">
+      <PageHeader title="My Courses" description="Your enrollments, lesson progress and fees." />
+      {loading && !data && <LoadingState />}
+      {error && <ErrorState message={error} onRetry={reload} />}
+      {data && !data.enrollments?.length && (
+        <ContentCard>
+          <p className="py-6 text-center text-sm text-[#374151]">You are not enrolled in a course yet. Please contact the FirstGear office.</p>
+        </ContentCard>
       )}
+      {data?.enrollments?.map((e) => (
+        <ContentCard key={e.id} title={e.courseName} icon={BookOpen} headerAction={<StatusBadge label={ENROLLMENT_STATUS[e.status].label} tone={ENROLLMENT_STATUS[e.status].tone} />}>
+          <div className="space-y-4">
+            <ProgressBar value={e.completedLessons} max={e.totalLessons} label="Lessons completed" />
+            <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <KeyValue label="Vehicle" value={titleCase(e.vehicleType)} />
+              <KeyValue label="Lesson length" value={e.lessonDuration ? `${e.lessonDuration} min` : '—'} />
+              <KeyValue label="Enrolled" value={formatDate(e.enrolledAt)} />
+              <KeyValue label="Scheduled" value={`${e.scheduledLessons ?? 0} upcoming`} />
+              <KeyValue label="Course fee" value={formatCurrency(e.agreedPrice)} />
+              <KeyValue label="Paid" value={formatCurrency(e.paid)} />
+              <KeyValue label="Balance" value={<strong>{formatCurrency(e.balance)}</strong>} />
+              <KeyValue label="Payment status" value={e.paymentStatus ? <StatusBadge label={BALANCE_STATUS[e.paymentStatus].label} tone={BALANCE_STATUS[e.paymentStatus].tone} /> : '—'} />
+            </dl>
+            {Boolean(e.balance) && (
+              <Link to="/payments" className="inline-flex rounded-lg bg-[#B46A72] px-4 py-2 text-sm font-medium text-white hover:bg-[#9C565E]">Pay balance</Link>
+            )}
+          </div>
+        </ContentCard>
+      ))}
     </div>
   );
 }

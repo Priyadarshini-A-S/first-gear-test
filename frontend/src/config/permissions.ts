@@ -1,3 +1,6 @@
+// Frontend permissions decide what is SHOWN. Every action is also authorised by
+// the backend (Backend/middleware/auth.js + per-route ownership checks); hiding a
+// menu item is never relied on for security.
 import type { Role } from '../types/auth';
 import type { Permission } from '../types/permissions';
 import { ROLES } from './roles';
@@ -5,43 +8,37 @@ import { ROLES } from './roles';
 export const ADMIN_PERMISSIONS: readonly Permission[] = [
   'modules:view_all',
   'learners:manage',
-  'learners:training_override',
+  'learners:licence_status',
   'learners:toggle_account',
+  'learners:assign_instructor',
   'instructors:manage',
   'courses:view',
   'courses:manage',
   'bookings:manage',
   'vehicles:manage',
-  'attendance:view',
-  'attendance:manage',
   'payments:record',
-  'payments:request_refund',
   'payments:approve_refund',
   'payments:manage',
-  'licences:manage',
   'users:manage',
-  'roles:assign',
-  'users:toggle_status',
   'settings:access',
   'settings:profile_self',
   'settings:system',
+  'analytics:view_all',
   'leave:manage',
-  'learners:assign_instructor',
+  'help:access',
 ];
 
 export const STAFF_PERMISSIONS: readonly Permission[] = [
   'learners:manage',
+  'learners:licence_status',
+  'learners:assign_instructor',
   'courses:view',
   'bookings:manage',
-  'attendance:view',
-  'attendance:manage',
   'payments:record',
-  'payments:request_refund',
-  'licences:manage',
   'settings:access',
   'settings:profile_self',
   'leave:staff_self',
-  'learners:assign_instructor',
+  'help:access',
 ];
 
 export const INSTRUCTOR_PERMISSIONS: readonly Permission[] = [
@@ -49,9 +46,10 @@ export const INSTRUCTOR_PERMISSIONS: readonly Permission[] = [
   'instructor:bookings',
   'instructor:learners',
   'instructor:lesson_records',
-  'instructor:attendance',
   'instructor:profile',
+  'analytics:view_own',
   'leave:instructor',
+  'help:access',
 ];
 
 export const LEARNER_PERMISSIONS: readonly Permission[] = [
@@ -63,6 +61,7 @@ export const LEARNER_PERMISSIONS: readonly Permission[] = [
   'learner:licences',
   'learner:profile',
   'leave:learner_self',
+  'help:access',
 ];
 
 export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {

@@ -1,79 +1,31 @@
-﻿import EmptyState from '../../components/common/EmptyState';
+﻿import ContentCard from '../../components/common/ContentCard';
 import PageHeader from '../../components/common/PageHeader';
-import StatusBadge from '../../components/common/StatusBadge';
-import { useAuth } from '../../context/AuthContext';
-import { getLearnerByUserId, getUserById } from '../../data/csvQueries';
+import { ErrorState, KeyValue, LoadingState } from '../../components/common/ui';
+import SelfProfileSettings from '../../components/settings/SelfProfileSettings';
+import { useApi } from '../../hooks/useApi';
+import { api } from '../../lib/api';
+import { formatDate } from '../../lib/format';
+import type { Learner } from '../../types/api';
 
 export default function LearnerProfile() {
-  const { user } = useAuth();
-  const learner = user ? getLearnerByUserId(user.id) : null;
-  const csvUser = user ? getUserById(user.id) : null;
-
-  if (!learner) {
-    return (
-      <div className="mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-6">
-        <EmptyState title="Learner profile not found" />
-      </div>
-    );
-  }
-
+  const { data, loading, error, reload } = useApi(() => api.get<Learner>('/learners/me'), []);
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <PageHeader
-        title="My Profile"
-        description="Your personal and guardian details from linked user and learner records."
-      />
-
-      <div className="rounded-xl border border-slate-200/90 bg-white p-6 shadow-xs space-y-5">
-        <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-          <div>
-            <h3 className="text-lg font-semibold text-[#2D3A47]">
-              {csvUser?.name || user?.name}
-            </h3>
-            <p className="text-xs text-[#374151]">Learner ID: {learner.id}</p>
-          </div>
-          <StatusBadge label="Learner" tone="emerald" />
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <p className="text-xs text-[#374151]">Email</p>
-            <p className="mt-0.5 text-sm font-medium text-[#2D3A47]">
-              {csvUser?.email || user?.email}
-            </p>
-          </div>
-          <div>
-            <p className="text-xs text-[#374151]">Phone</p>
-            <p className="mt-0.5 text-sm font-medium text-[#2D3A47]">
-              {csvUser?.phone || user?.phone || '—'}
-            </p>
-          </div>
-          <div>
-            <p className="text-xs text-[#374151]">Date of Birth</p>
-            <p className="mt-0.5 text-sm font-medium text-[#2D3A47]">
-              {learner.dob || '—'}
-            </p>
-          </div>
-          <div>
-            <p className="text-xs text-[#374151]">Address</p>
-            <p className="mt-0.5 text-sm font-medium text-[#2D3A47]">
-              {learner.address || '—'}
-            </p>
-          </div>
-          <div>
-            <p className="text-xs text-[#374151]">Guardian Name</p>
-            <p className="mt-0.5 text-sm font-medium text-[#2D3A47]">
-              {learner.guardian_name || '—'}
-            </p>
-          </div>
-          <div>
-            <p className="text-xs text-[#374151]">Guardian Phone</p>
-            <p className="mt-0.5 text-sm font-medium text-[#2D3A47]">
-              {learner.guardian_phone || '—'}
-            </p>
-          </div>
-        </div>
-      </div>
+    <div className="mx-auto max-w-5xl space-y-6" data-tour="page-profile">
+      <PageHeader title="My Profile" description="Your learner record and account settings. Contact the office to change your date of birth, address or guardian." />
+      {loading && !data && <LoadingState />}
+      {error && <ErrorState message={error} onRetry={reload} />}
+      {data && (
+        <ContentCard title="Learner record">
+          <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+            <KeyValue label="Date of birth" value={formatDate(data.dob)} />
+            <KeyValue label="Address" value={data.address} />
+            <KeyValue label="Guardian" value={data.guardianName ? `${data.guardianName} (${data.guardianPhone || '—'})` : '—'} />
+            <KeyValue label="Primary instructor" value={data.primaryInstructorName || 'Not assigned yet'} />
+            <KeyValue label="Member since" value={formatDate(data.createdAt)} />
+          </dl>
+        </ContentCard>
+      )}
+      <SelfProfileSettings />
     </div>
   );
 }

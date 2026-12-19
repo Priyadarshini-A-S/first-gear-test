@@ -13,39 +13,26 @@ export interface User {
   email: string;
   phone?: string;
   role: Role;
+  learnerId?: string | null;
+  instructorId?: string | null;
 }
 
-export interface MockUser extends User {
-  password: string;
-}
-
-export interface RegisterAdminInput {
+export interface BootstrapAdminInput {
   name: string;
   email: string;
   phone: string;
   password: string;
-  inviteCode?: string;
-}
-
-export interface RegisterLearnerInput {
-  name: string;
-  email: string;
-  phone: string;
-  password: string;
-  dob: string;
-  address: string;
-  guardian_name?: string;
-  guardian_phone?: string;
 }
 
 export interface AuthContextValue {
   user: User | null;
   isAuthenticated: boolean;
+  /** True while a stored session token is being validated on page load. */
+  initializing: boolean;
   hasAdminAccount: boolean;
   login: (email: string, password: string) => Promise<User>;
-  logout: () => void;
-  registerAdmin: (input: RegisterAdminInput) => Promise<User>;
-  registerLearner: (input: RegisterLearnerInput) => Promise<User>;
-  updateSelfProfile: (values: { name: string; email: string; phone: string }) => void;
-  changeSelfPassword: (currentPassword: string, newPassword: string) => void;
+  logout: () => Promise<void>;
+  bootstrapAdmin: (input: BootstrapAdminInput) => Promise<User>;
+  updateSelfProfile: (values: { name: string; email: string; phone: string }) => Promise<void>;
+  changeSelfPassword: (currentPassword: string, newPassword: string) => Promise<void>;
 }

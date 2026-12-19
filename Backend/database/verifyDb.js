@@ -29,6 +29,9 @@ const EXPECTED_TABLES = [
   'instructor_attendance',
   'booking_actual_times',
   'learner_feedback',
+  'payment_events',
+  'vehicle_documents',
+  'schema_migrations',
 ];
 
 async function expectError(client, label, sql, params, expectedCode) {

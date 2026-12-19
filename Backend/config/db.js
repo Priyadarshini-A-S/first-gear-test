@@ -1,57 +1,65 @@
 // config/db.js
-// Central PostgreSQL connection pool using node-postgres (pg).
-// A "pool" reuses open database connections across requests,
-// which is much faster and safer than opening a new connection per query.
+// Central PostgreSQL connection pool (node-postgres).
 
-const { Pool } = require('pg');
+const { Pool, types } = require('pg');
+const logger = require('../lib/logger');
+
+// Return DATE and TIMESTAMP (without time zone) columns as plain strings.
+// Lesson times are wall-clock times at the school; converting them through the
+// Node process time zone would silently shift them.
+types.setTypeParser(1082, (v) => v); // date
+types.setTypeParser(1114, (v) => (v ? v.replace(' ', 'T') : v)); // timestamp
+types.setTypeParser(1700, (v) => (v === null ? null : Number(v))); // numeric -> number (money fits in double)
+types.setTypeParser(20, (v) => (v === null ? null : Number(v))); // bigint counts
+
+const APP_TIMEZONE = process.env.APP_TIMEZONE || 'Asia/Kolkata';
 
 if (!process.env.DATABASE_URL) {
-  console.warn('[DB] Warning: DATABASE_URL is not set in environment variables.');
+  logger.warn('DATABASE_URL is not set; database calls will fail until it is configured.');
 }
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  // Reasonable defaults for local/student MVP development
-  max: 10,
+  max: Number(process.env.PG_POOL_MAX) || 10,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 5000,
+  // Session time zone so LOCALTIMESTAMP / CURRENT_DATE follow the school's clock.
+  options: `-c TimeZone=${APP_TIMEZONE.replace(/[^A-Za-z0-9_/+-]/g, '')}`,
 });
 
-// Log unexpected errors on idle clients so the process does not silently misbehave
 pool.on('error', (err) => {
-  console.error('[DB] Unexpected error on idle PostgreSQL client:', err.message);
+  logger.error('Unexpected error on idle PostgreSQL client', { error: err.message });
 });
 
-/**
- * Helper for running a simple parameterized query.
- * Always pass user inputs in `params` ($1, $2, ...) to prevent SQL injection.
- */
 async function query(text, params) {
   return pool.query(text, params);
 }
 
 /**
- * Checks whether PostgreSQL is reachable right now.
- * Returns { ok: true, serverTime } or { ok: false, error }.
+ * Runs `fn(client)` inside a transaction. Commits on success, rolls back on error.
  */
-async function testDbConnection() {
+async function withTransaction(fn) {
+  const client = await pool.connect();
   try {
-    const result = await pool.query('SELECT NOW() AS server_time, current_database() AS database_name');
-    return {
-      ok: true,
-      database: result.rows[0].database_name,
-      serverTime: result.rows[0].server_time,
-    };
+    await client.query('BEGIN');
+    const result = await fn(client);
+    await client.query('COMMIT');
+    return result;
   } catch (err) {
-    return {
-      ok: false,
-      error: err.message,
-    };
+    await client.query('ROLLBACK').catch(() => {});
+    throw err;
+  } finally {
+    client.release();
   }
 }
 
-module.exports = {
-  pool,
-  query,
-  testDbConnection,
-};
+async function testDbConnection() {
+  try {
+    const result = await pool.query('SELECT NOW() AS server_time, current_database() AS database_name');
+    return { ok: true, database: result.rows[0].database_name, serverTime: result.rows[0].server_time };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+}
+
+module.exports = { pool, query, withTransaction, testDbConnection, APP_TIMEZONE };

@@ -1,13 +1,12 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   AlertCircle,
   ArrowLeft,
   CheckCircle2,
   Eye,
   EyeOff,
-  KeyRound,
   Lock,
   Mail,
   Phone,
@@ -16,7 +15,8 @@ import {
   User as UserIcon,
 } from 'lucide-react';
 import BrandLogo from '../components/common/BrandLogo';
-import { ADMIN_INVITE_CODE, useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/AuthContext';
+import { ApiError } from '../lib/api';
 
 interface FieldErrors {
   name?: string;
@@ -27,15 +27,9 @@ interface FieldErrors {
 }
 
 export default function AdminRegister() {
-  const { hasAdminAccount, registerAdmin } = useAuth();
-  const [searchParams] = useSearchParams();
-
-  const initialInvite = searchParams.get('invite') || '';
-  const [inviteCode, setInviteCode] = useState(initialInvite);
-  const [inviteUnlocked, setInviteUnlocked] = useState(
-    !hasAdminAccount || initialInvite === ADMIN_INVITE_CODE
-  );
-  const [inviteError, setInviteError] = useState('');
+  // Public registration only exists to create the very first Admin account.
+  // Afterwards, Admins create other accounts under Settings > Users.
+  const { hasAdminAccount, bootstrapAdmin } = useAuth();
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -48,18 +42,6 @@ export default function AdminRegister() {
   const [submitError, setSubmitError] = useState('');
   const [registeredEmail, setRegisteredEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleUnlockInvite = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (inviteCode.trim() === ADMIN_INVITE_CODE) {
-      setInviteUnlocked(true);
-      setInviteError('');
-    } else {
-      setInviteError(
-        'Invalid invitation code. Unrestricted Admin registration is not permitted.'
-      );
-    }
-  };
 
   const validate = (): boolean => {
     const next: FieldErrors = {};
@@ -78,8 +60,8 @@ export default function AdminRegister() {
     }
     if (!password) {
       next.password = 'Password is required.';
-    } else if (password.length < 8) {
-      next.password = 'Password must be at least 8 characters.';
+    } else if (password.length < 8 || !/[A-Za-z]/.test(password) || !/\d/.test(password)) {
+      next.password = 'Use at least 8 characters including a letter and a number.';
     }
     if (!confirmPassword) {
       next.confirmPassword = 'Please confirm your password.';
@@ -98,15 +80,13 @@ export default function AdminRegister() {
 
     setIsSubmitting(true);
     try {
-      const created = await registerAdmin({
-        name,
-        email,
-        phone,
-        password,
-        inviteCode: inviteCode.trim() || ADMIN_INVITE_CODE,
-      });
+      const created = await bootstrapAdmin({ name, email, phone, password });
       setRegisteredEmail(created.email);
     } catch (err: unknown) {
+      if (err instanceof ApiError) {
+        const fe = err.fieldErrors();
+        if (Object.keys(fe).length) setFieldErrors(fe as FieldErrors);
+      }
       setSubmitError(
         err instanceof Error ? err.message : 'Unable to register Admin account.'
       );
@@ -138,18 +118,13 @@ export default function AdminRegister() {
               </div>
               <div>
                 <h2 className="text-lg font-semibold text-[#2D3A47]">
-                  Admin Account Created (Mock State)
+                  Admin Account Created
                 </h2>
                 <p className="mt-1 text-sm text-[#2D3A47]">
                   <span className="font-medium text-[#2D3A47]">
                     {registeredEmail}
                   </span>{' '}
-                  has been registered with the fixed <strong>Admin</strong>{' '}
-                  role for this session.
-                </p>
-                <p className="mt-2 rounded-lg bg-slate-50 p-3 text-xs text-[#374151]">
-                  Note: Persistence across page refreshes and real registration
-                  security require backend API integration.
+                  has been registered as the school's first <strong>Admin</strong>.
                 </p>
               </div>
               <Link
@@ -159,66 +134,24 @@ export default function AdminRegister() {
                 <span>Proceed to Sign In</span>
               </Link>
             </div>
-          ) : hasAdminAccount && !inviteUnlocked ? (
+          ) : hasAdminAccount ? (
             <div className="space-y-5">
               <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-sm text-amber-900">
                 <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
                 <div>
-                  <p className="font-semibold">
-                    Public Admin Registration Disabled
-                  </p>
+                  <p className="font-semibold">Admin registration is closed</p>
                   <p className="mt-1 text-xs text-amber-800">
-                    An Administrator account already exists. Additional Admin
-                    accounts can only be registered with an authorized
-                    invitation code.
+                    This school already has an Administrator. New Admin and Staff
+                    accounts are created by an existing Admin under Settings &gt; Users.
                   </p>
                 </div>
               </div>
-
-              {inviteError && (
-                <div
-                  role="alert"
-                  className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700"
-                >
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                  <span>{inviteError}</span>
-                </div>
-              )}
-
-              <form onSubmit={handleUnlockInvite} className="space-y-4">
-                <div>
-                  <label
-                    htmlFor="invite-code"
-                    className="block text-sm font-medium text-[#2D3A47]"
-                  >
-                    Authorized Invitation Code
-                  </label>
-                  <div className="relative mt-1.5">
-                    <KeyRound className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#374151]" />
-                    <input
-                      id="invite-code"
-                      type="text"
-                      value={inviteCode}
-                      onChange={(e) => {
-                        setInviteCode(e.target.value);
-                        if (inviteError) setInviteError('');
-                      }}
-                      placeholder="Enter invitation code"
-                      className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3.5 text-sm text-[#2D3A47] focus:border-[#B46A72] focus:outline-none focus:ring-2 focus:ring-[#B46A72]/20"
-                    />
-                  </div>
-                  <p className="mt-1.5 text-[11px] text-[#374151]">
-                    Demo invite code: <code>{ADMIN_INVITE_CODE}</code>
-                  </p>
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full rounded-lg bg-[#2D3A47] px-4 py-2.5 text-sm font-medium text-white hover:bg-slate-800 transition-colors cursor-pointer"
-                >
-                  Verify Invitation
-                </button>
-              </form>
+              <Link
+                to="/login"
+                className="inline-flex w-full items-center justify-center rounded-lg bg-[#2D3A47] px-4 py-2.5 text-sm font-medium text-white hover:bg-slate-800 transition-colors"
+              >
+                Go to Sign In
+              </Link>
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="space-y-4">

@@ -1,0 +1,57 @@
+/* FirstGear styling for driver.js popovers */
+.driver-popover.firstgear-tour {
+  background: #ffffff;
+  color: #2d3a47;
+  border: 1px solid #e4dccb;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(45, 58, 71, 0.18);
+  max-width: 340px;
+  font-family: inherit;
+}
+.driver-popover.firstgear-tour .driver-popover-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #2d3a47;
+}
+.driver-popover.firstgear-tour .driver-popover-description {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #374151;
+}
+.driver-popover.firstgear-tour .driver-popover-progress-text {
+  font-size: 12px;
+  color: #374151;
+}
+.driver-popover.firstgear-tour .driver-popover-footer button {
+  border-radius: 8px;
+  border: 1px solid #e4dccb;
+  background: #ffffff;
+  color: #2d3a47;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  text-shadow: none;
+}
+.driver-popover.firstgear-tour .driver-popover-footer .driver-popover-next-btn {
+  background: #b46a72;
+  border-color: #b46a72;
+  color: #ffffff;
+}
+.driver-popover.firstgear-tour .driver-popover-footer .driver-popover-next-btn:hover {
+  background: #9c565e;
+}
+.driver-popover.firstgear-tour .driver-popover-close-btn {
+  color: #374151;
+}
+.driver-popover.firstgear-tour .driver-popover-arrow-side-bottom.driver-popover-arrow {
+  border-bottom-color: #ffffff;
+}
+.driver-popover.firstgear-tour .driver-popover-arrow-side-top.driver-popover-arrow {
+  border-top-color: #ffffff;
+}
+.driver-popover.firstgear-tour .driver-popover-arrow-side-left.driver-popover-arrow {
+  border-left-color: #ffffff;
+}
+.driver-popover.firstgear-tour .driver-popover-arrow-side-right.driver-popover-arrow {
+  border-right-color: #ffffff;
+}

@@ -1,165 +1,97 @@
-﻿import { useMemo, useState } from 'react';
+﻿import { useState } from 'react';
 import DataTable from '../../components/common/DataTable';
 import type { TableColumn } from '../../components/common/DataTable';
-import EmptyState from '../../components/common/EmptyState';
+import Modal from '../../components/common/Modal';
 import PageHeader from '../../components/common/PageHeader';
 import SearchFilterBar from '../../components/common/SearchFilterBar';
 import StatusBadge from '../../components/common/StatusBadge';
-import type { BadgeTone } from '../../components/common/StatusBadge';
-import { useAuth } from '../../context/AuthContext';
-import {
-  getInstructorByUserId,
-  getLearnersForInstructor,
-} from '../../data/csvQueries';
-import type { JoinedInstructorLearner } from '../../data/csvQueries';
-import type { CsvEnrollmentStatus } from '../../types/csv';
-
-const ENROLLMENT_TONE: Record<CsvEnrollmentStatus, BadgeTone> = {
-  ACTIVE: 'teal',
-  COMPLETED: 'emerald',
-  PAUSED: 'amber',
-};
+import { ErrorState, KeyValue, LoadingState, Pagination, ProgressBar } from '../../components/common/ui';
+import { useApi, useDebounced } from '../../hooks/useApi';
+import { api } from '../../lib/api';
+import { LESSON_STATUS, LICENCE_STATUS, SKILLS, formatDate, formatDateTime } from '../../lib/format';
+import type { Learner, Lesson, SkillScores } from '../../types/api';
 
 export default function InstructorLearners() {
-  const { user } = useAuth();
-  const instructor = user ? getInstructorByUserId(user.id) : null;
-
-  const learners = useMemo(
-    () => (instructor ? getLearnersForInstructor(instructor.id) : []),
-    [instructor]
-  );
-
   const [search, setSearch] = useState('');
+  const [page, setPage] = useState(1);
+  const [selected, setSelected] = useState<string | null>(null);
+  const q = useDebounced(search);
+  const { data, loading, error, reload } = useApi(() => api.getPaged<Learner>('/learners', { search: q, page, pageSize: 20 }), [q, page]);
 
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return learners.filter((item) => {
-      const name = item.user?.name.toLowerCase() || '';
-      const phone = item.user?.phone.toLowerCase() || '';
-      const address = item.learner.address.toLowerCase();
-      return !q || name.includes(q) || phone.includes(q) || address.includes(q);
-    });
-  }, [learners, search]);
-
-  if (!instructor) {
-    return (
-      <div className="mx-auto max-w-4xl rounded-xl border border-slate-200 bg-white p-6">
-        <EmptyState title="Instructor profile not found" />
-      </div>
-    );
-  }
-
-  const columns: TableColumn<JoinedInstructorLearner>[] = [
-    {
-      key: 'learner',
-      header: 'Learner',
-      render: (item) => (
-        <div>
-          <p className="font-medium text-[#2D3A47]">
-            {item.user?.name || 'Unknown'}
-          </p>
-          <p className="text-xs text-[#374151]">
-            {item.user?.phone || '—'} · DOB: {item.learner.dob || '—'}
-          </p>
-        </div>
-      ),
-    },
-    {
-      key: 'address',
-      header: 'Address',
-      headerClassName: 'hidden md:table-cell',
-      cellClassName: 'hidden md:table-cell text-xs text-[#2D3A47]',
-      render: (item) => item.learner.address || '—',
-    },
-    {
-      key: 'guardian',
-      header: 'Guardian',
-      headerClassName: 'hidden lg:table-cell',
-      cellClassName: 'hidden lg:table-cell',
-      render: (item) =>
-        item.learner.guardian_name ? (
-          <div>
-            <p className="text-xs font-medium text-[#2D3A47]">
-              {item.learner.guardian_name}
-            </p>
-            <p className="text-[11px] text-[#374151]">
-              {item.learner.guardian_phone || '—'}
-            </p>
-          </div>
-        ) : (
-          <span className="text-xs text-[#374151]">—</span>
-        ),
-    },
-    {
-      key: 'course',
-      header: 'Enrolled Course & Progress',
-      render: (item) => {
-        const primary = item.enrollments[0];
-        if (!primary) {
-          return <span className="text-xs text-[#374151]">No enrollment</span>;
-        }
-        const { enrollment, course } = primary;
-        const pct = Math.round(
-          (enrollment.completed_lessons /
-            Math.max(enrollment.total_lessons, 1)) *
-            100
-        );
-        return (
-          <div className="min-w-[160px]">
-            <p className="text-xs font-medium text-[#2D3A47]">
-              {course?.name || 'Course'}
-            </p>
-            <div className="mt-1 flex items-center gap-2">
-              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100">
-                <div
-                  className="h-full rounded-full bg-[#B46A72]"
-                  style={{ width: `${pct}%` }}
-                />
-              </div>
-              <span className="text-[11px] text-[#374151]">
-                {enrollment.completed_lessons}/{enrollment.total_lessons}
-              </span>
-            </div>
-          </div>
-        );
-      },
-    },
-    {
-      key: 'status',
-      header: 'Enrollment Status',
-      render: (item) => {
-        const primary = item.enrollments[0];
-        return primary ? (
-          <StatusBadge
-            label={primary.enrollment.status}
-            tone={ENROLLMENT_TONE[primary.enrollment.status]}
-          />
-        ) : (
-          <span className="text-xs text-[#374151]">—</span>
-        );
-      },
-    },
+  const columns: TableColumn<Learner>[] = [
+    { key: 'name', header: 'Learner', render: (l) => <div><p className="font-medium">{l.name}</p><p className="text-xs text-[#374151]">{l.phone}</p></div> },
+    { key: 'course', header: 'Course', render: (l) => l.courseNames || '—' },
+    { key: 'progress', header: 'Progress', render: (l) => <span className="tabular-nums">{l.completedLessons}/{l.totalLessons || '—'} lessons</span> },
+    { key: 'next', header: 'Next lesson', render: (l) => (l.nextLessonAt ? formatDateTime(l.nextLessonAt) : '—') },
+    { key: 'licence', header: 'Licence', render: (l) => <StatusBadge label={LICENCE_STATUS[l.licenceStatus].label} tone={LICENCE_STATUS[l.licenceStatus].tone} /> },
+    { key: 'primary', header: '', render: (l) => (l.primaryInstructorName ? <StatusBadge label="Primary learner" tone="teal" /> : null) },
+    { key: 'open', header: '', render: (l) => <button type="button" onClick={() => setSelected(l.id)} className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium hover:bg-slate-50 cursor-pointer">View</button> },
   ];
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6">
-      <PageHeader
-        title="My Learners"
-        description="Learners associated with you through assigned bookings."
-      />
-
-      <SearchFilterBar
-        searchValue={search}
-        onSearchChange={setSearch}
-        searchPlaceholder="Search learners by name, phone, or address..."
-      />
-
-      <DataTable
-        columns={columns}
-        data={filtered}
-        keyExtractor={(item) => item.learner.id}
-        emptyTitle="No learners found"
-      />
+    <div className="mx-auto max-w-6xl space-y-5" data-tour="page-my-learners">
+      <PageHeader title="My Learners" description="Learners assigned to you as primary instructor or booked with you." />
+      <SearchFilterBar searchValue={search} onSearchChange={(v) => { setSearch(v); setPage(1); }} searchPlaceholder="Search by name or phone" />
+      {error && <ErrorState message={error} onRetry={reload} />}
+      {loading && !data ? <LoadingState /> : data && (
+        <>
+          <DataTable columns={columns} data={data.data} keyExtractor={(l) => l.id} emptyTitle="No learners assigned yet" />
+          <Pagination page={data.pagination.page} totalPages={data.pagination.totalPages} total={data.pagination.total} onPage={setPage} />
+        </>
+      )}
+      <LearnerDetail learnerId={selected} onClose={() => setSelected(null)} />
     </div>
+  );
+}
+
+function LearnerDetail({ learnerId, onClose }: { learnerId: string | null; onClose: () => void }) {
+  const learner = useApi(() => (learnerId ? api.get<Learner>(`/learners/${learnerId}`) : Promise.resolve(null)), [learnerId]);
+  const lessons = useApi(
+    () => (learnerId ? api.getPaged<Lesson>('/lessons', { learnerId, pageSize: 10, sort: 'startAt', order: 'desc' }).then((r) => r.data) : Promise.resolve([])),
+    [learnerId]
+  );
+  const l = learner.data;
+  return (
+    <Modal isOpen={Boolean(learnerId)} title={l?.name || 'Learner'} subtitle={l?.phone} onClose={onClose} maxWidthClass="max-w-2xl">
+      {learner.loading && !l && <LoadingState />}
+      {learner.error && <ErrorState message={learner.error} />}
+      {l && (
+        <div className="space-y-5">
+          <dl className="grid grid-cols-2 gap-4">
+            <KeyValue label="Licence status" value={<StatusBadge label={LICENCE_STATUS[l.licenceStatus].label} tone={LICENCE_STATUS[l.licenceStatus].tone} />} />
+            <KeyValue label="Primary instructor" value={l.primaryInstructorName || '—'} />
+          </dl>
+          {l.enrollments?.map((e) => (
+            <div key={e.id} className="rounded-xl border border-[#E4DCCB] p-3">
+              <p className="mb-2 text-sm font-medium">{e.courseName}</p>
+              <ProgressBar value={e.completedLessons} max={e.totalLessons} label="Lessons completed" />
+            </div>
+          ))}
+          <div>
+            <h4 className="mb-2 text-sm font-semibold">Your recent lessons with {l.name.split(' ')[0]}</h4>
+            {lessons.data?.length ? (
+              <ul className="divide-y divide-slate-100 text-sm">
+                {lessons.data.map((ls) => (
+                  <li key={ls.id} className="py-2">
+                    <div className="flex items-center justify-between">
+                      <span className="tabular-nums">{formatDate(ls.startAt)}</span>
+                      <StatusBadge label={LESSON_STATUS[ls.status].label} tone={LESSON_STATUS[ls.status].tone} />
+                    </div>
+                    {ls.record && (
+                      <p className="mt-1 text-xs text-[#374151]">
+                        {SKILLS.filter((s) => ls.record?.skillScores?.[s.key as keyof SkillScores]).map((s) => `${s.label} ${ls.record?.skillScores[s.key as keyof SkillScores]}/5`).join(' · ')}
+                        {ls.record.progressNotes ? ` — ${ls.record.progressNotes}` : ''}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm text-[#374151]">No lessons yet.</p>
+            )}
+          </div>
+        </div>
+      )}
+    </Modal>
   );
 }

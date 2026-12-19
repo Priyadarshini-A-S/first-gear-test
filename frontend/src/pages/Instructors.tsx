@@ -1,539 +1,182 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import {
-  Calendar,
-  Eye,
-  Mail,
-  Pencil,
-  Phone,
-  Plus,
-} from 'lucide-react';
+import { Copy, UserPlus } from 'lucide-react';
 import DataTable from '../components/common/DataTable';
 import type { TableColumn } from '../components/common/DataTable';
 import Modal from '../components/common/Modal';
 import PageHeader from '../components/common/PageHeader';
 import SearchFilterBar from '../components/common/SearchFilterBar';
 import StatusBadge from '../components/common/StatusBadge';
-import type { BadgeTone } from '../components/common/StatusBadge';
-import {
-  getCourseHistoryList,
-  saveInstructorAssignedCourses,
-} from '../data/attendanceStore';
-import { MOCK_INSTRUCTORS } from '../data/mockAdminData';
-import type { InstructorRecord, InstructorStatus } from '../types/admin';
-
-const INSTRUCTORS_STORAGE_KEY = 'firstgear_admin_instructors_v1';
-
-const STATUS_TONE: Record<InstructorStatus, BadgeTone> = {
-  Active: 'emerald',
-  'On Leave': 'amber',
-  Inactive: 'slate',
-};
-
-interface InstructorFormState {
-  name: string;
-  email: string;
-  phone: string;
-  gender: 'Male' | 'Female' | 'Other';
-  course: string;
-  status: InstructorStatus;
-}
-
-const DEFAULT_FORM: InstructorFormState = {
-  name: '',
-  email: '',
-  phone: '',
-  gender: 'Male',
-  course: 'Car Learner',
-  status: 'Active',
-};
-
-function loadInitialInstructors(): InstructorRecord[] {
-  try {
-    const raw = localStorage.getItem(INSTRUCTORS_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as InstructorRecord[];
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-    }
-  } catch {
-    // Fallback to mock
-  }
-  return MOCK_INSTRUCTORS;
-}
+import { Button, ErrorState, FILTER_SELECT_CLASS, LoadingState, Notice, Pagination, SelectField, TextField, useFlash } from '../components/common/ui';
+import { useAuth } from '../context/AuthContext';
+import { useApi, useDebounced } from '../hooks/useApi';
+import { ApiError, api, errorMessage } from '../lib/api';
+import { formatCurrency } from '../lib/format';
+import type { Instructor } from '../types/api';
 
 export default function Instructors() {
-  const availableCourses = useMemo(() => getCourseHistoryList(), []);
-  const [instructors, setInstructors] = useState<InstructorRecord[]>(
-    loadInitialInstructors
-  );
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
   const [search, setSearch] = useState('');
-  const [courseFilter, setCourseFilter] = useState('all');
-  const [statusFilter, setStatusFilter] = useState('all');
+  const [status, setStatus] = useState('');
+  const [page, setPage] = useState(1);
+  const q = useDebounced(search);
+  const [editing, setEditing] = useState<Instructor | 'new' | null>(null);
+  const [created, setCreated] = useState<Instructor | null>(null);
+  const { flash, success } = useFlash();
+  const { data, loading, error, reload } = useApi(() => api.getPaged<Instructor>('/instructors', { search: q, status, page, pageSize: 25 }), [q, status, page]);
 
-  const [isFormOpen, setIsFormOpen] = useState(false);
-  const [editing, setEditing] = useState<InstructorRecord | null>(null);
-  const [form, setForm] = useState<InstructorFormState>(DEFAULT_FORM);
-  const [viewing, setViewing] = useState<InstructorRecord | null>(null);
-
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return instructors.filter((item) => {
-      const matchesSearch =
-        !q ||
-        item.name.toLowerCase().includes(q) ||
-        item.email.toLowerCase().includes(q) ||
-        item.id.toLowerCase().includes(q);
-      const itemCourses = item.courses || ['Car Learner'];
-      const matchesCourse =
-        courseFilter === 'all' || itemCourses.includes(courseFilter);
-      const matchesStatus =
-        statusFilter === 'all' || item.status === statusFilter;
-      return matchesSearch && matchesCourse && matchesStatus;
-    });
-  }, [instructors, search, courseFilter, statusFilter]);
-
-  const openAdd = () => {
-    setEditing(null);
-    setForm(DEFAULT_FORM);
-    setIsFormOpen(true);
-  };
-
-  const openEdit = (item: InstructorRecord) => {
-    setEditing(item);
-    setForm({
-      name: item.name,
-      email: item.email,
-      phone: item.phone,
-      gender: item.gender || 'Male',
-      course: item.courses?.[0] || 'Car Learner',
-      status: item.status,
-    });
-    setIsFormOpen(true);
-  };
-
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!form.name.trim() || !form.email.trim() || !form.course) return;
-
-    const selectedCourses = [form.course];
-
-    let updatedList: InstructorRecord[];
-    if (editing) {
-      updatedList = instructors.map((item) =>
-        item.id === editing.id
-          ? {
-              ...item,
-              name: form.name.trim(),
-              email: form.email.trim(),
-              phone: form.phone.trim() || item.phone,
-              gender: form.gender,
-              courses: selectedCourses,
-              status: form.status,
-            }
-          : item
-      );
-      saveInstructorAssignedCourses(
-        editing.id,
-        form.email.trim(),
-        selectedCourses
-      );
-    } else {
-      const newId = `INS-${200 + instructors.length + 1}`;
-      const created: InstructorRecord = {
-        id: newId,
-        name: form.name.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim() || '+1 (555) 310-0000',
-        gender: form.gender,
-        courses: selectedCourses,
-        transmission: 'Both',
-        status: form.status,
-        availabilityDays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
-        workingHours: '09:00 AM – 05:00 PM',
-        assignedLearners: [],
-        attendanceRate: '100%',
-        lessonsThisMonth: 0,
-        lessonHistory: [],
-      };
-      updatedList = [created, ...instructors];
-      saveInstructorAssignedCourses(newId, created.email, selectedCourses);
-    }
-
-    setInstructors(updatedList);
-    try {
-      localStorage.setItem(
-        INSTRUCTORS_STORAGE_KEY,
-        JSON.stringify(updatedList)
-      );
-    } catch {
-      // Ignore storage errors
-    }
-    setIsFormOpen(false);
-  };
-
-  const columns: TableColumn<InstructorRecord>[] = [
-    {
-      key: 'instructor',
-      header: 'Instructor',
-      render: (item) => (
-        <div>
-          <p className="font-medium text-[#2D3A47]">
-            {item.name}{' '}
-            <span className="ml-1 text-xs font-normal text-[#374151]">
-              {item.id}
-            </span>
-          </p>
-          <p className="text-xs text-[#374151]">{item.email}</p>
-        </div>
-      ),
-    },
-    {
-      key: 'courses',
-      header: 'Course(s)',
-      render: (item) => {
-        const list = item.courses && item.courses.length > 0 ? item.courses : ['Car Learner'];
-        return (
-          <div className="flex flex-wrap gap-1">
-            {list.map((c) => (
-              <span
-                key={c}
-                className="rounded-md bg-[#FFF7E6] border border-[#2D3A47]/15 px-2 py-0.5 text-[11px] font-semibold text-[#2D3A47]"
-              >
-                {c}
-              </span>
-            ))}
-          </div>
-        );
-      },
-    },
-    {
-      key: 'schedule',
-      header: 'Availability',
-      headerClassName: 'hidden md:table-cell',
-      cellClassName: 'hidden md:table-cell',
-      render: (item) => (
-        <div>
-          <p className="text-xs font-medium text-[#2D3A47]">
-            {item.availabilityDays.join(', ')}
-          </p>
-          <p className="text-[11px] text-[#374151]">{item.workingHours}</p>
-        </div>
-      ),
-    },
-    {
-      key: 'attendance',
-      header: 'Attendance',
-      headerClassName: 'hidden sm:table-cell',
-      cellClassName: 'hidden sm:table-cell',
-      render: (item) => (
-        <span className="text-xs font-medium text-[#2D3A47]">
-          {item.attendanceRate} ({item.lessonsThisMonth} lessons)
-        </span>
-      ),
-    },
-    {
-      key: 'status',
-      header: 'Status',
-      render: (item) => (
-        <StatusBadge
-          label={item.status}
-          tone={STATUS_TONE[item.status]}
-          dot
-        />
-      ),
-    },
-    {
-      key: 'actions',
-      header: 'Actions',
-      headerClassName: 'text-right',
-      render: (item) => (
-        <div className="flex items-center justify-end gap-2">
-          <button
-            type="button"
-            onClick={() => setViewing(item)}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
-          >
-            <Eye className="h-3.5 w-3.5" />
-            <span>Profile</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => openEdit(item)}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
-          >
-            <Pencil className="h-3.5 w-3.5" />
-            <span>Edit</span>
-          </button>
-        </div>
-      ),
-    },
+  const columns: TableColumn<Instructor>[] = [
+    { key: 'name', header: 'Instructor', render: (i) => <div><p className="font-medium">{i.name}</p><p className="text-xs text-[#374151]">{i.email} · {i.phone}</p></div> },
+    { key: 'qual', header: 'Qualified for', render: (i) => <div className="flex gap-1">{i.qualifications.map((q2) => <StatusBadge key={q2} label={q2 === 'LMV' ? 'Car (LMV)' : 'Two-wheeler (MCWG)'} tone="sky" />)}</div> },
+    { key: 'exp', header: 'Experience', render: (i) => (i.experienceYears !== null ? `${i.experienceYears} yrs` : '—') },
+    { key: 'learners', header: 'Learners', render: (i) => <span className="tabular-nums">{i.primaryLearners} primary · {i.taughtLearners} taught</span> },
+    { key: 'lessons', header: 'Lessons', render: (i) => <span className="tabular-nums">{i.upcomingLessons} upcoming · {i.completedLessons} done</span> },
+    ...(isAdmin ? [{ key: 'salary', header: 'Salary', render: (i: Instructor) => (i.monthlySalary != null ? formatCurrency(i.monthlySalary) : '—') }] : []),
+    { key: 'status', header: 'Status', render: (i) => <div className="flex flex-col gap-1"><StatusBadge label={i.status === 'ACTIVE' ? 'Active' : 'On leave'} tone={i.status === 'ACTIVE' ? 'emerald' : 'amber'} dot />{!i.isActive && <StatusBadge label="Account disabled" tone="slate" />}</div> },
+    ...(isAdmin ? [{ key: 'edit', header: '', render: (i: Instructor) => <Button size="sm" variant="secondary" onClick={() => setEditing(i)}>Edit</Button> }] : []),
   ];
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6">
+    <div className="mx-auto max-w-7xl space-y-5" data-tour="page-instructors">
       <PageHeader
         title="Instructors"
-        description="Manage driving instructors, schedules, assigned learners, and attendance."
-        actions={
-          <button
-            type="button"
-            onClick={openAdd}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#B46A72] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#9C565E] cursor-pointer"
-          >
-            <Plus className="h-4 w-4" />
-            <span>Add Instructor</span>
-          </button>
-        }
+        description="Instructor profiles, qualifications and availability. Qualifications decide which vehicles an instructor can be booked on."
+        actions={isAdmin && <Button icon={<UserPlus className="h-4 w-4" />} onClick={() => setEditing('new')}>Add instructor</Button>}
       />
-
+      {flash}
+      {created?.temporaryPassword && (
+        <Notice tone="warning" onClose={() => setCreated(null)}>
+          {created.name} can sign in with {created.email} and temporary password <code className="rounded bg-white px-1">{created.temporaryPassword}</code>{' '}
+          <button type="button" className="inline-flex items-center gap-1 text-xs underline cursor-pointer" onClick={() => navigator.clipboard?.writeText(created.temporaryPassword || '')}><Copy className="h-3 w-3" />Copy</button>. It is shown only once.
+        </Notice>
+      )}
       <SearchFilterBar
         searchValue={search}
-        onSearchChange={setSearch}
-        searchPlaceholder="Search instructors by name, email, or ID..."
+        onSearchChange={(v) => { setSearch(v); setPage(1); }}
+        searchPlaceholder="Search instructors"
         filters={
-          <>
-            <select
-              value={courseFilter}
-              onChange={(e) => setCourseFilter(e.target.value)}
-              aria-label="Filter by course"
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#2D3A47] focus:border-[#B46A72] focus:outline-none"
-            >
-              <option value="all">All Courses</option>
-              {availableCourses.map((c) => (
-                <option key={c.id} value={c.name}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
-
-            <select
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              aria-label="Filter by status"
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#2D3A47] focus:border-[#B46A72] focus:outline-none"
-            >
-              <option value="all">All Statuses</option>
-              <option value="Active">Active</option>
-              <option value="On Leave">On Leave</option>
-              <option value="Inactive">Inactive</option>
-            </select>
-          </>
+          <select aria-label="Status" className={FILTER_SELECT_CLASS} value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }}>
+            <option value="">All statuses</option>
+            <option value="ACTIVE">Active</option>
+            <option value="ON_LEAVE">On leave</option>
+          </select>
         }
       />
-
-      <DataTable
-        columns={columns}
-        data={filtered}
-        keyExtractor={(item) => item.id}
-        emptyTitle="No instructors found"
+      {error && <ErrorState message={error} onRetry={reload} />}
+      {loading && !data ? <LoadingState /> : data && (
+        <>
+          <DataTable columns={columns} data={data.data} keyExtractor={(i) => i.id} emptyTitle="No instructors found" />
+          <Pagination page={data.pagination.page} totalPages={data.pagination.totalPages} total={data.pagination.total} onPage={setPage} />
+        </>
+      )}
+      <InstructorFormModal
+        instructor={editing}
+        onClose={() => setEditing(null)}
+        onSaved={(i, isNew) => {
+          setEditing(null);
+          if (isNew) setCreated(i);
+          success(isNew ? `${i.name} added.` : 'Instructor updated.');
+          reload();
+        }}
       />
-
-      {/* Add / Edit Modal */}
-      <Modal
-        isOpen={isFormOpen}
-        title={editing ? `Edit ${editing.name}` : 'Add Instructor'}
-        onClose={() => setIsFormOpen(false)}
-      >
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label className="block text-sm font-medium text-[#2D3A47]">
-                Full Name
-              </label>
-              <input
-                required
-                type="text"
-                value={form.name}
-                onChange={(e) =>
-                  setForm((prev) => ({ ...prev, name: e.target.value }))
-                }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-[#2D3A47]">
-                Email
-              </label>
-              <input
-                required
-                type="email"
-                value={form.email}
-                onChange={(e) =>
-                  setForm((prev) => ({ ...prev, email: e.target.value }))
-                }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-[#2D3A47]">
-                Phone
-              </label>
-              <input
-                type="tel"
-                value={form.phone}
-                onChange={(e) =>
-                  setForm((prev) => ({ ...prev, phone: e.target.value }))
-                }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-[#2D3A47]">
-                Gender
-              </label>
-              <select
-                value={form.gender}
-                onChange={(e) =>
-                  setForm((prev) => ({
-                    ...prev,
-                    gender: e.target.value as InstructorFormState['gender'],
-                  }))
-                }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
-              >
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-[#2D3A47]">
-                Assigned Course *
-              </label>
-              <select
-                required
-                value={form.course}
-                onChange={(e) =>
-                  setForm((prev) => ({
-                    ...prev,
-                    course: e.target.value,
-                  }))
-                }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#2D3A47] focus:border-[#B46A72] focus:outline-none"
-              >
-                {availableCourses.map((c) => (
-                  <option key={c.id} value={c.name}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-[#2D3A47]">
-                Status
-              </label>
-              <select
-                value={form.status}
-                onChange={(e) =>
-                  setForm((prev) => ({
-                    ...prev,
-                    status: e.target.value as InstructorStatus,
-                  }))
-                }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
-              >
-                <option value="Active">Active</option>
-                <option value="On Leave">On Leave</option>
-                <option value="Inactive">Inactive</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="flex justify-end gap-2.5 border-t border-slate-100 pt-4">
-            <button
-              type="button"
-              onClick={() => setIsFormOpen(false)}
-              className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-[#2D3A47] hover:bg-slate-50 cursor-pointer"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="rounded-lg bg-[#B46A72] px-4 py-2 text-sm font-medium text-white hover:bg-[#9C565E] cursor-pointer"
-            >
-              {editing ? 'Save Changes' : 'Add Instructor'}
-            </button>
-          </div>
-        </form>
-      </Modal>
-
-      {/* Instructor Profile Modal */}
-      <Modal
-        isOpen={Boolean(viewing)}
-        title={viewing?.name || 'Instructor Profile'}
-        subtitle={viewing ? `${viewing.id} · ${viewing.transmission}` : undefined}
-        onClose={() => setViewing(null)}
-        maxWidthClass="max-w-2xl"
-      >
-        {viewing && (
-          <div className="space-y-5">
-            <div className="grid grid-cols-1 gap-4 rounded-xl bg-[#FFF7E6] p-4 sm:grid-cols-2">
-              <div className="flex items-center gap-2 text-sm text-[#2D3A47]">
-                <Mail className="h-4 w-4 text-[#374151]" />
-                <span>{viewing.email}</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm text-[#2D3A47]">
-                <Phone className="h-4 w-4 text-[#374151]" />
-                <span>{viewing.phone}</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm text-[#2D3A47]">
-                <Calendar className="h-4 w-4 text-[#374151]" />
-                <span>
-                  {viewing.availabilityDays.join(', ')} · {viewing.workingHours}
-                </span>
-              </div>
-              <div className="text-sm text-[#2D3A47]">
-                Attendance:{' '}
-                <span className="font-semibold text-[#B46A72]">
-                  {viewing.attendanceRate}
-                </span>{' '}
-                ({viewing.lessonsThisMonth} lessons this month)
-              </div>
-            </div>
-
-            <div>
-              <h4 className="text-sm font-semibold text-[#2D3A47]">
-                Assigned Learners ({viewing.assignedLearners.length})
-              </h4>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {viewing.assignedLearners.length === 0 ? (
-                  <p className="text-xs text-[#374151]">No assigned learners.</p>
-                ) : (
-                  viewing.assignedLearners.map((name) => (
-                    <StatusBadge key={name} label={name} tone="teal" />
-                  ))
-                )}
-              </div>
-            </div>
-
-            <div>
-              <h4 className="text-sm font-semibold text-[#2D3A47]">
-                Recent Lesson History
-              </h4>
-              <div className="mt-2 space-y-2">
-                {viewing.lessonHistory.length === 0 ? (
-                  <p className="text-xs text-[#374151]">No lesson history yet.</p>
-                ) : (
-                  viewing.lessonHistory.map((item) => (
-                    <div
-                      key={item.id}
-                      className="flex items-center justify-between rounded-lg border border-slate-200 p-3 text-sm"
-                    >
-                      <div>
-                        <p className="font-medium text-[#2D3A47]">
-                          {item.learnerName} — {item.topic}
-                        </p>
-                        <p className="text-xs text-[#374151]">{item.date}</p>
-                      </div>
-                      <StatusBadge label={item.status} tone="emerald" />
-                    </div>
-                  ))
-                )}
-              </div>
-            </div>
-          </div>
-        )}
-      </Modal>
     </div>
+  );
+}
+
+function InstructorFormModal({ instructor, onClose, onSaved }: { instructor: Instructor | 'new' | null; onClose: () => void; onSaved: (i: Instructor, isNew: boolean) => void }) {
+  const isNew = instructor === 'new';
+  const existing = instructor && instructor !== 'new' ? instructor : null;
+  const [v, setV] = useState({ name: '', email: '', phone: '', gender: '', lmv: true, mcwg: false, status: 'ACTIVE', isActive: true, experienceYears: '', weeklyWorkingHours: '', monthlySalary: '', password: '' });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    setErrors({});
+    setError('');
+    if (existing) {
+      setV({
+        name: existing.name, email: existing.email, phone: existing.phone, gender: existing.gender || '',
+        lmv: existing.qualifications.includes('LMV'), mcwg: existing.qualifications.includes('MCWG'),
+        status: existing.status, isActive: existing.isActive,
+        experienceYears: existing.experienceYears?.toString() || '', weeklyWorkingHours: existing.weeklyWorkingHours?.toString() || '',
+        monthlySalary: existing.monthlySalary?.toString() || '', password: '',
+      });
+    } else {
+      setV({ name: '', email: '', phone: '', gender: '', lmv: true, mcwg: false, status: 'ACTIVE', isActive: true, experienceYears: '', weeklyWorkingHours: '', monthlySalary: '', password: '' });
+    }
+  }, [instructor]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    const qualification = [v.lmv && 'LMV', v.mcwg && 'MCWG'].filter(Boolean).join(',');
+    if (!qualification) return setErrors({ qualification: 'Select at least one qualification.' });
+    setSaving(true);
+    setError('');
+    setErrors({});
+    const body: Record<string, unknown> = {
+      name: v.name, email: v.email, phone: v.phone, gender: v.gender || null, qualification,
+      experienceYears: v.experienceYears === '' ? null : Number(v.experienceYears),
+      weeklyWorkingHours: v.weeklyWorkingHours === '' ? null : Number(v.weeklyWorkingHours),
+      monthlySalary: v.monthlySalary === '' ? null : Number(v.monthlySalary),
+    };
+    if (!isNew) Object.assign(body, { status: v.status, isActive: v.isActive });
+    if (isNew && v.password) body.password = v.password;
+    try {
+      const res = isNew ? await api.post<Instructor>('/instructors', body) : await api.patch<Instructor>(`/instructors/${existing!.id}`, body);
+      onSaved(res.data, isNew);
+    } catch (err) {
+      if (err instanceof ApiError) setErrors(err.fieldErrors());
+      setError(errorMessage(err));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const set = (k: keyof typeof v) => (e: { target: { value: string } }) => setV((p) => ({ ...p, [k]: e.target.value }));
+  return (
+    <Modal isOpen={Boolean(instructor)} title={isNew ? 'Add instructor' : `Edit ${existing?.name}`} onClose={onClose} maxWidthClass="max-w-2xl">
+      <form onSubmit={submit} noValidate className="space-y-4">
+        {error && <Notice tone="error">{error}</Notice>}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <TextField label="Full name" required value={v.name} onChange={set('name')} error={errors.name} />
+          <TextField label="Email" type="email" required value={v.email} onChange={set('email')} error={errors.email} />
+          <TextField label="Phone" required value={v.phone} onChange={set('phone')} error={errors.phone} />
+          <SelectField label="Gender" value={v.gender} onChange={set('gender')}>
+            <option value="">Prefer not to say</option>
+            <option value="MALE">Male</option>
+            <option value="FEMALE">Female</option>
+          </SelectField>
+          <fieldset className="sm:col-span-2">
+            <legend className="text-sm font-medium">Qualifications <span className="text-rose-700">*</span></legend>
+            <div className="mt-1.5 flex gap-4 text-sm">
+              <label className="flex items-center gap-2"><input type="checkbox" checked={v.lmv} onChange={(e) => setV((p) => ({ ...p, lmv: e.target.checked }))} /> Car (LMV)</label>
+              <label className="flex items-center gap-2"><input type="checkbox" checked={v.mcwg} onChange={(e) => setV((p) => ({ ...p, mcwg: e.target.checked }))} /> Two-wheeler (MCWG)</label>
+            </div>
+            {errors.qualification && <p className="mt-1 text-xs text-rose-700">{errors.qualification}</p>}
+          </fieldset>
+          <TextField label="Experience (years)" type="number" min={0} value={v.experienceYears} onChange={set('experienceYears')} error={errors.experienceYears} />
+          <TextField label="Weekly working hours" type="number" min={1} max={80} value={v.weeklyWorkingHours} onChange={set('weeklyWorkingHours')} error={errors.weeklyWorkingHours} />
+          <TextField label="Monthly salary (₹)" type="number" min={0} value={v.monthlySalary} onChange={set('monthlySalary')} error={errors.monthlySalary} />
+          {!isNew && (
+            <SelectField label="Availability" value={v.status} onChange={set('status')} hint="Instructors on leave cannot be booked for new lessons.">
+              <option value="ACTIVE">Active</option>
+              <option value="ON_LEAVE">On leave</option>
+            </SelectField>
+          )}
+          {!isNew && (
+            <label className="flex items-center gap-2 text-sm sm:col-span-2">
+              <input type="checkbox" checked={v.isActive} onChange={(e) => setV((p) => ({ ...p, isActive: e.target.checked }))} /> Account can sign in
+            </label>
+          )}
+          {isNew && <TextField label="Initial password" type="password" value={v.password} onChange={set('password')} error={errors.password} hint="Blank = generate a temporary password." autoComplete="new-password" />}
+        </div>
+        <div className="flex justify-end gap-2 border-t border-slate-100 pt-4">
+          <Button variant="secondary" onClick={onClose}>Cancel</Button>
+          <Button type="submit" loading={saving}>{isNew ? 'Add instructor' : 'Save changes'}</Button>
+        </div>
+      </form>
+    </Modal>
   );
 }

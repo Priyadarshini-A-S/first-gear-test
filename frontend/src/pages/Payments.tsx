@@ -1,531 +1,252 @@
-﻿import { useMemo, useState } from 'react';
-import type { FormEvent } from 'react';
-import { CreditCard, DollarSign, Plus, Receipt, RotateCcw } from 'lucide-react';
+﻿import { useState } from 'react';
+import { AlertCircle, Banknote, Download, PlusCircle, RotateCcw, Wallet } from 'lucide-react';
+import ContentCard from '../components/common/ContentCard';
 import DataTable from '../components/common/DataTable';
 import type { TableColumn } from '../components/common/DataTable';
-import Modal from '../components/common/Modal';
 import PageHeader from '../components/common/PageHeader';
 import SearchFilterBar from '../components/common/SearchFilterBar';
 import StatCard from '../components/common/StatCard';
 import StatusBadge from '../components/common/StatusBadge';
-import type { BadgeTone } from '../components/common/StatusBadge';
-import { hasPermission } from '../config/permissions';
+import { Button, ConfirmDialog, ErrorState, FILTER_SELECT_CLASS, HelpTip, LoadingState, Notice, Pagination, Tabs, TextAreaField, useFlash } from '../components/common/ui';
+import RecordPaymentModal from '../components/payments/RecordPaymentModal';
 import { useAuth } from '../context/AuthContext';
-import {
-  MOCK_COURSES,
-  MOCK_LEARNERS,
-  MOCK_PAYMENTS,
-} from '../data/mockAdminData';
-import type {
-  PaymentMethod,
-  PaymentRecord,
-  PaymentStatus,
-  RefundStatus,
-} from '../types/admin';
+import { useApi, useDebounced } from '../hooks/useApi';
+import { api, errorMessage } from '../lib/api';
+import { BALANCE_STATUS, PAYMENT_STATUS, formatCurrency, formatDate, formatDateTime } from '../lib/format';
+import type { Balance, Payment, PaymentConfig } from '../types/api';
 
-const PAYMENT_TONE: Record<PaymentStatus, BadgeTone> = {
-  Paid: 'emerald',
-  Partial: 'amber',
-  Pending: 'rose',
-  Refunded: 'slate',
-};
+type View = 'transactions' | 'balances';
 
-const REFUND_TONE: Record<RefundStatus, BadgeTone> = {
-  None: 'slate',
-  Requested: 'amber',
-  Processed: 'teal',
-};
+interface Summary {
+  collected: number;
+  collectedThisMonth: number;
+  refunded: number;
+  pendingCount: number;
+  failedCount: number;
+  outstanding: number;
+  learnersWithBalance: number;
+  byMethod: Array<{ method: string; count: number; amount: number }>;
+  monthly: Array<{ month: string; amount: number }>;
+}
 
 export default function Payments() {
-  const { user: currentUser } = useAuth();
-  const canApproveRefund = hasPermission(
-    currentUser?.role,
-    'payments:approve_refund'
-  );
-  const canRequestRefund = hasPermission(
-    currentUser?.role,
-    'payments:request_refund'
-  );
-
-  const [payments, setPayments] = useState<PaymentRecord[]>(MOCK_PAYMENTS);
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
+  const [view, setView] = useState<View>('transactions');
   const [search, setSearch] = useState('');
-  const [statusFilter, setStatusFilter] = useState('all');
-  const [refundFilter, setRefundFilter] = useState('all');
+  const [status, setStatus] = useState('');
+  const [method, setMethod] = useState('');
+  const [from, setFrom] = useState('');
+  const [to, setTo] = useState('');
+  const [page, setPage] = useState(1);
+  const q = useDebounced(search);
+  const [recordOpen, setRecordOpen] = useState(false);
+  const [preset, setPreset] = useState<Balance | null>(null);
+  const [refunding, setRefunding] = useState<Payment | null>(null);
+  const [refundReason, setRefundReason] = useState('');
+  const [busy, setBusy] = useState(false);
+  const { flash, success, error: flashError } = useFlash();
 
-  const [refundTarget, setRefundTarget] = useState<PaymentRecord | null>(null);
-  const [refundNote, setRefundNote] = useState('');
+  const config = useApi(() => api.get<PaymentConfig>('/payments/config'), []);
+  const summary = useApi(() => api.get<Summary>('/payments/summary'), []);
+  const txns = useApi(
+    () => (view === 'transactions' ? api.getPaged<Payment>('/payments', { search: q, status, method, from, to, page, pageSize: 25 }) : Promise.resolve(null)),
+    [view, q, status, method, from, to, page]
+  );
+  const balances = useApi(
+    () => (view === 'balances' ? api.getPaged<Balance>('/payments/balances', { search: q, onlyOutstanding: true, page, pageSize: 25 }) : Promise.resolve(null)),
+    [view, q, page]
+  );
 
-  const [isRecordOpen, setIsRecordOpen] = useState(false);
-  const [form, setForm] = useState({
-    learnerName: MOCK_LEARNERS[0].name,
-    courseName: MOCK_COURSES[0].title,
-    totalFee: MOCK_COURSES[0].fee,
-    amountPaid: 400,
-    method: 'Card' as PaymentMethod,
-    notes: '',
-  });
-
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return payments.filter((item) => {
-      const matchesSearch =
-        !q ||
-        item.learnerName.toLowerCase().includes(q) ||
-        item.courseName.toLowerCase().includes(q) ||
-        item.id.toLowerCase().includes(q);
-      const matchesStatus =
-        statusFilter === 'all' || item.status === statusFilter;
-      const matchesRefund =
-        refundFilter === 'all' || item.refundStatus === refundFilter;
-      return matchesSearch && matchesStatus && matchesRefund;
-    });
-  }, [payments, search, statusFilter, refundFilter]);
-
-  const totals = useMemo(() => {
-    const collected = payments.reduce((sum, p) => sum + p.amountPaid, 0);
-    const outstanding = payments.reduce(
-      (sum, p) =>
-        p.status === 'Refunded'
-          ? sum
-          : sum + Math.max(p.totalFee - p.amountPaid, 0),
-      0
-    );
-    return { collected, outstanding };
-  }, [payments]);
-
-  const handleRecordPayment = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const status: PaymentStatus =
-      form.amountPaid <= 0
-        ? 'Pending'
-        : form.amountPaid >= form.totalFee
-          ? 'Paid'
-          : 'Partial';
-
-    const created: PaymentRecord = {
-      id: `PAY-${600 + payments.length + 1}`,
-      learnerName: form.learnerName,
-      courseName: form.courseName,
-      totalFee: form.totalFee,
-      amountPaid: form.amountPaid,
-      method: form.method,
-      status,
-      refundStatus: 'None',
-      date: new Date().toISOString().slice(0, 10),
-      notes: form.notes.trim() || undefined,
-    };
-
-    setPayments((prev) => [created, ...prev]);
-    setIsRecordOpen(false);
+  const reloadAll = () => {
+    summary.reload();
+    txns.reload();
+    balances.reload();
   };
 
-  const handleProcessRefund = (paymentId: string) => {
-    if (!canApproveRefund) return;
-    setPayments((prev) =>
-      prev.map((item) =>
-        item.id === paymentId
-          ? { ...item, status: 'Refunded', refundStatus: 'Processed' }
-          : item
-      )
-    );
+  const download = async (p: Payment) => {
+    try {
+      await api.download(`/payments/${p.id}/receipt`, `${p.receiptNumber}.pdf`);
+    } catch (err) {
+      flashError(errorMessage(err));
+    }
   };
 
-  const handleRequestRefund = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!refundTarget || !canRequestRefund) return;
-    setPayments((prev) =>
-      prev.map((item) =>
-        item.id === refundTarget.id
-          ? {
-              ...item,
-              refundStatus: 'Requested',
-              notes: refundNote.trim() || item.notes,
-            }
-          : item
-      )
-    );
-    setRefundTarget(null);
-    setRefundNote('');
+  const refund = async () => {
+    if (!refunding) return;
+    setBusy(true);
+    try {
+      await api.post(`/payments/${refunding.id}/refund`, { reason: refundReason });
+      success(`Refunded ${formatCurrency(refunding.amount)} to ${refunding.learnerName}.`);
+      setRefunding(null);
+      setRefundReason('');
+      reloadAll();
+    } catch (err) {
+      flashError(errorMessage(err));
+    } finally {
+      setBusy(false);
+    }
   };
 
-  const columns: TableColumn<PaymentRecord>[] = [
+  const txnColumns: TableColumn<Payment>[] = [
+    { key: 'date', header: 'Date', render: (p) => <span className="tabular-nums text-sm">{formatDateTime(p.paymentDate)}</span> },
+    { key: 'learner', header: 'Learner', render: (p) => <div><p className="font-medium">{p.learnerName}</p><p className="text-xs text-[#374151]">{p.courseName}</p></div> },
+    { key: 'amount', header: 'Amount', render: (p) => <span className="font-semibold tabular-nums">{formatCurrency(p.amount)}</span> },
+    { key: 'method', header: 'Method', render: (p) => <div><p>{p.method}</p><p className="text-xs text-[#374151]">{p.provider === 'OFFLINE' ? 'Desk' : p.provider === 'DEV_SANDBOX' ? 'Sandbox' : p.provider === 'RAZORPAY' ? 'Razorpay' : 'Imported'}</p></div> },
+    { key: 'txn', header: 'Transaction', render: (p) => <div><code className="text-xs">{p.transactionId}</code>{p.recordedBy && <p className="text-xs text-[#374151]">by {p.recordedBy}</p>}</div> },
     {
-      key: 'learner',
-      header: 'Transaction & Learner',
-      render: (item) => (
+      key: 'status',
+      header: 'Status',
+      render: (p) => (
         <div>
-          <p className="font-medium text-[#2D3A47]">
-            {item.learnerName}{' '}
-            <span className="ml-1 text-xs font-normal text-[#374151]">
-              {item.id}
-            </span>
-          </p>
-          <p className="text-xs text-[#374151]">
-            {item.courseName} · {item.date}
-          </p>
+          <StatusBadge label={PAYMENT_STATUS[p.status].label} tone={PAYMENT_STATUS[p.status].tone} />
+          {p.status === 'FAILED' && p.failureReason && <p className="mt-1 max-w-[12rem] text-xs text-[#374151]">{p.failureReason}</p>}
+          {p.status === 'REFUNDED' && p.refundReason && <p className="mt-1 max-w-[12rem] text-xs text-[#374151]">{p.refundReason}</p>}
         </div>
       ),
     },
     {
-      key: 'amounts',
-      header: 'Paid / Balance',
-      render: (item) => {
-        const balance = Math.max(item.totalFee - item.amountPaid, 0);
-        return (
-          <div>
-            <p className="font-medium text-[#2D3A47]">
-              ${item.amountPaid}{' '}
-              <span className="text-xs font-normal text-[#374151]">
-                / ${item.totalFee}
-              </span>
-            </p>
-            <p className="text-xs text-[#374151]">
-              {item.status === 'Refunded'
-                ? 'Refunded'
-                : balance > 0
-                  ? `$${balance} outstanding`
-                  : 'Settled'}
-            </p>
-          </div>
-        );
-      },
-    },
-    {
-      key: 'method',
-      header: 'Method',
-      headerClassName: 'hidden sm:table-cell',
-      cellClassName: 'hidden sm:table-cell text-xs text-[#2D3A47]',
-      render: (item) => item.method,
-    },
-    {
-      key: 'status',
-      header: 'Status',
-      render: (item) => (
-        <StatusBadge
-          label={item.status}
-          tone={PAYMENT_TONE[item.status]}
-          dot
-        />
-      ),
-    },
-    {
-      key: 'refund',
-      header: 'Refund',
-      headerClassName: 'hidden md:table-cell',
-      cellClassName: 'hidden md:table-cell',
-      render: (item) => (
-        <StatusBadge
-          label={item.refundStatus}
-          tone={REFUND_TONE[item.refundStatus]}
-        />
-      ),
-    },
-    {
       key: 'actions',
-      header: 'Actions',
-      headerClassName: 'text-right',
-      render: (item) => (
-        <div className="flex justify-end gap-2">
-          {canApproveRefund ? (
-            <button
-              type="button"
-              disabled={item.status === 'Refunded' || item.amountPaid === 0}
-              onClick={() => handleProcessRefund(item.id)}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span>Approve Refund</span>
-            </button>
-          ) : (
-            canRequestRefund && (
-              <button
-                type="button"
-                disabled={
-                  item.status === 'Refunded' ||
-                  item.amountPaid === 0 ||
-                  item.refundStatus === 'Requested'
-                }
-                onClick={() => {
-                  setRefundTarget(item);
-                  setRefundNote(item.notes || '');
-                }}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span>
-                  {item.refundStatus === 'Requested'
-                    ? 'Refund Requested'
-                    : 'Request Refund'}
-                </span>
-              </button>
-            )
-          )}
+      header: '',
+      render: (p) => (
+        <div className="flex gap-1.5">
+          {p.hasReceipt && <Button size="sm" variant="secondary" icon={<Download className="h-3.5 w-3.5" />} onClick={() => download(p)} aria-label={`Download receipt ${p.receiptNumber}`}>Receipt</Button>}
+          {isAdmin && p.status === 'SUCCESS' && <Button size="sm" variant="ghost" icon={<RotateCcw className="h-3.5 w-3.5" />} onClick={() => setRefunding(p)}>Refund</Button>}
         </div>
       ),
     },
   ];
 
+  const balanceColumns: TableColumn<Balance>[] = [
+    { key: 'learner', header: 'Learner', render: (b) => <div><p className="font-medium">{b.learnerName}</p><p className="text-xs text-[#374151]">Enrolled {formatDate(b.enrolledAt)}</p></div> },
+    { key: 'course', header: 'Course', render: (b) => b.courseName },
+    { key: 'fee', header: 'Fee', render: (b) => <span className="tabular-nums">{formatCurrency(b.agreedPrice)}</span> },
+    { key: 'paid', header: 'Paid', render: (b) => <span className="tabular-nums">{formatCurrency(b.paid)}</span> },
+    { key: 'balance', header: 'Balance', render: (b) => <span className="font-semibold tabular-nums">{formatCurrency(b.balance)}</span> },
+    { key: 'status', header: 'Status', render: (b) => <StatusBadge label={BALANCE_STATUS[b.paymentStatus].label} tone={BALANCE_STATUS[b.paymentStatus].tone} /> },
+    { key: 'last', header: 'Last payment', render: (b) => (b.lastPaidAt ? formatDate(b.lastPaidAt) : '—') },
+    { key: 'act', header: '', render: (b) => <Button size="sm" onClick={() => { setPreset(b); setRecordOpen(true); }}>Record</Button> },
+  ];
+
+  const s = summary.data;
+  const page$ = view === 'transactions' ? txns : balances;
+
   return (
-    <div className="mx-auto max-w-7xl space-y-6">
+    <div className="mx-auto max-w-7xl space-y-5" data-tour="page-payments">
       <PageHeader
         title="Payments"
-        description="Track learner payments, partial installments, and refund requests."
-        actions={
-          <button
-            type="button"
-            onClick={() => setIsRecordOpen(true)}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#B46A72] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#9C565E] cursor-pointer"
-          >
-            <Plus className="h-4 w-4" />
-            <span>Record Payment</span>
-          </button>
-        }
+        description="Course fee collections, outstanding balances, refunds and receipts."
+        actions={<Button data-tour="action-record-payment" icon={<PlusCircle className="h-4 w-4" />} onClick={() => { setPreset(null); setRecordOpen(true); }}>Record payment</Button>}
       />
+      {flash}
+      {config.data?.devMode && (
+        <Notice tone="warning">Online payments are running in the <strong>development sandbox</strong> (Razorpay keys not configured). Sandbox payments are labelled “Sandbox”.</Notice>
+      )}
+      {config.data && !config.data.onlinePaymentsAvailable && <Notice tone="info">{config.data.message}</Notice>}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatCard
-          label="Total Collected"
-          value={`$${totals.collected.toLocaleString()}`}
-          icon={DollarSign}
-          tone="emerald"
-        />
-        <StatCard
-          label="Outstanding Balance"
-          value={`$${totals.outstanding.toLocaleString()}`}
-          icon={CreditCard}
-          tone="amber"
-        />
-        <StatCard
-          label="Transactions"
-          value={payments.length}
-          icon={Receipt}
-          tone="navy"
-        />
+      {summary.error && <ErrorState message={summary.error} onRetry={summary.reload} />}
+      {s && (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" data-tour="payments-summary">
+          <StatCard label="Collected (all time)" value={formatCurrency(s.collected)} detail={s.byMethod.map((m) => `${m.method} ${formatCurrency(m.amount)}`).join(' · ')} icon={Banknote} tone="emerald" />
+          <StatCard label="Collected this month" value={formatCurrency(s.collectedThisMonth)} icon={Wallet} tone="teal" />
+          <StatCard label="Outstanding" value={formatCurrency(s.outstanding)} detail={`${s.learnersWithBalance} enrollments with a balance`} icon={AlertCircle} tone="amber" />
+          <StatCard label="Refunded" value={formatCurrency(s.refunded)} detail={`${s.pendingCount} pending · ${s.failedCount} failed`} icon={RotateCcw} tone="navy" />
+        </div>
+      )}
+
+      <div className="flex flex-wrap items-center gap-2">
+        <Tabs ariaLabel="Payments view" value={view} onChange={(v) => { setView(v); setPage(1); }} tabs={[{ value: 'transactions', label: 'Transactions' }, { value: 'balances', label: 'Outstanding balances' }]} />
+        <HelpTip text="Transactions lists every payment attempt. Outstanding balances lists enrollments that still owe money, so you can record what was paid at the desk." />
       </div>
 
       <SearchFilterBar
         searchValue={search}
-        onSearchChange={setSearch}
-        searchPlaceholder="Search by learner, course, or transaction ID..."
+        onSearchChange={(v) => { setSearch(v); setPage(1); }}
+        searchPlaceholder={view === 'transactions' ? 'Search learner, transaction or receipt number' : 'Search learner'}
         filters={
-          <>
-            <select
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              aria-label="Filter by payment status"
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#2D3A47] focus:border-[#B46A72] focus:outline-none"
-            >
-              <option value="all">All Payment Statuses</option>
-              <option value="Paid">Paid</option>
-              <option value="Partial">Partial</option>
-              <option value="Pending">Pending</option>
-              <option value="Refunded">Refunded</option>
-            </select>
-
-            <select
-              value={refundFilter}
-              onChange={(e) => setRefundFilter(e.target.value)}
-              aria-label="Filter by refund status"
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#2D3A47] focus:border-[#B46A72] focus:outline-none"
-            >
-              <option value="all">All Refund Statuses</option>
-              <option value="None">None</option>
-              <option value="Requested">Requested</option>
-              <option value="Processed">Processed</option>
-            </select>
-          </>
+          view === 'transactions' && (
+            <>
+              <label className="sr-only" htmlFor="p-status">Status</label>
+              <select id="p-status" className={FILTER_SELECT_CLASS} value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }}>
+                <option value="">All statuses</option>
+                {Object.entries(PAYMENT_STATUS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
+              </select>
+              <label className="sr-only" htmlFor="p-method">Method</label>
+              <select id="p-method" className={FILTER_SELECT_CLASS} value={method} onChange={(e) => { setMethod(e.target.value); setPage(1); }}>
+                <option value="">All methods</option>
+                <option value="CASH">Cash</option>
+                <option value="CARD">Card</option>
+                <option value="UPI">UPI</option>
+              </select>
+              <label className="sr-only" htmlFor="p-from">From</label>
+              <input id="p-from" type="date" className={FILTER_SELECT_CLASS} value={from} onChange={(e) => { setFrom(e.target.value); setPage(1); }} />
+              <label className="sr-only" htmlFor="p-to">To</label>
+              <input id="p-to" type="date" className={FILTER_SELECT_CLASS} value={to} onChange={(e) => { setTo(e.target.value); setPage(1); }} />
+            </>
+          )
         }
       />
 
-      <DataTable
-        columns={columns}
-        data={filtered}
-        keyExtractor={(item) => item.id}
-        emptyTitle="No payment records found"
+      {page$.error && <ErrorState message={page$.error} onRetry={page$.reload} />}
+      {page$.loading && !page$.data ? (
+        <LoadingState />
+      ) : view === 'transactions' && txns.data ? (
+        <>
+          <DataTable columns={txnColumns} data={txns.data.data} keyExtractor={(p) => p.id} emptyTitle="No payments match these filters" />
+          <Pagination page={txns.data.pagination.page} totalPages={txns.data.pagination.totalPages} total={txns.data.pagination.total} onPage={setPage} />
+        </>
+      ) : view === 'balances' && balances.data ? (
+        <>
+          <DataTable columns={balanceColumns} data={balances.data.data} keyExtractor={(b) => b.enrollmentId} emptyTitle="No outstanding balances" emptyDescription="Every enrollment is fully paid." />
+          <Pagination page={balances.data.pagination.page} totalPages={balances.data.pagination.totalPages} total={balances.data.pagination.total} onPage={setPage} />
+        </>
+      ) : null}
+
+      {s && s.monthly.length > 0 && (
+        <ContentCard title="Collections by month" subtitle="Successful payments, last 12 months">
+          <div className="flex h-40 items-end gap-2" role="img" aria-label={`Monthly collections: ${s.monthly.map((m) => `${m.month} ${formatCurrency(m.amount)}`).join(', ')}`}>
+            {s.monthly.map((m) => {
+              const max = Math.max(...s.monthly.map((x) => x.amount)) || 1;
+              return (
+                <div key={m.month} className="flex flex-1 flex-col items-center gap-1" title={`${m.month}: ${formatCurrency(m.amount)}`}>
+                  <div className="w-full rounded-t-md bg-[#B46A72]" style={{ height: `${(m.amount / max) * 120}px` }} />
+                  <span className="text-[10px] text-[#374151]">{m.month.slice(2)}</span>
+                </div>
+              );
+            })}
+          </div>
+        </ContentCard>
+      )}
+
+      <RecordPaymentModal
+        isOpen={recordOpen}
+        preset={preset}
+        onClose={() => setRecordOpen(false)}
+        onSaved={(p) => {
+          setRecordOpen(false);
+          success(`Recorded ${formatCurrency(p.amount)} from ${p.learnerName}. Receipt ${p.receiptNumber}.`);
+          reloadAll();
+        }}
       />
-
-      <Modal
-        isOpen={isRecordOpen}
-        title="Record Payment"
-        subtitle="Mock payment entry (updates frontend state only)"
-        onClose={() => setIsRecordOpen(false)}
-      >
-        <form onSubmit={handleRecordPayment} className="space-y-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label className="block text-sm font-medium text-[#2D3A47]">
-                Learner
-              </label>
-              <select
-                value={form.learnerName}
-                onChange={(e) =>
-                  setForm((prev) => ({ ...prev, learnerName: e.target.value }))
-                }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
-              >
-                {MOCK_LEARNERS.map((l) => (
-                  <option key={l.id} value={l.name}>
-                    {l.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-[#2D3A47]">
-                Course
-              </label>
-              <select
-                value={form.courseName}
-                onChange={(e) => {
-                  const selected = MOCK_COURSES.find(
-                    (c) => c.title === e.target.value
-                  );
-                  setForm((prev) => ({
-                    ...prev,
-                    courseName: e.target.value,
-                    totalFee: selected ? selected.fee : prev.totalFee,
-                  }));
-                }}
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
-              >
-                {MOCK_COURSES.map((c) => (
-                  <option key={c.id} value={c.title}>
-                    {c.title}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-[#2D3A47]">
-                Total Fee ($)
-              </label>
-              <input
-                type="number"
-                min={0}
-                value={form.totalFee}
-                onChange={(e) =>
-                  setForm((prev) => ({
-                    ...prev,
-                    totalFee: Number(e.target.value),
-                  }))
-                }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-[#2D3A47]">
-                Amount Paid ($)
-              </label>
-              <input
-                type="number"
-                min={0}
-                value={form.amountPaid}
-                onChange={(e) =>
-                  setForm((prev) => ({
-                    ...prev,
-                    amountPaid: Number(e.target.value),
-                  }))
-                }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-[#2D3A47]">
-              Payment Method
-            </label>
-            <select
-              value={form.method}
-              onChange={(e) =>
-                setForm((prev) => ({
-                  ...prev,
-                  method: e.target.value as PaymentMethod,
-                }))
-              }
-              className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
-            >
-              <option value="Card">Card</option>
-              <option value="Bank Transfer">Bank Transfer</option>
-              <option value="Cash">Cash</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-[#2D3A47]">
-              Notes (optional)
-            </label>
-            <input
-              type="text"
-              value={form.notes}
-              onChange={(e) =>
-                setForm((prev) => ({ ...prev, notes: e.target.value }))
-              }
-              placeholder="Installment reference..."
-              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
-            />
-          </div>
-
-          <div className="flex justify-end gap-2.5 border-t border-slate-100 pt-4">
-            <button
-              type="button"
-              onClick={() => setIsRecordOpen(false)}
-              className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-[#2D3A47] hover:bg-slate-50 cursor-pointer"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="rounded-lg bg-[#B46A72] px-4 py-2 text-sm font-medium text-white hover:bg-[#9C565E] cursor-pointer"
-            >
-              Save Payment
-            </button>
-          </div>
-        </form>
-      </Modal>
-
-      <Modal
-        isOpen={Boolean(refundTarget)}
-        title="Request Refund Review"
-        subtitle={
-          refundTarget
-            ? `${refundTarget.id} · ${refundTarget.learnerName} (Requires Admin approval)`
-            : undefined
+      <ConfirmDialog
+        isOpen={Boolean(refunding)}
+        title="Refund payment"
+        tone="danger"
+        confirmLabel="Refund"
+        loading={busy}
+        onConfirm={refund}
+        onClose={() => setRefunding(null)}
+        message={
+          refunding && (
+            <p>
+              Refund {formatCurrency(refunding.amount)} paid by {refunding.learnerName} ({refunding.transactionId})?{' '}
+              {refunding.provider === 'RAZORPAY' ? 'The money is returned through Razorpay.' : 'Return the money to the learner in person; this records the refund.'} The learner's balance goes back up by this amount.
+            </p>
+          )
         }
-        onClose={() => setRefundTarget(null)}
-        maxWidthClass="max-w-md"
       >
-        <form onSubmit={handleRequestRefund} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-[#2D3A47]">
-              Refund Request Note
-            </label>
-            <textarea
-              required
-              rows={3}
-              value={refundNote}
-              onChange={(e) => setRefundNote(e.target.value)}
-              placeholder="Reason for refund request..."
-              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
-            />
-          </div>
-          <div className="flex justify-end gap-2.5 border-t border-slate-100 pt-4">
-            <button
-              type="button"
-              onClick={() => setRefundTarget(null)}
-              className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-[#2D3A47] hover:bg-slate-50 cursor-pointer"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="rounded-lg bg-[#B46A72] px-4 py-2 text-sm font-medium text-white hover:bg-[#9C565E] cursor-pointer"
-            >
-              Submit Request
-            </button>
-          </div>
-        </form>
-      </Modal>
+        <TextAreaField label="Reason" required rows={2} value={refundReason} onChange={(e) => setRefundReason(e.target.value)} maxLength={500} />
+      </ConfirmDialog>
     </div>
   );
 }

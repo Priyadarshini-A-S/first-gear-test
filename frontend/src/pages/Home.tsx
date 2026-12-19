@@ -15,7 +15,9 @@ import {
   X,
 } from 'lucide-react';
 import BrandLogo from '../components/common/BrandLogo';
-import { CSV_COURSES } from '../data/csvDataset';
+import { useApi } from '../hooks/useApi';
+import { api } from '../lib/api';
+import type { Course } from '../types/api';
 
 const HIGHLIGHTS = [
   {
@@ -86,6 +88,7 @@ const STEPS = [
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const coursesState = useApi(() => api.get<Course[]>('/courses'), []);
 
   return (
     <div className="min-h-screen bg-[#FFF7E6] text-[#2D3A47]">
@@ -349,41 +352,46 @@ export default function Home() {
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {CSV_COURSES.map((course) => (
+          {(coursesState.data || []).length === 0 && (
+            <p className="col-span-full text-sm text-[#374151]">
+              {coursesState.loading ? 'Loading courses…' : coursesState.error ? 'Course information is unavailable right now. Please contact the school.' : 'No courses are listed yet.'}
+            </p>
+          )}
+          {(coursesState.data || []).map((course) => (
             <div
               key={course.id}
               className="flex flex-col justify-between rounded-2xl border border-[#E4DCCB] bg-white p-6 shadow-xs"
             >
               <div>
                 <span className="inline-block rounded-full bg-[#A9B7C6]/30 px-2.5 py-0.5 text-xs font-semibold text-[#2D3A47]">
-                  {course.vehicle_type}
+                  {course.vehicleType === 'CAR' ? 'Car' : 'Two-wheeler'}
                 </span>
                 <h3 className="mt-3 text-lg font-bold text-[#2D3A47]">
                   {course.name}
                 </h3>
                 <p className="mt-2 text-2xl font-bold text-[#2D3A47] tabular-nums">
-                  ₹{course.price.toLocaleString()}
+                  ₹{course.price.toLocaleString('en-IN')}
                 </p>
 
                 <div className="mt-4 space-y-2 border-t border-[#E4DCCB] pt-4 text-sm text-[#374151]">
                   <div className="flex items-center gap-2">
                     <BookOpen className="h-4 w-4 shrink-0 text-[#B46A72]" />
-                    <span>{course.total_lessons} total lessons</span>
+                    <span>{course.totalLessons} total lessons</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Clock className="h-4 w-4 shrink-0 text-[#B46A72]" />
-                    <span>{course.lesson_duration} minutes per lesson</span>
+                    <span>{course.lessonDuration} minutes per lesson</span>
                   </div>
                 </div>
               </div>
 
-              <Link
-                to="/register"
+              <a
+                href="#contact"
                 className="mt-6 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#B46A72] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#9C565E] transition-colors"
               >
-                <span>Register for Course</span>
+                <span>Enquire to enrol</span>
                 <ArrowRight className="h-4 w-4" />
-              </Link>
+              </a>
             </div>
           ))}
         </div>

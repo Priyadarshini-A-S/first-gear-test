@@ -48,8 +48,8 @@ export default function Sidebar({
     setOpenGroups((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     navigate('/login', { replace: true });
   };
 
@@ -162,6 +162,8 @@ export default function Sidebar({
                 <div key={item.key} className="space-y-0.5">
                   <button
                     type="button"
+                    data-tour={`nav-${item.key}`}
+                    title={item.description || item.label}
                     onClick={() => toggleGroup(item.key)}
                     aria-expanded={isExpanded}
                     className={`w-full flex items-center justify-between gap-2.5 px-2.5 py-2 text-[14px] font-medium transition-colors cursor-pointer ${
@@ -230,8 +232,9 @@ export default function Sidebar({
               <NavLink
                 key={item.key}
                 to={item.path}
+                data-tour={mobile ? undefined : `nav-${item.key}`}
                 onClick={mobile ? onCloseMobile : undefined}
-                title={collapsed ? item.label : undefined}
+                title={collapsed ? `${item.label}: ${item.description || ''}` : item.description}
                 className={({ isActive }) =>
                   collapsed
                     ? `group flex items-center justify-center rounded-xl px-2 py-2 text-[14px] font-medium transition-colors ${

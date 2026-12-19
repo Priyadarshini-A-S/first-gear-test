@@ -13,9 +13,18 @@ import {
 import DrivingIllustration from '../components/auth/DrivingIllustration';
 import BrandLogo from '../components/common/BrandLogo';
 import { ROLE_META } from '../config/roles';
-import { MOCK_AUTH_USERS } from '../data/mockUsers';
 import { useAuth } from '../context/AuthContext';
-import type { MockUser } from '../types/auth';
+import type { Role } from '../types/auth';
+
+// Seeded demo accounts (local development only). Shown when VITE_SHOW_DEMO_ACCOUNTS=true.
+// Only the email is filled in; the password is the SEED_DEMO_PASSWORD you configured.
+const DEMO_ACCOUNTS: Array<{ role: Role; email: string }> = [
+  { role: 'admin', email: 'admin1@gearup360.demo' },
+  { role: 'staff', email: 'staff2@gearup360.demo' },
+  { role: 'instructor', email: 'instructor1@gearup360.demo' },
+  { role: 'learner', email: 'learner001@example.test' },
+];
+const SHOW_DEMO_ACCOUNTS = import.meta.env.VITE_SHOW_DEMO_ACCOUNTS === 'true';
 
 interface FieldErrors {
   email?: string;
@@ -73,9 +82,9 @@ export default function Login() {
     }
   };
 
-  const fillDemoAccount = (account: MockUser) => {
+  const fillDemoAccount = (account: { email: string }) => {
     setEmail(account.email);
-    setPassword(account.password);
+    setPassword('');
     setError('');
     setFieldErrors({});
   };
@@ -243,17 +252,18 @@ export default function Login() {
             </button>
           </form>
 
-          {/* Demo accounts quick-fill */}
+          {/* Demo accounts quick-fill (development only) */}
+          {SHOW_DEMO_ACCOUNTS && (
           <div className="mt-6 rounded-2xl border border-white/15 bg-white/10 p-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#FFF7E6]/90">
-              Demo Accounts (Click to fill)
+              Demo accounts (fills the email; use your seed password)
             </p>
             <div className="mt-2.5 grid grid-cols-2 gap-2">
-              {MOCK_AUTH_USERS.map((account) => {
+              {DEMO_ACCOUNTS.map((account) => {
                 const meta = ROLE_META[account.role];
                 return (
                   <button
-                    key={account.id}
+                    key={account.email}
                     type="button"
                     onClick={() => fillDemoAccount(account)}
                     className="flex items-center justify-between rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-left text-xs text-white hover:bg-[#FFF7E6] hover:text-[#2D3A47] transition-colors cursor-pointer"
@@ -265,6 +275,7 @@ export default function Login() {
               })}
             </div>
           </div>
+          )}
         </div>
       </div>
     </div>

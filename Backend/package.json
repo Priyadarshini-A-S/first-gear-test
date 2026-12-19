@@ -1,14 +1,18 @@
 {
   "name": "firstgear-backend",
   "version": "1.0.0",
-  "description": "FirstGear / GearUp 360 Driving School Management System REST API Backend",
+  "description": "FirstGear Driving School Management System REST API Backend",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
-    "db:schema": "node database/applySchema.js",
+    "db:migrate": "node database/migrate.js",
+    "db:migrate:status": "node database/migrate.js --status",
+    "db:schema": "node database/migrate.js",
     "db:seed": "node database/seed.js",
-    "db:verify": "node database/verifyDb.js"
+    "db:verify": "node database/verifyDb.js",
+    "test": "node --test --test-concurrency=1 \"tests/**/*.test.js\"",
+    "lint": "node --check server.js && node scripts/lint.js"
   },
   "keywords": [
     "firstgear",
@@ -31,5 +35,8 @@
   },
   "devDependencies": {
     "nodemon": "^3.1.9"
+  },
+  "engines": {
+    "node": ">=18.18"
   }
 }

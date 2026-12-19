@@ -19,9 +19,11 @@ dotenv.config({ path: path.resolve(__dirname, '..', '.env') });
 
 const { pool } = require('../config/db');
 
-const CSV_DIR =
-  process.env.SEED_CSV_DIR ||
-  path.resolve(__dirname, '..', 'reference-repo', 'analytics', 'data', 'raw');
+// Relative paths are resolved from the Backend folder.
+const CSV_DIR = path.resolve(
+  path.join(__dirname, '..'),
+  process.env.SEED_CSV_DIR || path.join('..', 'analytics', 'data', 'raw')
+);
 
 // Password applied during local seeding only (configurable in .env)
 const DEMO_PASSWORD = process.env.SEED_DEMO_PASSWORD || 'FirstGear@123';
@@ -134,6 +136,21 @@ async function importTable(client, tableName, rows, columns, conflictClause, map
 }
 
 async function seed() {
+  if (process.env.NODE_ENV === 'production' && process.env.SEED_ALLOW_PRODUCTION !== 'true') {
+    console.error('[SEED] Refusing to load demo data with NODE_ENV=production (all demo users share one password).');
+    process.exitCode = 1;
+    await pool.end();
+    return;
+  }
+  const applied = await pool.query(
+    "SELECT to_regclass('public.schema_migrations') IS NOT NULL AS ok"
+  );
+  if (!applied.rows[0].ok) {
+    console.error('[SEED] Run "npm run db:migrate" before seeding.');
+    process.exitCode = 1;
+    await pool.end();
+    return;
+  }
   console.log(`[SEED] Reading Group A CSV files from: ${CSV_DIR}`);
 
   // Pre-hash demo password once for general non-featured accounts (faster than 135 hashes)
@@ -356,24 +373,8 @@ async function seed() {
       )
     );
 
-    // 14. instructor_attendance (depends on instructors)
-    summaries.push(
-      await importTable(
-        client,
-        'instructor_attendance',
-        loadCsv('instructor_attendance.csv'),
-        ['id', 'instructor_id', 'attendance_date', 'status', 'check_in', 'check_out'],
-        'ON CONFLICT (id) DO NOTHING',
-        (r) => [
-          r.id,
-          r.instructor_id,
-          r.attendance_date,
-          r.status,
-          emptyToNull(r.check_in),
-          emptyToNull(r.check_out),
-        ]
-      )
-    );
+    // 14. instructor_attendance: intentionally NOT imported. Staff attendance was
+    //     removed from FirstGear; the table is kept only for legacy data.
 
     // 15. booking_actual_times (depends on bookings)
     summaries.push(
@@ -428,6 +429,10 @@ async function seed() {
         ]
       )
     );
+
+    // Derive the post-migration columns (licence status, payment status,
+    // transaction ids, receipts, lesson links, vehicle documents) for imported rows.
+    await client.query(fs.readFileSync(path.join(__dirname, 'backfill.sql'), 'utf8'));
 
     await client.query('COMMIT');
 

@@ -7,5 +7,7 @@ export interface NavItem {
   path: string;
   icon: LucideIcon;
   permission?: Permission;
+  /** Short explanation shown as a tooltip and used by the guided walkthrough. */
+  description?: string;
   children?: NavItem[];
 }
