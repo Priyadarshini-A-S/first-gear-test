@@ -27,11 +27,10 @@ The main objective is to reduce manual work, improve resource utilization, organ
 | Backend | Node.js, Express.js |
 | Database | PostgreSQL |
 | API Communication | REST APIs, JSON |
-| Authentication | JWT and bcrypt |
+| Authentication | JWT |
 | Data Analytics | Python, Pandas, NumPy |
 | Development Tools | Visual Studio Code, Git, GitHub |
 
-*Note: Confirm that these are the technologies used in your final implementation.*
 
 ## 4. Frontend Development
 
@@ -116,53 +115,6 @@ Possible indicators include:
 - Lesson completion rate.
 - Attendance and schedule reliability.
 - Instructor workload and experience.
-
-### 7.2 Workforce Optimization
-
-- Compare instructor workloads.
-- Identify instructors with high or low workloads.
-- Analyze availability and working hours.
-- Identify opportunities to redistribute lessons.
-- Support better staff allocation decisions.
-
-The objective is to improve workforce efficiency and balance workloads, not simply rank or penalize instructors.
-
-### 7.3 Financial Analytics
-
-- Monitor payment collections.
-- Analyze revenue over time.
-- Track pending payments.
-- Compare course-related revenue.
-- Identify financial trends and performance.
-
-### 7.4 Fleet Analytics
-
-- Monitor vehicle utilization.
-- Analyze vehicle booking frequency.
-- Track maintenance records.
-- Identify underutilized vehicles.
-- Support better vehicle allocation and maintenance planning.
-
-### 7.5 Learner Analytics
-
-- Track learner lesson completion.
-- Monitor practical skill development.
-- Identify learners who may need additional training.
-- Analyze learner progress.
-- Support licence-readiness decisions.
-
-### 7.6 Business Intelligence Dashboard
-
-The analytics dashboard can provide:
-
-- Total learner count.
-- Active instructor count.
-- Vehicle availability.
-- Booking statistics.
-- Revenue summaries.
-- Instructor performance comparisons.
-- Learner progress reports.
-- Workforce and fleet utilization insights.
 
 ## 8. Additional System Features
 
