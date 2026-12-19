@@ -1,0 +1,1 @@
+invoice_id,enrollment_id,invoice_number,issue_date,due_date,school_fee,government_fee,taxable_amount,gst_rate,gst_amount,total_amount,invoice_status,source_row_number,rejection_reason

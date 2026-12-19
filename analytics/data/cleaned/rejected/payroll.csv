@@ -1,0 +1,2 @@
+payroll_id,instructor_id,pay_period_start,pay_period_end,regular_hours,overtime_hours,hourly_rate,overtime_rate,bonus_amount,deduction_amount,gross_amount,net_amount,payment_status,paid_date,source_row_number,rejection_reason
+4004,204,2026-12-01T00:00:00,2026-12-15T00:00:00,62.0,3.0,210.0,315.0,250.0,100.0,14125.0,14025.0,PENDING,,5,gross_amount_mismatch
