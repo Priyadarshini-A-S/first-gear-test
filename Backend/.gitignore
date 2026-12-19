@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Environment variables (NEVER commit real secrets)
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Read-only GitHub reference repository
+reference-repo/
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+.vscode/
