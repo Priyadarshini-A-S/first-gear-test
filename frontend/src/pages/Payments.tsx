@@ -8,6 +8,8 @@ import PageHeader from '../components/common/PageHeader';
 import SearchFilterBar from '../components/common/SearchFilterBar';
 import StatusBadge from '../components/common/StatusBadge';
 import type { BadgeTone } from '../components/common/StatusBadge';
+import { hasPermission } from '../config/permissions';
+import { useAuth } from '../context/AuthContext';
 import {
   MOCK_COURSES,
   MOCK_LEARNERS,
@@ -34,10 +36,23 @@ const REFUND_TONE: Record<RefundStatus, BadgeTone> = {
 };
 
 export default function Payments() {
+  const { user: currentUser } = useAuth();
+  const canApproveRefund = hasPermission(
+    currentUser?.role,
+    'payments:approve_refund'
+  );
+  const canRequestRefund = hasPermission(
+    currentUser?.role,
+    'payments:request_refund'
+  );
+
   const [payments, setPayments] = useState<PaymentRecord[]>(MOCK_PAYMENTS);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [refundFilter, setRefundFilter] = useState('all');
+
+  const [refundTarget, setRefundTarget] = useState<PaymentRecord | null>(null);
+  const [refundNote, setRefundNote] = useState('');
 
   const [isRecordOpen, setIsRecordOpen] = useState(false);
   const [form, setForm] = useState({
@@ -104,6 +119,7 @@ export default function Payments() {
   };
 
   const handleProcessRefund = (paymentId: string) => {
+    if (!canApproveRefund) return;
     setPayments((prev) =>
       prev.map((item) =>
         item.id === paymentId
@@ -111,6 +127,24 @@ export default function Payments() {
           : item
       )
     );
+  };
+
+  const handleRequestRefund = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!refundTarget || !canRequestRefund) return;
+    setPayments((prev) =>
+      prev.map((item) =>
+        item.id === refundTarget.id
+          ? {
+              ...item,
+              refundStatus: 'Requested',
+              notes: refundNote.trim() || item.notes,
+            }
+          : item
+      )
+    );
+    setRefundTarget(null);
+    setRefundNote('');
   };
 
   const columns: TableColumn<PaymentRecord>[] = [
@@ -190,16 +224,41 @@ export default function Payments() {
       header: 'Actions',
       headerClassName: 'text-right',
       render: (item) => (
-        <div className="flex justify-end">
-          <button
-            type="button"
-            disabled={item.status === 'Refunded' || item.amountPaid === 0}
-            onClick={() => handleProcessRefund(item.id)}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            <span>Record Refund</span>
-          </button>
+        <div className="flex justify-end gap-2">
+          {canApproveRefund ? (
+            <button
+              type="button"
+              disabled={item.status === 'Refunded' || item.amountPaid === 0}
+              onClick={() => handleProcessRefund(item.id)}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              <span>Approve Refund</span>
+            </button>
+          ) : (
+            canRequestRefund && (
+              <button
+                type="button"
+                disabled={
+                  item.status === 'Refunded' ||
+                  item.amountPaid === 0 ||
+                  item.refundStatus === 'Requested'
+                }
+                onClick={() => {
+                  setRefundTarget(item);
+                  setRefundNote(item.notes || '');
+                }}
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span>
+                  {item.refundStatus === 'Requested'
+                    ? 'Refund Requested'
+                    : 'Request Refund'}
+                </span>
+              </button>
+            )
+          )}
         </div>
       ),
     },
@@ -398,6 +457,49 @@ export default function Payments() {
               className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
             >
               Save Payment
+            </button>
+          </div>
+        </form>
+      </Modal>
+
+      <Modal
+        isOpen={Boolean(refundTarget)}
+        title="Request Refund Review"
+        subtitle={
+          refundTarget
+            ? `${refundTarget.id} · ${refundTarget.learnerName} (Requires Admin approval)`
+            : undefined
+        }
+        onClose={() => setRefundTarget(null)}
+        maxWidthClass="max-w-md"
+      >
+        <form onSubmit={handleRequestRefund} className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-[#0F172A]">
+              Refund Request Note
+            </label>
+            <textarea
+              required
+              rows={3}
+              value={refundNote}
+              onChange={(e) => setRefundNote(e.target.value)}
+              placeholder="Reason for refund request..."
+              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+            />
+          </div>
+          <div className="flex justify-end gap-2.5 border-t border-slate-100 pt-4">
+            <button
+              type="button"
+              onClick={() => setRefundTarget(null)}
+              className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+            >
+              Submit Request
             </button>
           </div>
         </form>

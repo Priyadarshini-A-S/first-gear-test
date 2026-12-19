@@ -34,9 +34,9 @@ export const NAVIGATION_BY_ROLE: Record<Role, NavItem[]> = {
   [ROLES.STAFF]: [
     { key: 'dashboard', label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
     { key: 'learners', label: 'Learners', path: '/learners', icon: Users, permission: 'learners:manage' },
-    { key: 'courses', label: 'Courses', path: '/courses', icon: BookOpen, permission: 'courses:manage' },
+    { key: 'courses', label: 'Courses', path: '/courses', icon: BookOpen, permission: 'courses:view' },
     { key: 'bookings', label: 'Bookings', path: '/bookings', icon: CalendarDays, permission: 'bookings:manage' },
-    { key: 'payments', label: 'Payments', path: '/payments', icon: CreditCard, permission: 'payments:manage' },
+    { key: 'payments', label: 'Payments', path: '/payments', icon: CreditCard, permission: 'payments:record' },
     { key: 'licence-tracking', label: 'Licence Tracking', path: '/licence-tracking', icon: BadgeCheck, permission: 'licences:manage' },
     { key: 'settings', label: 'Settings', path: '/settings', icon: Settings, permission: 'settings:access' },
   ],

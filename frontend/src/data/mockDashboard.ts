@@ -140,3 +140,94 @@ export const ADMIN_ALERTS: AlertItem[] = [
     severity: 'info',
   },
 ];
+
+export const STAFF_DASHBOARD_STATS: DashboardStat[] = [
+  {
+    id: 'staff-active-learners',
+    label: 'Active Learners',
+    value: 142,
+    detail: '4 new enrolments this week',
+    iconKey: 'learners',
+  },
+  {
+    id: 'staff-todays-bookings',
+    label: "Today's Bookings",
+    value: 28,
+    detail: '2 rescheduled, 0 conflicts',
+    iconKey: 'bookings',
+  },
+  {
+    id: 'staff-pending-payments',
+    label: 'Pending Payments',
+    value: '$3,420',
+    detail: '9 learner invoices open',
+    iconKey: 'payments',
+  },
+  {
+    id: 'staff-upcoming-tests',
+    label: 'Upcoming Licence Tests',
+    value: 16,
+    detail: 'Document checks due for 3',
+    iconKey: 'licences',
+  },
+];
+
+export const STAFF_ATTENTION_LEARNERS = [
+  {
+    id: 'att-1',
+    name: 'Amara Patel',
+    issue: 'Pending initial payment & missing Learner Permit copy',
+    tag: 'Payment & Docs',
+  },
+  {
+    id: 'att-2',
+    name: 'Liam O’Connor',
+    issue: 'Medical Vision Form pending before upcoming road test',
+    tag: 'Document Check',
+  },
+  {
+    id: 'att-3',
+    name: 'Noah Takahashi',
+    issue: 'Overdue installment and re-test eligibility follow-up',
+    tag: 'Overdue',
+  },
+];
+
+export const STAFF_OFFICE_ACTIVITIES: RecentActivityItem[] = [
+  {
+    id: 'off-1',
+    title: 'Front-desk payment recorded',
+    description: 'Logged $450 card installment for Sophia Chen.',
+    timestamp: '25 mins ago',
+    category: 'payment',
+  },
+  {
+    id: 'off-2',
+    title: 'Booking confirmed',
+    description: 'Assigned David Miller & FG-102 for 2:00 PM highway session.',
+    timestamp: '1 hour ago',
+    category: 'booking',
+  },
+  {
+    id: 'off-3',
+    title: 'Learner file updated',
+    description: 'Verified Identity Proof for Amara Patel.',
+    timestamp: '3 hours ago',
+    category: 'learner',
+  },
+];
+
+export const STAFF_NOTIFICATIONS: AlertItem[] = [
+  {
+    id: 'sn-1',
+    title: '3 learners missing test documents',
+    description: 'Confirm eye test certificates 48 hours before scheduled road tests.',
+    severity: 'warning',
+  },
+  {
+    id: 'sn-2',
+    title: 'Refund request awaiting Admin approval',
+    description: 'Noah Takahashi’s partial refund note is queued for Admin review.',
+    severity: 'info',
+  },
+];

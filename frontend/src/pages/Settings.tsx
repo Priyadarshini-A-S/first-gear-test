@@ -16,6 +16,7 @@ import type { TableColumn } from '../components/common/DataTable';
 import PageHeader from '../components/common/PageHeader';
 import SearchFilterBar from '../components/common/SearchFilterBar';
 import StatusBadge from '../components/common/StatusBadge';
+import SelfProfileSettings from '../components/settings/SelfProfileSettings';
 import UserFormModal from '../components/settings/UserFormModal';
 import { hasPermission } from '../config/permissions';
 import { ROLE_META, ROLES } from '../config/roles';
@@ -31,6 +32,10 @@ export default function Settings() {
   const { user: currentUser } = useAuth();
 
   const canManageUsers = hasPermission(currentUser?.role, 'users:manage');
+  const canEditOwnProfile = hasPermission(
+    currentUser?.role,
+    'settings:profile_self'
+  );
   const canAssignRoles = hasPermission(currentUser?.role, 'roles:assign');
   const canToggleStatus = hasPermission(
     currentUser?.role,
@@ -80,7 +85,7 @@ export default function Settings() {
   }, [users, searchQuery, roleFilter, statusFilter]);
 
   if (!canManageUsers) {
-    return <ModulePlaceholder />;
+    return canEditOwnProfile ? <SelfProfileSettings /> : <ModulePlaceholder />;
   }
 
   const openAddModal = () => {

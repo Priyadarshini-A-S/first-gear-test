@@ -4,6 +4,7 @@ import MainLayout from '../components/layout/MainLayout';
 import { NAVIGATION_BY_ROLE, getNavigationForRole } from '../config/navigation';
 import { ROLE_META, ROLES } from '../config/roles';
 import { useAuth } from '../context/AuthContext';
+import AdminRegister from '../pages/AdminRegister';
 import Bookings from '../pages/Bookings';
 import Courses from '../pages/Courses';
 import Dashboard from '../pages/Dashboard';
@@ -31,7 +32,7 @@ function renderPageForPath(path: string, role?: Role): ReactElement {
     return <Dashboard />;
   }
 
-  if (role === ROLES.ADMIN) {
+  if (role === ROLES.ADMIN || role === ROLES.STAFF) {
     switch (path) {
       case '/learners':
         return <Learners />;
@@ -92,6 +93,15 @@ export default function AppRoutes() {
         element={
           <PublicOnlyRoute>
             <Login />
+          </PublicOnlyRoute>
+        }
+      />
+
+      <Route
+        path="/admin-register"
+        element={
+          <PublicOnlyRoute>
+            <AdminRegister />
           </PublicOnlyRoute>
         }
       />

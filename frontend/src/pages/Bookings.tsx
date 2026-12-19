@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
-import { CalendarDays, Clock, List, Plus, RefreshCw, XCircle } from 'lucide-react';
+import { AlertCircle, CalendarDays, Clock, List, Plus, RefreshCw, XCircle } from 'lucide-react';
 import DataTable from '../components/common/DataTable';
 import type { TableColumn } from '../components/common/DataTable';
 import Modal from '../components/common/Modal';
@@ -31,10 +31,18 @@ export default function Bookings() {
 
   // Create Booking Modal
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [createError, setCreateError] = useState('');
   const [createForm, setCreateForm] = useState({
     learnerName: MOCK_LEARNERS[0].name,
-    instructorName: MOCK_INSTRUCTORS[0].name,
-    vehicleLabel: `${MOCK_VEHICLES[0].model.split(' (')[0]} · ${MOCK_VEHICLES[0].registrationNumber}`,
+    instructorName:
+      MOCK_INSTRUCTORS.find((i) => i.status === 'Active')?.name ||
+      MOCK_INSTRUCTORS[0].name,
+    vehicleLabel: (() => {
+      const avail =
+        MOCK_VEHICLES.find((v) => v.status !== 'Maintenance') ||
+        MOCK_VEHICLES[0];
+      return `${avail.model.split(' (')[0]} · ${avail.registrationNumber}`;
+    })(),
     date: '2026-12-21',
     time: '10:00 AM',
     lessonType: 'City Traffic Practice',
@@ -44,6 +52,49 @@ export default function Bookings() {
   const [rescheduling, setRescheduling] = useState<BookingRecord | null>(null);
   const [rescheduleDate, setRescheduleDate] = useState('');
   const [rescheduleTime, setRescheduleTime] = useState('');
+  const [rescheduleError, setRescheduleError] = useState('');
+
+  const activeInstructors = useMemo(
+    () => MOCK_INSTRUCTORS.filter((i) => i.status === 'Active'),
+    []
+  );
+  const availableVehicles = useMemo(
+    () => MOCK_VEHICLES.filter((v) => v.status !== 'Maintenance'),
+    []
+  );
+
+  const findBookingConflict = (
+    date: string,
+    time: string,
+    instructorName: string,
+    vehicleLabel: string,
+    excludeBookingId?: string
+  ): string | null => {
+    const normalizedTime = time.trim().toLowerCase();
+    const activeConflicts = bookings.filter(
+      (b) =>
+        b.id !== excludeBookingId &&
+        (b.status === 'Scheduled' || b.status === 'Rescheduled') &&
+        b.date === date &&
+        b.time.trim().toLowerCase() === normalizedTime
+    );
+
+    const instructorConflict = activeConflicts.find(
+      (b) => b.instructorName === instructorName
+    );
+    if (instructorConflict) {
+      return `${instructorName} is already booked on ${date} at ${time} (${instructorConflict.id}).`;
+    }
+
+    const vehicleConflict = activeConflicts.find(
+      (b) => b.vehicleLabel === vehicleLabel
+    );
+    if (vehicleConflict) {
+      return `${vehicleLabel} is already assigned on ${date} at ${time} (${vehicleConflict.id}).`;
+    }
+
+    return null;
+  };
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -71,12 +122,24 @@ export default function Bookings() {
 
   const handleCreate = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const conflict = findBookingConflict(
+      createForm.date,
+      createForm.time,
+      createForm.instructorName,
+      createForm.vehicleLabel
+    );
+    if (conflict) {
+      setCreateError(conflict);
+      return;
+    }
+
     const created: BookingRecord = {
       id: `BKG-${400 + bookings.length + 1}`,
       ...createForm,
       status: 'Scheduled',
     };
     setBookings((prev) => [created, ...prev]);
+    setCreateError('');
     setIsCreateOpen(false);
   };
 
@@ -84,11 +147,24 @@ export default function Bookings() {
     setRescheduling(booking);
     setRescheduleDate(booking.date);
     setRescheduleTime(booking.time);
+    setRescheduleError('');
   };
 
   const handleReschedule = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!rescheduling) return;
+    const conflict = findBookingConflict(
+      rescheduleDate,
+      rescheduleTime,
+      rescheduling.instructorName,
+      rescheduling.vehicleLabel,
+      rescheduling.id
+    );
+    if (conflict) {
+      setRescheduleError(conflict);
+      return;
+    }
+
     setBookings((prev) =>
       prev.map((item) =>
         item.id === rescheduling.id
@@ -102,6 +178,7 @@ export default function Bookings() {
       )
     );
     setRescheduling(null);
+    setRescheduleError('');
   };
 
   const handleCancel = (bookingId: string) => {
@@ -231,7 +308,10 @@ export default function Bookings() {
 
             <button
               type="button"
-              onClick={() => setIsCreateOpen(true)}
+              onClick={() => {
+                setCreateError('');
+                setIsCreateOpen(true);
+              }}
               className="inline-flex items-center gap-2 rounded-lg bg-[#0D9488] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
             >
               <Plus className="h-4 w-4" />
@@ -323,6 +403,12 @@ export default function Bookings() {
         onClose={() => setIsCreateOpen(false)}
       >
         <form onSubmit={handleCreate} className="space-y-4">
+          {createError && (
+            <div className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>{createError}</span>
+            </div>
+          )}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="block text-sm font-medium text-[#0F172A]">
@@ -347,44 +433,46 @@ export default function Bookings() {
             </div>
             <div>
               <label className="block text-sm font-medium text-[#0F172A]">
-                Assign Instructor
+                Assign Available Instructor
               </label>
               <select
                 value={createForm.instructorName}
-                onChange={(e) =>
+                onChange={(e) => {
+                  setCreateError('');
                   setCreateForm((prev) => ({
                     ...prev,
                     instructorName: e.target.value,
-                  }))
-                }
+                  }));
+                }}
                 className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
               >
-                {MOCK_INSTRUCTORS.map((i) => (
+                {activeInstructors.map((i) => (
                   <option key={i.id} value={i.name}>
-                    {i.name}
+                    {i.name} ({i.transmission})
                   </option>
                 ))}
               </select>
             </div>
             <div>
               <label className="block text-sm font-medium text-[#0F172A]">
-                Assign Vehicle
+                Assign Available Vehicle
               </label>
               <select
                 value={createForm.vehicleLabel}
-                onChange={(e) =>
+                onChange={(e) => {
+                  setCreateError('');
                   setCreateForm((prev) => ({
                     ...prev,
                     vehicleLabel: e.target.value,
-                  }))
-                }
+                  }));
+                }}
                 className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
               >
-                {MOCK_VEHICLES.map((v) => {
+                {availableVehicles.map((v) => {
                   const label = `${v.model.split(' (')[0]} · ${v.registrationNumber}`;
                   return (
                     <option key={v.id} value={label}>
-                      {label}
+                      {label} ({v.category})
                     </option>
                   );
                 })}
@@ -468,6 +556,12 @@ export default function Bookings() {
         maxWidthClass="max-w-sm"
       >
         <form onSubmit={handleReschedule} className="space-y-4">
+          {rescheduleError && (
+            <div className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>{rescheduleError}</span>
+            </div>
+          )}
           <div>
             <label className="block text-sm font-medium text-[#0F172A]">
               New Date

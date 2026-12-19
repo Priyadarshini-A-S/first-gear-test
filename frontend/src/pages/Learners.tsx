@@ -15,6 +15,7 @@ import LearnerProfileModal, {
   PAYMENT_TONES,
   TRAINING_TONES,
 } from '../components/learners/LearnerProfileModal';
+import { hasPermission } from '../config/permissions';
 import { useAuth } from '../context/AuthContext';
 import { MOCK_LEARNERS } from '../data/mockAdminData';
 import type {
@@ -39,6 +40,14 @@ function deriveDefaultTrainingAccess(
 
 export default function Learners() {
   const { user: currentUser } = useAuth();
+  const canOverrideTraining = hasPermission(
+    currentUser?.role,
+    'learners:training_override'
+  );
+  const canToggleAccount = hasPermission(
+    currentUser?.role,
+    'learners:toggle_account'
+  );
 
   const [learners, setLearners] = useState<LearnerRecord[]>(MOCK_LEARNERS);
   const [search, setSearch] = useState('');
@@ -453,18 +462,20 @@ export default function Learners() {
             <Pencil className="h-3.5 w-3.5" />
             <span>Edit</span>
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              setActionTarget(item);
-              setActionType('training');
-            }}
-            title="Change training eligibility"
-            className="inline-flex items-center gap-1 rounded-lg border border-teal-200 bg-teal-50/70 px-2.5 py-1.5 text-xs font-medium text-[#0D9488] hover:bg-teal-100/70 cursor-pointer"
-          >
-            <ShieldCheck className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Training</span>
-          </button>
+          {canOverrideTraining && (
+            <button
+              type="button"
+              onClick={() => {
+                setActionTarget(item);
+                setActionType('training');
+              }}
+              title="Change training eligibility"
+              className="inline-flex items-center gap-1 rounded-lg border border-teal-200 bg-teal-50/70 px-2.5 py-1.5 text-xs font-medium text-[#0D9488] hover:bg-teal-100/70 cursor-pointer"
+            >
+              <ShieldCheck className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Training</span>
+            </button>
+          )}
         </div>
       ),
     },
@@ -597,6 +608,8 @@ export default function Learners() {
 
       <LearnerProfileModal
         learner={viewingLearner}
+        canOverrideTraining={canOverrideTraining}
+        canToggleAccount={canToggleAccount}
         onClose={() => setViewingLearnerId(null)}
         onRequestAction={(learner, action) => {
           setActionTarget(learner);

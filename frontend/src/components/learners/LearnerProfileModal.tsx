@@ -29,6 +29,8 @@ type ProfileTab =
 
 interface LearnerProfileModalProps {
   learner: LearnerRecord | null;
+  canOverrideTraining?: boolean;
+  canToggleAccount?: boolean;
   onClose: () => void;
   onRequestAction: (
     learner: LearnerRecord,
@@ -64,6 +66,8 @@ export const ACCOUNT_TONES: Record<LearnerAccountStatus, BadgeTone> = {
 
 export default function LearnerProfileModal({
   learner,
+  canOverrideTraining = false,
+  canToggleAccount = false,
   onClose,
   onRequestAction,
 }: LearnerProfileModalProps) {
@@ -205,17 +209,19 @@ export default function LearnerProfileModal({
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => onRequestAction(learner, 'training')}
-                  className="shrink-0 rounded-lg border border-slate-200 bg-[#F8FAFC] px-3 py-1.5 text-xs font-medium text-[#0F172A] hover:border-[#0D9488] cursor-pointer"
-                >
-                  Change Eligibility
-                </button>
+                {canOverrideTraining && (
+                  <button
+                    type="button"
+                    onClick={() => onRequestAction(learner, 'training')}
+                    className="shrink-0 rounded-lg border border-slate-200 bg-[#F8FAFC] px-3 py-1.5 text-xs font-medium text-[#0F172A] hover:border-[#0D9488] cursor-pointer"
+                  >
+                    Change Eligibility
+                  </button>
+                )}
               </div>
             </div>
 
-            {/* Quick Admin Actions */}
+            {/* Quick Actions */}
             <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3">
               <button
                 type="button"
@@ -231,23 +237,25 @@ export default function LearnerProfileModal({
               >
                 Update Licence Status
               </button>
-              <button
-                type="button"
-                onClick={() => onRequestAction(learner, 'account')}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
-              >
-                {learner.accountStatus === 'Active' ? (
-                  <>
-                    <UserX className="h-3.5 w-3.5 text-rose-600" />
-                    <span>Deactivate Account</span>
-                  </>
-                ) : (
-                  <>
-                    <UserCheck className="h-3.5 w-3.5 text-[#0D9488]" />
-                    <span>Activate Account</span>
-                  </>
-                )}
-              </button>
+              {canToggleAccount && (
+                <button
+                  type="button"
+                  onClick={() => onRequestAction(learner, 'account')}
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                >
+                  {learner.accountStatus === 'Active' ? (
+                    <>
+                      <UserX className="h-3.5 w-3.5 text-rose-600" />
+                      <span>Deactivate Account</span>
+                    </>
+                  ) : (
+                    <>
+                      <UserCheck className="h-3.5 w-3.5 text-[#0D9488]" />
+                      <span>Activate Account</span>
+                    </>
+                  )}
+                </button>
+              )}
             </div>
           </div>
         )}

@@ -1,13 +1,21 @@
 export type Permission =
   | 'modules:view_all'
   | 'learners:manage'
+  | 'learners:training_override'
+  | 'learners:toggle_account'
   | 'instructors:manage'
+  | 'courses:view'
   | 'courses:manage'
   | 'bookings:manage'
   | 'vehicles:manage'
+  | 'payments:record'
+  | 'payments:request_refund'
+  | 'payments:approve_refund'
   | 'payments:manage'
   | 'licences:manage'
   | 'users:manage'
   | 'roles:assign'
   | 'users:toggle_status'
-  | 'settings:access';
+  | 'settings:access'
+  | 'settings:profile_self'
+  | 'settings:system';

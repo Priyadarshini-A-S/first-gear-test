@@ -1,5 +1,6 @@
 import { Layers } from 'lucide-react';
 import AdminDashboardView from '../components/dashboard/AdminDashboardView';
+import StaffDashboardView from '../components/dashboard/StaffDashboardView';
 import { ROLE_META, ROLES } from '../config/roles';
 import { useAuth } from '../context/AuthContext';
 
@@ -8,6 +9,10 @@ export default function Dashboard() {
 
   if (user?.role === ROLES.ADMIN) {
     return <AdminDashboardView />;
+  }
+
+  if (user?.role === ROLES.STAFF) {
+    return <StaffDashboardView />;
   }
 
   const roleInfo = (user && ROLE_META[user.role]) || {

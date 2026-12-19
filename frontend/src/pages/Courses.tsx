@@ -7,6 +7,8 @@ import Modal from '../components/common/Modal';
 import PageHeader from '../components/common/PageHeader';
 import SearchFilterBar from '../components/common/SearchFilterBar';
 import StatusBadge from '../components/common/StatusBadge';
+import { hasPermission } from '../config/permissions';
+import { useAuth } from '../context/AuthContext';
 import { MOCK_COURSES, MOCK_LEARNERS } from '../data/mockAdminData';
 import type { CourseRecord, VehicleCategory } from '../types/admin';
 
@@ -31,6 +33,8 @@ const DEFAULT_FORM: CourseFormState = {
 };
 
 export default function Courses() {
+  const { user: currentUser } = useAuth();
+  const canManageCourses = hasPermission(currentUser?.role, 'courses:manage');
   const [courses, setCourses] = useState<CourseRecord[]>(MOCK_COURSES);
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
@@ -182,26 +186,32 @@ export default function Courses() {
             <Eye className="h-3.5 w-3.5" />
             <span>Details</span>
           </button>
-          <button
-            type="button"
-            onClick={() => openEdit(item)}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
-          >
-            <Pencil className="h-3.5 w-3.5" />
-            <span>Edit</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => toggleStatus(item.id)}
-            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium cursor-pointer ${
-              item.status === 'Active'
-                ? 'border-rose-200 bg-rose-50/70 text-rose-700 hover:bg-rose-100/70'
-                : 'border-teal-200 bg-teal-50/70 text-[#0D9488] hover:bg-teal-100/70'
-            }`}
-          >
-            <Power className="h-3.5 w-3.5" />
-            <span>{item.status === 'Active' ? 'Deactivate' : 'Activate'}</span>
-          </button>
+          {canManageCourses && (
+            <>
+              <button
+                type="button"
+                onClick={() => openEdit(item)}
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+              >
+                <Pencil className="h-3.5 w-3.5" />
+                <span>Edit</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => toggleStatus(item.id)}
+                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium cursor-pointer ${
+                  item.status === 'Active'
+                    ? 'border-rose-200 bg-rose-50/70 text-rose-700 hover:bg-rose-100/70'
+                    : 'border-teal-200 bg-teal-50/70 text-[#0D9488] hover:bg-teal-100/70'
+                }`}
+              >
+                <Power className="h-3.5 w-3.5" />
+                <span>
+                  {item.status === 'Active' ? 'Deactivate' : 'Activate'}
+                </span>
+              </button>
+            </>
+          )}
         </div>
       ),
     },
@@ -215,16 +225,18 @@ export default function Courses() {
     <div className="mx-auto max-w-7xl space-y-6">
       <PageHeader
         title="Courses"
-        description="Configure driving packages, fees, durations, and vehicle categories."
+        description="View driving packages, fees, durations, and vehicle categories."
         actions={
-          <button
-            type="button"
-            onClick={openAdd}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#0D9488] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
-          >
-            <Plus className="h-4 w-4" />
-            <span>Add Course</span>
-          </button>
+          canManageCourses ? (
+            <button
+              type="button"
+              onClick={openAdd}
+              className="inline-flex items-center gap-2 rounded-lg bg-[#0D9488] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+            >
+              <Plus className="h-4 w-4" />
+              <span>Add Course</span>
+            </button>
+          ) : undefined
         }
       />
 
