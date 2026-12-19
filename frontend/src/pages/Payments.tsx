@@ -1,0 +1,407 @@
+import { useMemo, useState } from 'react';
+import type { FormEvent } from 'react';
+import { Plus, RotateCcw } from 'lucide-react';
+import DataTable from '../components/common/DataTable';
+import type { TableColumn } from '../components/common/DataTable';
+import Modal from '../components/common/Modal';
+import PageHeader from '../components/common/PageHeader';
+import SearchFilterBar from '../components/common/SearchFilterBar';
+import StatusBadge from '../components/common/StatusBadge';
+import type { BadgeTone } from '../components/common/StatusBadge';
+import {
+  MOCK_COURSES,
+  MOCK_LEARNERS,
+  MOCK_PAYMENTS,
+} from '../data/mockAdminData';
+import type {
+  PaymentMethod,
+  PaymentRecord,
+  PaymentStatus,
+  RefundStatus,
+} from '../types/admin';
+
+const PAYMENT_TONE: Record<PaymentStatus, BadgeTone> = {
+  Paid: 'emerald',
+  Partial: 'amber',
+  Pending: 'rose',
+  Refunded: 'slate',
+};
+
+const REFUND_TONE: Record<RefundStatus, BadgeTone> = {
+  None: 'slate',
+  Requested: 'amber',
+  Processed: 'teal',
+};
+
+export default function Payments() {
+  const [payments, setPayments] = useState<PaymentRecord[]>(MOCK_PAYMENTS);
+  const [search, setSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [refundFilter, setRefundFilter] = useState('all');
+
+  const [isRecordOpen, setIsRecordOpen] = useState(false);
+  const [form, setForm] = useState({
+    learnerName: MOCK_LEARNERS[0].name,
+    courseName: MOCK_COURSES[0].title,
+    totalFee: MOCK_COURSES[0].fee,
+    amountPaid: 400,
+    method: 'Card' as PaymentMethod,
+    notes: '',
+  });
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return payments.filter((item) => {
+      const matchesSearch =
+        !q ||
+        item.learnerName.toLowerCase().includes(q) ||
+        item.courseName.toLowerCase().includes(q) ||
+        item.id.toLowerCase().includes(q);
+      const matchesStatus =
+        statusFilter === 'all' || item.status === statusFilter;
+      const matchesRefund =
+        refundFilter === 'all' || item.refundStatus === refundFilter;
+      return matchesSearch && matchesStatus && matchesRefund;
+    });
+  }, [payments, search, statusFilter, refundFilter]);
+
+  const totals = useMemo(() => {
+    const collected = payments.reduce((sum, p) => sum + p.amountPaid, 0);
+    const outstanding = payments.reduce(
+      (sum, p) =>
+        p.status === 'Refunded'
+          ? sum
+          : sum + Math.max(p.totalFee - p.amountPaid, 0),
+      0
+    );
+    return { collected, outstanding };
+  }, [payments]);
+
+  const handleRecordPayment = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const status: PaymentStatus =
+      form.amountPaid <= 0
+        ? 'Pending'
+        : form.amountPaid >= form.totalFee
+          ? 'Paid'
+          : 'Partial';
+
+    const created: PaymentRecord = {
+      id: `PAY-${600 + payments.length + 1}`,
+      learnerName: form.learnerName,
+      courseName: form.courseName,
+      totalFee: form.totalFee,
+      amountPaid: form.amountPaid,
+      method: form.method,
+      status,
+      refundStatus: 'None',
+      date: new Date().toISOString().slice(0, 10),
+      notes: form.notes.trim() || undefined,
+    };
+
+    setPayments((prev) => [created, ...prev]);
+    setIsRecordOpen(false);
+  };
+
+  const handleProcessRefund = (paymentId: string) => {
+    setPayments((prev) =>
+      prev.map((item) =>
+        item.id === paymentId
+          ? { ...item, status: 'Refunded', refundStatus: 'Processed' }
+          : item
+      )
+    );
+  };
+
+  const columns: TableColumn<PaymentRecord>[] = [
+    {
+      key: 'learner',
+      header: 'Transaction & Learner',
+      render: (item) => (
+        <div>
+          <p className="font-medium text-[#0F172A]">
+            {item.learnerName}{' '}
+            <span className="ml-1 text-xs font-normal text-slate-400">
+              {item.id}
+            </span>
+          </p>
+          <p className="text-xs text-slate-500">
+            {item.courseName} · {item.date}
+          </p>
+        </div>
+      ),
+    },
+    {
+      key: 'amounts',
+      header: 'Paid / Balance',
+      render: (item) => {
+        const balance = Math.max(item.totalFee - item.amountPaid, 0);
+        return (
+          <div>
+            <p className="font-medium text-[#0F172A]">
+              ${item.amountPaid}{' '}
+              <span className="text-xs font-normal text-slate-400">
+                / ${item.totalFee}
+              </span>
+            </p>
+            <p className="text-xs text-slate-500">
+              {item.status === 'Refunded'
+                ? 'Refunded'
+                : balance > 0
+                  ? `$${balance} outstanding`
+                  : 'Settled'}
+            </p>
+          </div>
+        );
+      },
+    },
+    {
+      key: 'method',
+      header: 'Method',
+      headerClassName: 'hidden sm:table-cell',
+      cellClassName: 'hidden sm:table-cell text-xs text-slate-600',
+      render: (item) => item.method,
+    },
+    {
+      key: 'status',
+      header: 'Status',
+      render: (item) => (
+        <StatusBadge
+          label={item.status}
+          tone={PAYMENT_TONE[item.status]}
+          dot
+        />
+      ),
+    },
+    {
+      key: 'refund',
+      header: 'Refund',
+      headerClassName: 'hidden md:table-cell',
+      cellClassName: 'hidden md:table-cell',
+      render: (item) => (
+        <StatusBadge
+          label={item.refundStatus}
+          tone={REFUND_TONE[item.refundStatus]}
+        />
+      ),
+    },
+    {
+      key: 'actions',
+      header: 'Actions',
+      headerClassName: 'text-right',
+      render: (item) => (
+        <div className="flex justify-end">
+          <button
+            type="button"
+            disabled={item.status === 'Refunded' || item.amountPaid === 0}
+            onClick={() => handleProcessRefund(item.id)}
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span>Record Refund</span>
+          </button>
+        </div>
+      ),
+    },
+  ];
+
+  return (
+    <div className="mx-auto max-w-7xl space-y-6">
+      <PageHeader
+        title="Payments"
+        description={`Track learner payments, partial installments, and refunds. Collected: $${totals.collected.toLocaleString()} · Outstanding: $${totals.outstanding.toLocaleString()}`}
+        actions={
+          <button
+            type="button"
+            onClick={() => setIsRecordOpen(true)}
+            className="inline-flex items-center gap-2 rounded-lg bg-[#0D9488] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+          >
+            <Plus className="h-4 w-4" />
+            <span>Record Payment</span>
+          </button>
+        }
+      />
+
+      <SearchFilterBar
+        searchValue={search}
+        onSearchChange={setSearch}
+        searchPlaceholder="Search by learner, course, or transaction ID..."
+        filters={
+          <>
+            <select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              aria-label="Filter by payment status"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
+            >
+              <option value="all">All Payment Statuses</option>
+              <option value="Paid">Paid</option>
+              <option value="Partial">Partial</option>
+              <option value="Pending">Pending</option>
+              <option value="Refunded">Refunded</option>
+            </select>
+
+            <select
+              value={refundFilter}
+              onChange={(e) => setRefundFilter(e.target.value)}
+              aria-label="Filter by refund status"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
+            >
+              <option value="all">All Refund Statuses</option>
+              <option value="None">None</option>
+              <option value="Requested">Requested</option>
+              <option value="Processed">Processed</option>
+            </select>
+          </>
+        }
+      />
+
+      <DataTable
+        columns={columns}
+        data={filtered}
+        keyExtractor={(item) => item.id}
+        emptyTitle="No payment records found"
+      />
+
+      <Modal
+        isOpen={isRecordOpen}
+        title="Record Payment"
+        subtitle="Mock payment entry (updates frontend state only)"
+        onClose={() => setIsRecordOpen(false)}
+      >
+        <form onSubmit={handleRecordPayment} className="space-y-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label className="block text-sm font-medium text-[#0F172A]">
+                Learner
+              </label>
+              <select
+                value={form.learnerName}
+                onChange={(e) =>
+                  setForm((prev) => ({ ...prev, learnerName: e.target.value }))
+                }
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+              >
+                {MOCK_LEARNERS.map((l) => (
+                  <option key={l.id} value={l.name}>
+                    {l.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-[#0F172A]">
+                Course
+              </label>
+              <select
+                value={form.courseName}
+                onChange={(e) => {
+                  const selected = MOCK_COURSES.find(
+                    (c) => c.title === e.target.value
+                  );
+                  setForm((prev) => ({
+                    ...prev,
+                    courseName: e.target.value,
+                    totalFee: selected ? selected.fee : prev.totalFee,
+                  }));
+                }}
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+              >
+                {MOCK_COURSES.map((c) => (
+                  <option key={c.id} value={c.title}>
+                    {c.title}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-[#0F172A]">
+                Total Fee ($)
+              </label>
+              <input
+                type="number"
+                min={0}
+                value={form.totalFee}
+                onChange={(e) =>
+                  setForm((prev) => ({
+                    ...prev,
+                    totalFee: Number(e.target.value),
+                  }))
+                }
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-[#0F172A]">
+                Amount Paid ($)
+              </label>
+              <input
+                type="number"
+                min={0}
+                value={form.amountPaid}
+                onChange={(e) =>
+                  setForm((prev) => ({
+                    ...prev,
+                    amountPaid: Number(e.target.value),
+                  }))
+                }
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-[#0F172A]">
+              Payment Method
+            </label>
+            <select
+              value={form.method}
+              onChange={(e) =>
+                setForm((prev) => ({
+                  ...prev,
+                  method: e.target.value as PaymentMethod,
+                }))
+              }
+              className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+            >
+              <option value="Card">Card</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Cash">Cash</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-[#0F172A]">
+              Notes (optional)
+            </label>
+            <input
+              type="text"
+              value={form.notes}
+              onChange={(e) =>
+                setForm((prev) => ({ ...prev, notes: e.target.value }))
+              }
+              placeholder="Installment reference..."
+              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+            />
+          </div>
+
+          <div className="flex justify-end gap-2.5 border-t border-slate-100 pt-4">
+            <button
+              type="button"
+              onClick={() => setIsRecordOpen(false)}
+              className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+            >
+              Save Payment
+            </button>
+          </div>
+        </form>
+      </Modal>
+    </div>
+  );
+}
