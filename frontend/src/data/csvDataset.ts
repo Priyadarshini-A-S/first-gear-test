@@ -1585,7 +1585,7 @@ export const CSV_LEARNERS: CsvLearner[] = [
 export const CSV_COURSES: CsvCourse[] = [
   {
     "id": "7b004bb7-c26e-4fba-80b7-94e556cc0fe1",
-    "name": "Two-Wheeler Training",
+    "name": "Two-Wheeler",
     "price": 3500.0,
     "vehicle_type": "TWO_WHEELER",
     "total_lessons": 10,
@@ -1609,7 +1609,7 @@ export const CSV_COURSES: CsvCourse[] = [
   },
   {
     "id": "24f9ee99-e3f8-4910-9729-095d69c591d4",
-    "name": "Refresher Lesson",
+    "name": "Refresher",
     "price": 700.0,
     "vehicle_type": "CAR",
     "total_lessons": 1,

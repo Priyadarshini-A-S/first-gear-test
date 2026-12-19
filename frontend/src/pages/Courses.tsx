@@ -152,7 +152,9 @@ export default function Courses() {
       key: 'fee',
       header: 'Fee',
       render: (item) => (
-        <span className="font-medium text-[#0F172A]">${item.fee}</span>
+        <span className="font-medium text-[#0F172A] tabular-nums">
+          ₹{item.fee.toLocaleString()}
+        </span>
       ),
     },
     {
@@ -313,8 +315,8 @@ export default function Courses() {
 
               <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3.5">
                 <div>
-                  <p className="text-sm font-semibold text-[#0F172A]">
-                    ${item.fee}
+                  <p className="text-sm font-semibold text-[#0F172A] tabular-nums">
+                    ₹{item.fee.toLocaleString()}
                   </p>
                   <p className="text-[11px] text-slate-400">
                     {item.lessonPackageCount} lessons · {item.durationWeeks}{' '}
@@ -426,7 +428,7 @@ export default function Courses() {
             </div>
             <div>
               <label className="block text-sm font-medium text-[#0F172A]">
-                Course Fee ($)
+                Course Fee (₹)
               </label>
               <input
                 type="number"
@@ -486,7 +488,9 @@ export default function Courses() {
               </div>
               <div>
                 <p className="text-xs text-slate-400">Fee</p>
-                <p className="font-medium text-[#0F172A]">${viewing.fee}</p>
+                <p className="font-medium text-[#0F172A] tabular-nums">
+                  ₹{viewing.fee.toLocaleString()}
+                </p>
               </div>
               <div>
                 <p className="text-xs text-slate-400">Total Enrolled</p>
