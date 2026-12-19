@@ -10,6 +10,7 @@ import Courses from '../pages/Courses';
 import Dashboard from '../pages/Dashboard';
 import Instructors from '../pages/Instructors';
 import Learners from '../pages/Learners';
+import LearnerRegister from '../pages/LearnerRegister';
 import LicenceTracking from '../pages/LicenceTracking';
 import Login from '../pages/Login';
 import ModulePlaceholder from '../pages/ModulePlaceholder';
@@ -17,6 +18,16 @@ import NotFound from '../pages/NotFound';
 import Payments from '../pages/Payments';
 import Settings from '../pages/Settings';
 import Vehicles from '../pages/Vehicles';
+import InstructorBookings from '../pages/instructor/InstructorBookings';
+import InstructorLearners from '../pages/instructor/InstructorLearners';
+import InstructorLessonRecords from '../pages/instructor/InstructorLessonRecords';
+import InstructorProfile from '../pages/instructor/InstructorProfile';
+import LearnerBookings from '../pages/learner/LearnerBookings';
+import LearnerCourses from '../pages/learner/LearnerCourses';
+import LearnerLicences from '../pages/learner/LearnerLicences';
+import LearnerPayments from '../pages/learner/LearnerPayments';
+import LearnerProfile from '../pages/learner/LearnerProfile';
+import LearnerProgress from '../pages/learner/LearnerProgress';
 import type { Role } from '../types/auth';
 
 const ALL_MODULE_PATHS: string[] = Array.from(
@@ -50,6 +61,40 @@ function renderPageForPath(path: string, role?: Role): ReactElement {
         return <LicenceTracking />;
       case '/settings':
         return <Settings />;
+      default:
+        return <ModulePlaceholder />;
+    }
+  }
+
+  if (role === ROLES.INSTRUCTOR) {
+    switch (path) {
+      case '/my-bookings':
+        return <InstructorBookings />;
+      case '/my-learners':
+        return <InstructorLearners />;
+      case '/lesson-records':
+        return <InstructorLessonRecords />;
+      case '/my-profile':
+        return <InstructorProfile />;
+      default:
+        return <ModulePlaceholder />;
+    }
+  }
+
+  if (role === ROLES.LEARNER) {
+    switch (path) {
+      case '/my-courses':
+        return <LearnerCourses />;
+      case '/my-bookings':
+        return <LearnerBookings />;
+      case '/my-progress':
+        return <LearnerProgress />;
+      case '/payments':
+        return <LearnerPayments />;
+      case '/licence-details':
+        return <LearnerLicences />;
+      case '/my-profile':
+        return <LearnerProfile />;
       default:
         return <ModulePlaceholder />;
     }
@@ -93,6 +138,15 @@ export default function AppRoutes() {
         element={
           <PublicOnlyRoute>
             <Login />
+          </PublicOnlyRoute>
+        }
+      />
+
+      <Route
+        path="/register"
+        element={
+          <PublicOnlyRoute>
+            <LearnerRegister />
           </PublicOnlyRoute>
         }
       />

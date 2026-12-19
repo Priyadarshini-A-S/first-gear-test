@@ -36,12 +36,29 @@ export const STAFF_PERMISSIONS: readonly Permission[] = [
   'settings:profile_self',
 ];
 
+export const INSTRUCTOR_PERMISSIONS: readonly Permission[] = [
+  'instructor:dashboard',
+  'instructor:bookings',
+  'instructor:learners',
+  'instructor:lesson_records',
+  'instructor:profile',
+];
+
+export const LEARNER_PERMISSIONS: readonly Permission[] = [
+  'learner:dashboard',
+  'learner:courses',
+  'learner:bookings',
+  'learner:progress',
+  'learner:payments',
+  'learner:licences',
+  'learner:profile',
+];
+
 export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
   [ROLES.ADMIN]: ADMIN_PERMISSIONS,
   [ROLES.STAFF]: STAFF_PERMISSIONS,
-  // Instructor & Learner roles will be expanded in later stages
-  [ROLES.INSTRUCTOR]: ['settings:access', 'settings:profile_self'],
-  [ROLES.LEARNER]: ['settings:access', 'settings:profile_self'],
+  [ROLES.INSTRUCTOR]: INSTRUCTOR_PERMISSIONS,
+  [ROLES.LEARNER]: LEARNER_PERMISSIONS,
 };
 
 export function getPermissionsForRole(role?: Role): readonly Permission[] {

@@ -17,8 +17,10 @@ const INITIAL_VALUES: UserFormValues = {
   name: '',
   email: '',
   phone: '',
-  role: ROLES.LEARNER,
+  role: ROLES.STAFF,
   status: 'active',
+  gender: 'MALE',
+  qualification: 'LMV',
 };
 
 const MANAGEABLE_ROLES: Role[] = [ROLES.STAFF, ROLES.INSTRUCTOR, ROLES.LEARNER];
@@ -44,6 +46,8 @@ export default function UserFormModal({
         phone: editingUser.phone || '',
         role: editingUser.role,
         status: editingUser.status,
+        gender: 'MALE',
+        qualification: 'LMV',
       });
     } else {
       setValues(INITIAL_VALUES);
@@ -243,6 +247,50 @@ export default function UserFormModal({
               </select>
             </div>
           </div>
+
+          {!editingUser && values.role === ROLES.INSTRUCTOR && (
+            <div className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5 sm:grid-cols-2">
+              <div>
+                <label className="block text-xs font-medium text-[#0F172A]">
+                  Gender (Instructor Profile)
+                </label>
+                <select
+                  value={values.gender || 'MALE'}
+                  onChange={(e) =>
+                    setValues((prev) => ({ ...prev, gender: e.target.value }))
+                  }
+                  className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                >
+                  <option value="MALE">MALE</option>
+                  <option value="FEMALE">FEMALE</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-[#0F172A]">
+                  Qualification
+                </label>
+                <input
+                  type="text"
+                  value={values.qualification || ''}
+                  onChange={(e) =>
+                    setValues((prev) => ({
+                      ...prev,
+                      qualification: e.target.value,
+                    }))
+                  }
+                  placeholder="e.g. LMV, MCWG"
+                  className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                />
+              </div>
+            </div>
+          )}
+
+          {!editingUser && (
+            <p className="text-[11px] text-slate-400">
+              Account invitation emails and employee password setup will be
+              enabled once backend &amp; email services are connected.
+            </p>
+          )}
 
           <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
             <button

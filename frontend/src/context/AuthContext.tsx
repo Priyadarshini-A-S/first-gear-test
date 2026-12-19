@@ -1,15 +1,21 @@
 import { createContext, useContext, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ROLES } from '../config/roles';
+import {
+  appendRegisteredLearnerRecords,
+  getAllCsvUsers,
+} from '../data/csvQueries';
 import { MOCK_AUTH_USERS, MOCK_MANAGED_USERS } from '../data/mockUsers';
 import type {
   AuthContextValue,
   MockUser,
   RegisterAdminInput,
+  RegisterLearnerInput,
   User,
 } from '../types/auth';
 
 const AUTH_STORAGE_KEY = 'firstgear_auth_user';
+const MOCK_PASSWORD_HASHES_KEY = 'firstgear_mock_password_hashes_v1';
 export const ADMIN_INVITE_CODE = 'FIRSTGEAR-ADMIN-2026';
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -25,6 +31,38 @@ function readStoredUser(): User | null {
 
 function normalizePhone(phone = ''): string {
   return phone.replace(/\D/g, '');
+}
+
+async function hashMockPassword(password: string): Promise<string> {
+  if (typeof crypto !== 'undefined' && crypto.subtle) {
+    const encoded = new TextEncoder().encode(`firstgear:${password}`);
+    const digest = await crypto.subtle.digest('SHA-256', encoded);
+    return Array.from(new Uint8Array(digest))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+  }
+  return `fg_hash_${btoa(password).split('').reverse().join('')}`;
+}
+
+function readStoredPasswordHashes(): Record<string, string> {
+  try {
+    const raw = localStorage.getItem(MOCK_PASSWORD_HASHES_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, string>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveStoredPasswordHash(userId: string, hash: string): void {
+  try {
+    const current = readStoredPasswordHashes();
+    localStorage.setItem(
+      MOCK_PASSWORD_HASHES_KEY,
+      JSON.stringify({ ...current, [userId]: hash })
+    );
+  } catch {
+    // Ignore storage errors in mock mode
+  }
 }
 
 interface AuthProviderProps {
@@ -45,11 +83,39 @@ export function AuthProvider({ children }: AuthProviderProps) {
    */
   const login = async (email: string, password: string): Promise<User> => {
     const normalizedEmail = email.trim().toLowerCase();
-    const matched = authUsers.find(
+    let matched = authUsers.find(
       (account) =>
         account.email.toLowerCase() === normalizedEmail &&
         account.password === password
     );
+
+    // Also allow signing in with registered learners (via hashed credential) or CSV Instructor/Learner demo accounts
+    if (!matched) {
+      const csvUser = getAllCsvUsers().find(
+        (u) =>
+          u.email.toLowerCase() === normalizedEmail &&
+          (u.role === 'INSTRUCTOR' || u.role === 'LEARNER')
+      );
+      if (csvUser) {
+        const storedHashes = readStoredPasswordHashes();
+        const storedHash = storedHashes[csvUser.id];
+        const isRegisteredMatch = storedHash
+          ? (await hashMockPassword(password)) === storedHash
+          : password === 'Password123!';
+
+        if (isRegisteredMatch) {
+          matched = {
+            id: csvUser.id,
+            name: csvUser.name,
+            email: csvUser.email,
+            phone: csvUser.phone,
+            password: '',
+            role:
+              csvUser.role === 'INSTRUCTOR' ? ROLES.INSTRUCTOR : ROLES.LEARNER,
+          };
+        }
+      }
+    }
 
     if (!matched) {
       throw new Error(
@@ -123,6 +189,72 @@ export function AuthProvider({ children }: AuthProviderProps) {
     };
   };
 
+  /**
+   * Public Learner Registration (mock frontend-only state + localStorage).
+   * Always assigns the Learner role and stores only a SHA-256 digest for mock login.
+   */
+  const registerLearner = async (
+    input: RegisterLearnerInput
+  ): Promise<User> => {
+    const normalizedEmail = input.email.trim().toLowerCase();
+    const phoneDigits = normalizePhone(input.phone);
+    const allCsvUsers = getAllCsvUsers();
+
+    const duplicateEmail =
+      authUsers.some((u) => u.email.toLowerCase() === normalizedEmail) ||
+      MOCK_MANAGED_USERS.some(
+        (u) => u.email.toLowerCase() === normalizedEmail
+      ) ||
+      allCsvUsers.some((u) => u.email.toLowerCase() === normalizedEmail);
+
+    if (duplicateEmail) {
+      throw new Error('An account with this email address already exists.');
+    }
+
+    const duplicatePhone =
+      authUsers.some((u) => normalizePhone(u.phone) === phoneDigits) ||
+      MOCK_MANAGED_USERS.some(
+        (u) => normalizePhone(u.phone) === phoneDigits
+      ) ||
+      allCsvUsers.some((u) => normalizePhone(u.phone) === phoneDigits);
+
+    if (duplicatePhone) {
+      throw new Error('An account with this phone number already exists.');
+    }
+
+    const userId = `usr-lrn-${Date.now()}`;
+    const learnerId = `lrn-${Date.now()}`;
+    const passwordHash = await hashMockPassword(input.password);
+
+    saveStoredPasswordHash(userId, passwordHash);
+
+    appendRegisteredLearnerRecords(
+      {
+        id: userId,
+        name: input.name.trim(),
+        email: input.email.trim(),
+        role: ROLES.LEARNER === 'learner' ? 'LEARNER' : 'LEARNER',
+        phone: input.phone.trim(),
+      },
+      {
+        id: learnerId,
+        user_id: userId,
+        dob: input.dob,
+        address: input.address.trim(),
+        guardian_name: input.guardian_name?.trim() || '',
+        guardian_phone: input.guardian_phone?.trim() || '',
+      }
+    );
+
+    return {
+      id: userId,
+      name: input.name.trim(),
+      email: input.email.trim(),
+      phone: input.phone.trim(),
+      role: ROLES.LEARNER,
+    };
+  };
+
   const updateSelfProfile = (values: {
     name: string;
     email: string;
@@ -178,6 +310,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
         login,
         logout,
         registerAdmin,
+        registerLearner,
         updateSelfProfile,
         changeSelfPassword,
       }}

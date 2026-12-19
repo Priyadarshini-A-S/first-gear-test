@@ -18,4 +18,16 @@ export type Permission =
   | 'users:toggle_status'
   | 'settings:access'
   | 'settings:profile_self'
-  | 'settings:system';
+  | 'settings:system'
+  | 'instructor:dashboard'
+  | 'instructor:bookings'
+  | 'instructor:learners'
+  | 'instructor:lesson_records'
+  | 'instructor:profile'
+  | 'learner:dashboard'
+  | 'learner:courses'
+  | 'learner:bookings'
+  | 'learner:progress'
+  | 'learner:payments'
+  | 'learner:licences'
+  | 'learner:profile';

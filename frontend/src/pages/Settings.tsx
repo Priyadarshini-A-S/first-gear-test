@@ -21,6 +21,7 @@ import UserFormModal from '../components/settings/UserFormModal';
 import { hasPermission } from '../config/permissions';
 import { ROLE_META, ROLES } from '../config/roles';
 import { useAuth } from '../context/AuthContext';
+import { appendAdminCreatedInstructorRecords } from '../data/csvQueries';
 import { MOCK_MANAGED_USERS } from '../data/mockUsers';
 import type { Role } from '../types/auth';
 import type { AccountStatus, ManagedUser, UserFormValues } from '../types/user';
@@ -118,12 +119,33 @@ export default function Settings() {
     } else {
       const safeRole: Role =
         values.role === ROLES.ADMIN ? ROLES.STAFF : values.role;
+      const newUserId = `usr-${Date.now()}`;
       const newUser: ManagedUser = {
-        id: `usr-${Date.now()}`,
+        id: newUserId,
         ...values,
         role: safeRole,
         joinedAt: new Date().toISOString().slice(0, 10),
       };
+
+      if (safeRole === ROLES.INSTRUCTOR) {
+        appendAdminCreatedInstructorRecords(
+          {
+            id: newUserId,
+            name: values.name,
+            email: values.email,
+            role: 'INSTRUCTOR',
+            phone: values.phone,
+          },
+          {
+            id: `ins-${Date.now()}`,
+            user_id: newUserId,
+            gender: values.gender || 'MALE',
+            qualification: values.qualification?.trim() || 'LMV',
+            status: values.status === 'active' ? 'ACTIVE' : 'INACTIVE',
+          }
+        );
+      }
+
       setUsers((prev) => [newUser, ...prev]);
     }
     setIsModalOpen(false);

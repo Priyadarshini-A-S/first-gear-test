@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AlertCircle, ArrowRight, Eye, EyeOff, Lock, Mail } from 'lucide-react';
 import BrandLogo from '../components/common/BrandLogo';
 import { ROLE_META } from '../config/roles';
@@ -14,7 +14,7 @@ interface FieldErrors {
 }
 
 export default function Login() {
-  const { login } = useAuth();
+  const { login, isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState('');
@@ -203,6 +203,20 @@ export default function Login() {
               <ArrowRight className="h-4 w-4" />
             </button>
           </form>
+
+          {!isAuthenticated && (
+            <div className="mt-5 border-t border-slate-100 pt-4 text-center">
+              <p className="text-xs text-slate-500">
+                New student?{' '}
+                <Link
+                  to="/register"
+                  className="font-medium text-[#0D9488] hover:text-[#0F766E] transition-colors"
+                >
+                  Create Learner Account
+                </Link>
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Quick-fill demo credentials for Stage 1 testing */}

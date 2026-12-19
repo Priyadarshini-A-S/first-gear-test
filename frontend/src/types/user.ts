@@ -18,4 +18,6 @@ export interface UserFormValues {
   phone: string;
   role: Role;
   status: AccountStatus;
+  gender?: string;
+  qualification?: string;
 }

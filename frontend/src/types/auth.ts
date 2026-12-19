@@ -27,6 +27,17 @@ export interface RegisterAdminInput {
   inviteCode?: string;
 }
 
+export interface RegisterLearnerInput {
+  name: string;
+  email: string;
+  phone: string;
+  password: string;
+  dob: string;
+  address: string;
+  guardian_name?: string;
+  guardian_phone?: string;
+}
+
 export interface AuthContextValue {
   user: User | null;
   isAuthenticated: boolean;
@@ -34,6 +45,7 @@ export interface AuthContextValue {
   login: (email: string, password: string) => Promise<User>;
   logout: () => void;
   registerAdmin: (input: RegisterAdminInput) => Promise<User>;
+  registerLearner: (input: RegisterLearnerInput) => Promise<User>;
   updateSelfProfile: (values: { name: string; email: string; phone: string }) => void;
   changeSelfPassword: (currentPassword: string, newPassword: string) => void;
 }
