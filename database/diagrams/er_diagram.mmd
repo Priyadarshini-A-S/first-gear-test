@@ -1,0 +1,243 @@
+erDiagram
+    %% =========================================================
+    %% FirstGear - Driving School Management ERP (23 Tables)
+    %% =========================================================
+
+    %% --- 1. Access & Profiles ---
+    roles {
+        UUID role_id PK
+        VARCHAR role_name UK
+        BOOLEAN is_active
+    }
+    users {
+        UUID user_id PK
+        UUID role_id FK
+        VARCHAR full_name
+        VARCHAR email UK
+        VARCHAR password_hash
+        VARCHAR phone_number
+        VARCHAR account_status
+    }
+    learners {
+        UUID learner_id PK
+        UUID user_id FK,UK
+        DATE date_of_birth
+        TEXT address
+        VARCHAR guardian_name
+    }
+    instructors {
+        UUID instructor_id PK
+        UUID user_id FK,UK
+        VARCHAR gender
+        VARCHAR qualification
+        VARCHAR employment_status
+    }
+
+    %% --- 2. Courses, Leads & Enrollments ---
+    courses {
+        UUID course_id PK
+        VARCHAR course_name UK
+        NUMERIC course_price
+        VARCHAR vehicle_type
+        INTEGER total_lessons
+        INTEGER lesson_duration_minutes
+    }
+    enquiries {
+        UUID enquiry_id PK
+        UUID course_id FK
+        VARCHAR name
+        VARCHAR phone
+        VARCHAR enquiry_source
+        VARCHAR enquiry_status
+    }
+    enrollments {
+        UUID enrollment_id PK
+        UUID learner_id FK
+        UUID course_id FK
+        DATE enrollment_date
+        INTEGER total_lessons
+        INTEGER completed_lessons
+        NUMERIC agreed_price
+        VARCHAR enrollment_status
+    }
+
+    %% --- 3. Fleet & Scheduling ---
+    vehicles {
+        UUID vehicle_id PK
+        VARCHAR registration_number UK
+        VARCHAR vehicle_type
+        VARCHAR model
+        VARCHAR vehicle_status
+        DATE insurance_expiry
+    }
+    bookings {
+        UUID booking_id PK
+        UUID learner_id FK
+        UUID instructor_id FK
+        UUID vehicle_id FK
+        TIMESTAMPTZ start_time
+        TIMESTAMPTZ end_time
+        VARCHAR booking_status
+    }
+    booking_actual_times {
+        UUID booking_id PK,FK
+        TIMESTAMPTZ actual_start_time
+        TIMESTAMPTZ actual_end_time
+        INTEGER actual_duration_minutes
+        BOOLEAN instructor_attended
+    }
+    lesson_records {
+        UUID lesson_record_id PK
+        UUID booking_id FK,UK
+        UUID instructor_id FK
+        TEXT topics_covered
+        JSONB skill_scores
+        SMALLINT rating
+    }
+    learner_feedback {
+        UUID feedback_id PK
+        UUID lesson_record_id FK
+        UUID booking_id FK
+        UUID learner_id FK
+        UUID instructor_id FK
+        SMALLINT rating
+    }
+
+    %% --- 4. Instructor HR & Analytics ---
+    instructor_analytics_profile {
+        UUID instructor_id PK,FK
+        NUMERIC monthly_salary
+        NUMERIC experience_years
+        VARCHAR employment_status
+        INTEGER weekly_working_hours
+        DATE joining_date
+    }
+    instructor_attendance {
+        UUID attendance_id PK
+        UUID instructor_id FK
+        DATE attendance_date
+        VARCHAR attendance_status
+        TIME check_in_time
+        TIME check_out_time
+    }
+    payroll {
+        UUID payroll_id PK
+        UUID instructor_id FK
+        DATE pay_period_start
+        DATE pay_period_end
+        NUMERIC gross_amount
+        NUMERIC net_amount
+        VARCHAR payment_status
+    }
+
+    %% --- 5. Compliance & Fleet Costs ---
+    documents {
+        UUID document_id PK
+        UUID learner_id FK
+        UUID verified_by_user_id FK
+        VARCHAR document_type
+        TEXT file_url
+        VARCHAR verification_status
+    }
+    licences {
+        UUID licence_id PK
+        UUID learner_id FK
+        VARCHAR licence_number UK
+        DATE issue_date
+        DATE expiry_date
+        VARCHAR licence_status
+    }
+    test_results {
+        UUID test_result_id PK
+        UUID learner_id FK
+        UUID licence_id FK
+        DATE test_date
+        INTEGER attempt_number
+        VARCHAR result
+    }
+    maintenance {
+        UUID maintenance_id PK
+        UUID vehicle_id FK
+        NUMERIC cost
+        DATE service_date
+        VARCHAR maintenance_status
+    }
+    vehicle_expenses {
+        UUID expense_id PK
+        UUID vehicle_id FK
+        DATE expense_date
+        VARCHAR expense_type
+        NUMERIC amount
+    }
+    traffic_fines {
+        UUID fine_id PK
+        UUID vehicle_id FK
+        UUID instructor_id FK
+        UUID booking_id FK
+        VARCHAR fine_reference UK
+        NUMERIC fine_amount
+        VARCHAR payment_status
+    }
+
+    %% --- 6. Finance ---
+    payments {
+        UUID payment_id PK
+        UUID learner_id FK
+        UUID enrollment_id FK
+        NUMERIC amount
+        VARCHAR payment_method
+        VARCHAR payment_status
+        VARCHAR transaction_reference UK
+    }
+    invoices {
+        UUID invoice_id PK
+        UUID enrollment_id FK
+        VARCHAR invoice_number UK
+        NUMERIC school_fee
+        NUMERIC government_fee
+        NUMERIC gst_amount
+        NUMERIC total_amount
+        VARCHAR invoice_status
+    }
+
+    %% --- Relationships ---
+    roles ||--o{ users : "assigns"
+    users ||--o| learners : "has learner profile"
+    users ||--o| instructors : "has instructor profile"
+    users ||--o{ documents : "verifies"
+
+    courses ||--o{ enquiries : "generates"
+    courses ||--o{ enrollments : "enrolled in"
+    learners ||--o{ enrollments : "registers for"
+
+    learners ||--o{ bookings : "books"
+    instructors ||--o{ bookings : "teaches"
+    vehicles ||--o{ bookings : "assigned to"
+
+    bookings ||--o| booking_actual_times : "tracked by"
+    bookings ||--o| lesson_records : "produces"
+    instructors ||--o{ lesson_records : "conducts"
+
+    lesson_records ||--o{ learner_feedback : "receives"
+    bookings ||--o{ learner_feedback : "linked to"
+    learners ||--o{ learner_feedback : "submits"
+    instructors ||--o{ learner_feedback : "evaluated in"
+
+    instructors ||--o| instructor_analytics_profile : "extended by"
+    instructors ||--o{ instructor_attendance : "logs"
+    instructors ||--o{ payroll : "paid via"
+
+    learners ||--o{ documents : "uploads"
+    learners ||--o{ licences : "holds"
+    learners ||--o{ test_results : "attempts"
+    licences ||--o{ test_results : "updated by"
+
+    vehicles ||--o{ maintenance : "serviced in"
+    vehicles ||--o{ vehicle_expenses : "incurs"
+    vehicles ||--o{ traffic_fines : "cited in"
+    instructors ||--o{ traffic_fines : "responsible for"
+    bookings ||--o{ traffic_fines : "occurred during"
+
+    learners ||--o{ payments : "makes"
+    enrollments ||--o{ payments : "paid by"
+    enrollments ||--o{ invoices : "billed via"
