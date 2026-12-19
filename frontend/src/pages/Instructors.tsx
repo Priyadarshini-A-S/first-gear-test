@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Calendar, Eye, Mail, Pencil, Phone, Plus } from 'lucide-react';
 import DataTable from '../components/common/DataTable';
@@ -126,7 +126,7 @@ export default function Instructors() {
       header: 'Instructor',
       render: (item) => (
         <div>
-          <p className="font-medium text-[#0F172A]">
+          <p className="font-medium text-[#111827]">
             {item.name}{' '}
             <span className="ml-1 text-xs font-normal text-slate-400">
               {item.id}
@@ -152,7 +152,7 @@ export default function Instructors() {
       cellClassName: 'hidden md:table-cell',
       render: (item) => (
         <div>
-          <p className="text-xs font-medium text-[#0F172A]">
+          <p className="text-xs font-medium text-[#111827]">
             {item.availabilityDays.join(', ')}
           </p>
           <p className="text-[11px] text-slate-400">{item.workingHours}</p>
@@ -165,7 +165,7 @@ export default function Instructors() {
       headerClassName: 'hidden sm:table-cell',
       cellClassName: 'hidden sm:table-cell',
       render: (item) => (
-        <span className="text-xs font-medium text-[#0F172A]">
+        <span className="text-xs font-medium text-[#111827]">
           {item.attendanceRate} ({item.lessonsThisMonth} lessons)
         </span>
       ),
@@ -217,7 +217,7 @@ export default function Instructors() {
           <button
             type="button"
             onClick={openAdd}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#0D9488] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#F97316] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#EA580C] cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>Add Instructor</span>
@@ -235,7 +235,7 @@ export default function Instructors() {
               value={transmissionFilter}
               onChange={(e) => setTransmissionFilter(e.target.value)}
               aria-label="Filter by transmission"
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none"
             >
               <option value="all">All Transmissions</option>
               <option value="Manual">Manual</option>
@@ -247,7 +247,7 @@ export default function Instructors() {
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               aria-label="Filter by status"
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none"
             >
               <option value="all">All Statuses</option>
               <option value="Active">Active</option>
@@ -274,7 +274,7 @@ export default function Instructors() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Full Name
               </label>
               <input
@@ -284,11 +284,11 @@ export default function Instructors() {
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, name: e.target.value }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Email
               </label>
               <input
@@ -298,11 +298,11 @@ export default function Instructors() {
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, email: e.target.value }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Phone
               </label>
               <input
@@ -311,11 +311,11 @@ export default function Instructors() {
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, phone: e.target.value }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Working Hours
               </label>
               <input
@@ -324,11 +324,11 @@ export default function Instructors() {
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, workingHours: e.target.value }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Transmission
               </label>
               <select
@@ -340,7 +340,7 @@ export default function Instructors() {
                       .value as InstructorRecord['transmission'],
                   }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               >
                 <option value="Both">Both</option>
                 <option value="Manual">Manual</option>
@@ -348,7 +348,7 @@ export default function Instructors() {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Status
               </label>
               <select
@@ -359,7 +359,7 @@ export default function Instructors() {
                     status: e.target.value as InstructorStatus,
                   }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               >
                 <option value="Active">Active</option>
                 <option value="On Leave">On Leave</option>
@@ -378,7 +378,7 @@ export default function Instructors() {
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+              className="rounded-lg bg-[#F97316] px-4 py-2 text-sm font-medium text-white hover:bg-[#EA580C] cursor-pointer"
             >
               {editing ? 'Save Changes' : 'Add Instructor'}
             </button>
@@ -396,24 +396,24 @@ export default function Instructors() {
       >
         {viewing && (
           <div className="space-y-5">
-            <div className="grid grid-cols-1 gap-4 rounded-xl bg-[#F8FAFC] p-4 sm:grid-cols-2">
-              <div className="flex items-center gap-2 text-sm text-[#0F172A]">
+            <div className="grid grid-cols-1 gap-4 rounded-xl bg-[#F4F2EF] p-4 sm:grid-cols-2">
+              <div className="flex items-center gap-2 text-sm text-[#111827]">
                 <Mail className="h-4 w-4 text-slate-400" />
                 <span>{viewing.email}</span>
               </div>
-              <div className="flex items-center gap-2 text-sm text-[#0F172A]">
+              <div className="flex items-center gap-2 text-sm text-[#111827]">
                 <Phone className="h-4 w-4 text-slate-400" />
                 <span>{viewing.phone}</span>
               </div>
-              <div className="flex items-center gap-2 text-sm text-[#0F172A]">
+              <div className="flex items-center gap-2 text-sm text-[#111827]">
                 <Calendar className="h-4 w-4 text-slate-400" />
                 <span>
                   {viewing.availabilityDays.join(', ')} · {viewing.workingHours}
                 </span>
               </div>
-              <div className="text-sm text-[#0F172A]">
+              <div className="text-sm text-[#111827]">
                 Attendance:{' '}
-                <span className="font-semibold text-[#0D9488]">
+                <span className="font-semibold text-[#F97316]">
                   {viewing.attendanceRate}
                 </span>{' '}
                 ({viewing.lessonsThisMonth} lessons this month)
@@ -421,7 +421,7 @@ export default function Instructors() {
             </div>
 
             <div>
-              <h4 className="text-sm font-semibold text-[#0F172A]">
+              <h4 className="text-sm font-semibold text-[#111827]">
                 Assigned Learners ({viewing.assignedLearners.length})
               </h4>
               <div className="mt-2 flex flex-wrap gap-2">
@@ -436,7 +436,7 @@ export default function Instructors() {
             </div>
 
             <div>
-              <h4 className="text-sm font-semibold text-[#0F172A]">
+              <h4 className="text-sm font-semibold text-[#111827]">
                 Recent Lesson History
               </h4>
               <div className="mt-2 space-y-2">
@@ -449,7 +449,7 @@ export default function Instructors() {
                       className="flex items-center justify-between rounded-lg border border-slate-200 p-3 text-sm"
                     >
                       <div>
-                        <p className="font-medium text-[#0F172A]">
+                        <p className="font-medium text-[#111827]">
                           {item.learnerName} — {item.topic}
                         </p>
                         <p className="text-xs text-slate-500">{item.date}</p>

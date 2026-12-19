@@ -7,20 +7,20 @@ interface StatusBadgeProps {
 }
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
-  teal: 'border-teal-200 bg-teal-50 text-[#0D9488]',
+  teal: 'border-orange-200 bg-orange-50 text-[#EA580C]',
   emerald: 'border-emerald-200 bg-emerald-50 text-emerald-700',
   amber: 'border-amber-200 bg-amber-50 text-amber-700',
   rose: 'border-rose-200 bg-rose-50 text-rose-700',
-  slate: 'border-slate-200 bg-slate-100 text-slate-600',
+  slate: 'border-[#E8E7E4] bg-[#F4F2EF] text-[#6B7280]',
   sky: 'border-sky-200 bg-sky-50 text-sky-700',
 };
 
 const DOT_CLASSES: Record<BadgeTone, string> = {
-  teal: 'bg-[#0D9488]',
+  teal: 'bg-[#F97316]',
   emerald: 'bg-emerald-500',
   amber: 'bg-amber-500',
   rose: 'bg-rose-500',
-  slate: 'bg-slate-400',
+  slate: 'bg-[#6B7280]',
   sky: 'bg-sky-500',
 };
 

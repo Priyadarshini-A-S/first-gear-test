@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+﻿import type { ReactNode } from 'react';
 
 interface PageHeaderProps {
   title: string;
@@ -14,7 +14,7 @@ export default function PageHeader({
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <h2 className="text-xl font-semibold tracking-tight text-[#0F172A] sm:text-2xl">
+        <h2 className="text-xl font-semibold tracking-tight text-[#111827] sm:text-2xl">
           {title}
         </h2>
         {description && (

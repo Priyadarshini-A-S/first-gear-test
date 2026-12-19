@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { CheckSquare, ClipboardCheck, Square } from 'lucide-react';
 import DataTable from '../components/common/DataTable';
@@ -75,7 +75,7 @@ export default function LicenceTracking() {
       header: 'Learner & Licence Type',
       render: (item) => (
         <div>
-          <p className="font-medium text-[#0F172A]">
+          <p className="font-medium text-[#111827]">
             {item.learnerName}{' '}
             <span className="ml-1 text-xs font-normal text-slate-400">
               {item.id}
@@ -105,7 +105,7 @@ export default function LicenceTracking() {
       cellClassName: 'hidden md:table-cell',
       render: (item) => (
         <div>
-          <p className="text-xs font-medium text-[#0F172A]">{item.testDate}</p>
+          <p className="text-xs font-medium text-[#111827]">{item.testDate}</p>
           <p className="text-[11px] text-slate-400">
             Re-test: {item.retestStatus}
           </p>
@@ -165,7 +165,7 @@ export default function LicenceTracking() {
               value={appFilter}
               onChange={(e) => setAppFilter(e.target.value)}
               aria-label="Filter by application status"
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none"
             >
               <option value="all">All Applications</option>
               <option value="Submitted">Submitted</option>
@@ -178,7 +178,7 @@ export default function LicenceTracking() {
               value={resultFilter}
               onChange={(e) => setResultFilter(e.target.value)}
               aria-label="Filter by test result"
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none"
             >
               <option value="all">All Test Results</option>
               <option value="Pending">Pending</option>
@@ -207,7 +207,7 @@ export default function LicenceTracking() {
           <form onSubmit={handleSaveSelected} className="space-y-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-sm font-medium text-[#0F172A]">
+                <label className="block text-sm font-medium text-[#111827]">
                   Application Status
                 </label>
                 <select
@@ -219,7 +219,7 @@ export default function LicenceTracking() {
                         .value as LicenceApplicationStatus,
                     })
                   }
-                  className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                  className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
                 >
                   <option value="Submitted">Submitted</option>
                   <option value="Verified">Verified</option>
@@ -229,7 +229,7 @@ export default function LicenceTracking() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#0F172A]">
+                <label className="block text-sm font-medium text-[#111827]">
                   Test Schedule Date
                 </label>
                 <input
@@ -238,12 +238,12 @@ export default function LicenceTracking() {
                   onChange={(e) =>
                     setSelected({ ...selected, testDate: e.target.value })
                   }
-                  className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                  className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#0F172A]">
+                <label className="block text-sm font-medium text-[#111827]">
                   Test Result
                 </label>
                 <select
@@ -254,7 +254,7 @@ export default function LicenceTracking() {
                       testResult: e.target.value as TestResult,
                     })
                   }
-                  className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                  className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
                 >
                   <option value="Pending">Pending</option>
                   <option value="Passed">Passed</option>
@@ -263,7 +263,7 @@ export default function LicenceTracking() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#0F172A]">
+                <label className="block text-sm font-medium text-[#111827]">
                   Re-test Status
                 </label>
                 <select
@@ -274,7 +274,7 @@ export default function LicenceTracking() {
                       retestStatus: e.target.value as RetestStatus,
                     })
                   }
-                  className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                  className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
                 >
                   <option value="Not Required">Not Required</option>
                   <option value="Eligible">Eligible</option>
@@ -284,7 +284,7 @@ export default function LicenceTracking() {
             </div>
 
             <div>
-              <p className="text-sm font-medium text-[#0F172A]">
+              <p className="text-sm font-medium text-[#111827]">
                 Document Checklist
               </p>
               <div className="mt-2 space-y-2">
@@ -293,9 +293,9 @@ export default function LicenceTracking() {
                     key={doc.label}
                     type="button"
                     onClick={() => handleToggleDocument(doc.label)}
-                    className="flex w-full items-center justify-between rounded-lg border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 text-left text-sm hover:border-[#0D9488]/40 cursor-pointer"
+                    className="flex w-full items-center justify-between rounded-lg border border-slate-200 bg-[#F4F2EF] px-3.5 py-2.5 text-left text-sm hover:border-[#F97316]/40 cursor-pointer"
                   >
-                    <span className="font-medium text-[#0F172A]">
+                    <span className="font-medium text-[#111827]">
                       {doc.label}
                     </span>
                     {doc.submitted ? (
@@ -324,7 +324,7 @@ export default function LicenceTracking() {
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+                className="rounded-lg bg-[#F97316] px-4 py-2 text-sm font-medium text-white hover:bg-[#EA580C] cursor-pointer"
               >
                 Save Record
               </button>

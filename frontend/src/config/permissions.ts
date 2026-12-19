@@ -12,6 +12,8 @@ export const ADMIN_PERMISSIONS: readonly Permission[] = [
   'courses:manage',
   'bookings:manage',
   'vehicles:manage',
+  'attendance:view',
+  'attendance:manage',
   'payments:record',
   'payments:request_refund',
   'payments:approve_refund',
@@ -29,6 +31,8 @@ export const STAFF_PERMISSIONS: readonly Permission[] = [
   'learners:manage',
   'courses:view',
   'bookings:manage',
+  'attendance:view',
+  'attendance:manage',
   'payments:record',
   'payments:request_refund',
   'licences:manage',
@@ -41,6 +45,7 @@ export const INSTRUCTOR_PERMISSIONS: readonly Permission[] = [
   'instructor:bookings',
   'instructor:learners',
   'instructor:lesson_records',
+  'instructor:attendance',
   'instructor:profile',
 ];
 

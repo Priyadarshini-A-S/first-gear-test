@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import DataTable from '../../components/common/DataTable';
 import type { TableColumn } from '../../components/common/DataTable';
 import EmptyState from '../../components/common/EmptyState';
@@ -55,7 +55,7 @@ export default function InstructorLearners() {
       header: 'Learner',
       render: (item) => (
         <div>
-          <p className="font-medium text-[#0F172A]">
+          <p className="font-medium text-[#111827]">
             {item.user?.name || 'Unknown'}
           </p>
           <p className="text-xs text-slate-500">
@@ -79,7 +79,7 @@ export default function InstructorLearners() {
       render: (item) =>
         item.learner.guardian_name ? (
           <div>
-            <p className="text-xs font-medium text-[#0F172A]">
+            <p className="text-xs font-medium text-[#111827]">
               {item.learner.guardian_name}
             </p>
             <p className="text-[11px] text-slate-400">
@@ -106,13 +106,13 @@ export default function InstructorLearners() {
         );
         return (
           <div className="min-w-[160px]">
-            <p className="text-xs font-medium text-[#0F172A]">
+            <p className="text-xs font-medium text-[#111827]">
               {course?.name || 'Course'}
             </p>
             <div className="mt-1 flex items-center gap-2">
               <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100">
                 <div
-                  className="h-full rounded-full bg-[#0D9488]"
+                  className="h-full rounded-full bg-[#F97316]"
                   style={{ width: `${pct}%` }}
                 />
               </div>

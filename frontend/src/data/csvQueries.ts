@@ -10,11 +10,17 @@ import {
   CSV_USERS,
   CSV_VEHICLES,
 } from './csvDataset';
+import {
+  CSV_BOOKING_ACTUAL_TIMES,
+  CSV_INSTRUCTOR_ATTENDANCE,
+} from './csvAttendance';
 import type {
   CsvBooking,
+  CsvBookingActualTime,
   CsvCourse,
   CsvEnrollment,
   CsvInstructor,
+  CsvInstructorAttendance,
   CsvLearner,
   CsvLessonRecord,
   CsvLicence,
@@ -314,4 +320,107 @@ export function getPaymentsForLearner(learnerId: string): JoinedLearnerPayment[]
 
 export function getLicencesForLearner(learnerId: string): CsvLicence[] {
   return CSV_LICENCES.filter((l) => l.learner_id === learnerId);
+}
+
+export const INSTRUCTOR_ATTENDANCE_STORAGE_KEY =
+  'firstgear_instructor_attendance_v1';
+export const BOOKING_ACTUAL_TIMES_STORAGE_KEY =
+  'firstgear_booking_actual_times_v1';
+
+export function readStoredInstructorAttendance(): CsvInstructorAttendance[] {
+  try {
+    const raw = localStorage.getItem(INSTRUCTOR_ATTENDANCE_STORAGE_KEY);
+    if (raw) return JSON.parse(raw) as CsvInstructorAttendance[];
+  } catch {
+    // Fallback
+  }
+  return CSV_INSTRUCTOR_ATTENDANCE;
+}
+
+export function saveStoredInstructorAttendance(
+  records: CsvInstructorAttendance[]
+): void {
+  saveExtraList(INSTRUCTOR_ATTENDANCE_STORAGE_KEY, records);
+}
+
+export function readStoredBookingActualTimes(): CsvBookingActualTime[] {
+  try {
+    const raw = localStorage.getItem(BOOKING_ACTUAL_TIMES_STORAGE_KEY);
+    if (raw) return JSON.parse(raw) as CsvBookingActualTime[];
+  } catch {
+    // Fallback
+  }
+  return CSV_BOOKING_ACTUAL_TIMES;
+}
+
+export function saveStoredBookingActualTimes(
+  records: CsvBookingActualTime[]
+): void {
+  saveExtraList(BOOKING_ACTUAL_TIMES_STORAGE_KEY, records);
+}
+
+export interface JoinedInstructorAttendance {
+  record: CsvInstructorAttendance;
+  instructor: CsvInstructor | null;
+  instructorUser: CsvUser | null;
+}
+
+export function getJoinedInstructorAttendance(
+  records: CsvInstructorAttendance[]
+): JoinedInstructorAttendance[] {
+  const instructors = getAllCsvInstructors();
+  return records
+    .map((record) => {
+      const instructor =
+        instructors.find((i) => i.id === record.instructor_id) ?? null;
+      const instructorUser = instructor
+        ? getUserById(instructor.user_id)
+        : null;
+      return { record, instructor, instructorUser };
+    })
+    .sort((a, b) =>
+      b.record.attendance_date.localeCompare(a.record.attendance_date)
+    );
+}
+
+export interface JoinedSessionAttendance {
+  actual: CsvBookingActualTime;
+  booking: CsvBooking | null;
+  learnerUser: CsvUser | null;
+  instructorUser: CsvUser | null;
+  date: string;
+}
+
+export function getJoinedSessionAttendance(
+  actuals: CsvBookingActualTime[]
+): JoinedSessionAttendance[] {
+  const instructors = getAllCsvInstructors();
+  const learners = getAllCsvLearners();
+
+  return actuals
+    .map((actual) => {
+      const booking =
+        CSV_BOOKINGS.find((b) => b.id === actual.booking_id) ?? null;
+      const learner = booking
+        ? learners.find((l) => l.id === booking.learner_id) ?? null
+        : null;
+      const learnerUser = learner ? getUserById(learner.user_id) : null;
+      const instructor = booking
+        ? instructors.find((i) => i.id === booking.instructor_id) ?? null
+        : null;
+      const instructorUser = instructor
+        ? getUserById(instructor.user_id)
+        : null;
+
+      return {
+        actual,
+        booking,
+        learnerUser,
+        instructorUser,
+        date: formatIsoDate(actual.actual_start_at),
+      };
+    })
+    .sort((a, b) =>
+      b.actual.actual_start_at.localeCompare(a.actual.actual_start_at)
+    );
 }

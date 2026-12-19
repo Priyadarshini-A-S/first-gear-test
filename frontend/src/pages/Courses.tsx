@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Eye, Pencil, Plus, Power } from 'lucide-react';
 import DataTable from '../components/common/DataTable';
@@ -124,7 +124,7 @@ export default function Courses() {
       header: 'Course',
       render: (item) => (
         <div>
-          <p className="font-medium text-[#0F172A]">
+          <p className="font-medium text-[#111827]">
             {item.title}{' '}
             <span className="ml-1 text-xs font-normal text-slate-400">
               {item.id}
@@ -141,7 +141,7 @@ export default function Courses() {
       header: 'Package & Duration',
       render: (item) => (
         <div>
-          <p className="text-xs font-medium text-[#0F172A]">
+          <p className="text-xs font-medium text-[#111827]">
             {item.lessonPackageCount} lessons · {item.durationWeeks} weeks
           </p>
           <p className="text-[11px] text-slate-400">{item.vehicleCategory}</p>
@@ -152,7 +152,7 @@ export default function Courses() {
       key: 'fee',
       header: 'Fee',
       render: (item) => (
-        <span className="font-medium text-[#0F172A] tabular-nums">
+        <span className="font-medium text-[#111827] tabular-nums">
           ₹{item.fee.toLocaleString()}
         </span>
       ),
@@ -205,7 +205,7 @@ export default function Courses() {
                 className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium cursor-pointer ${
                   item.status === 'Active'
                     ? 'border-rose-200 bg-rose-50/70 text-rose-700 hover:bg-rose-100/70'
-                    : 'border-teal-200 bg-teal-50/70 text-[#0D9488] hover:bg-teal-100/70'
+                    : 'border-orange-200 bg-orange-50/70 text-[#F97316] hover:bg-teal-100/70'
                 }`}
               >
                 <Power className="h-3.5 w-3.5" />
@@ -234,7 +234,7 @@ export default function Courses() {
             <button
               type="button"
               onClick={openAdd}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#0D9488] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#F97316] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#EA580C] cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>Add Course</span>
@@ -253,7 +253,7 @@ export default function Courses() {
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
               aria-label="Filter by vehicle category"
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none"
             >
               <option value="all">All Categories</option>
               <option value="Manual">Manual</option>
@@ -264,7 +264,7 @@ export default function Courses() {
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               aria-label="Filter by status"
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none"
             >
               <option value="all">All Statuses</option>
               <option value="Active">Active</option>
@@ -295,7 +295,7 @@ export default function Courses() {
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="text-base font-semibold text-[#0F172A]">
+                    <h3 className="text-base font-semibold text-[#111827]">
                       {item.title}
                     </h3>
                     <p className="text-xs text-slate-400">
@@ -315,7 +315,7 @@ export default function Courses() {
 
               <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3.5">
                 <div>
-                  <p className="text-sm font-semibold text-[#0F172A] tabular-nums">
+                  <p className="text-sm font-semibold text-[#111827] tabular-nums">
                     ₹{item.fee.toLocaleString()}
                   </p>
                   <p className="text-[11px] text-slate-400">
@@ -345,7 +345,7 @@ export default function Courses() {
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-[#0F172A]">
+            <label className="block text-sm font-medium text-[#111827]">
               Course Title
             </label>
             <input
@@ -355,12 +355,12 @@ export default function Courses() {
               onChange={(e) =>
                 setForm((prev) => ({ ...prev, title: e.target.value }))
               }
-              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#0F172A]">
+            <label className="block text-sm font-medium text-[#111827]">
               Description
             </label>
             <textarea
@@ -369,13 +369,13 @@ export default function Courses() {
               onChange={(e) =>
                 setForm((prev) => ({ ...prev, description: e.target.value }))
               }
-              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Duration (Weeks)
               </label>
               <input
@@ -388,11 +388,11 @@ export default function Courses() {
                     durationWeeks: Number(e.target.value),
                   }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Lesson Package
               </label>
               <input
@@ -405,11 +405,11 @@ export default function Courses() {
                     lessonPackageCount: Number(e.target.value),
                   }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Vehicle Category
               </label>
               <select
@@ -420,14 +420,14 @@ export default function Courses() {
                     vehicleCategory: e.target.value as VehicleCategory,
                   }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               >
                 <option value="Automatic">Automatic</option>
                 <option value="Manual">Manual</option>
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Course Fee (₹)
               </label>
               <input
@@ -440,7 +440,7 @@ export default function Courses() {
                     fee: Number(e.target.value),
                   }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
             </div>
           </div>
@@ -455,7 +455,7 @@ export default function Courses() {
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+              className="rounded-lg bg-[#F97316] px-4 py-2 text-sm font-medium text-white hover:bg-[#EA580C] cursor-pointer"
             >
               {editing ? 'Save Changes' : 'Create Course'}
             </button>
@@ -473,35 +473,35 @@ export default function Courses() {
         {viewing && (
           <div className="space-y-4">
             <p className="text-sm text-slate-600">{viewing.description}</p>
-            <div className="grid grid-cols-2 gap-3 rounded-xl bg-[#F8FAFC] p-4 text-sm">
+            <div className="grid grid-cols-2 gap-3 rounded-xl bg-[#F4F2EF] p-4 text-sm">
               <div>
                 <p className="text-xs text-slate-400">Duration</p>
-                <p className="font-medium text-[#0F172A]">
+                <p className="font-medium text-[#111827]">
                   {viewing.durationWeeks} weeks
                 </p>
               </div>
               <div>
                 <p className="text-xs text-slate-400">Lesson Package</p>
-                <p className="font-medium text-[#0F172A]">
+                <p className="font-medium text-[#111827]">
                   {viewing.lessonPackageCount} lessons
                 </p>
               </div>
               <div>
                 <p className="text-xs text-slate-400">Fee</p>
-                <p className="font-medium text-[#0F172A] tabular-nums">
+                <p className="font-medium text-[#111827] tabular-nums">
                   ₹{viewing.fee.toLocaleString()}
                 </p>
               </div>
               <div>
                 <p className="text-xs text-slate-400">Total Enrolled</p>
-                <p className="font-medium text-[#0F172A]">
+                <p className="font-medium text-[#111827]">
                   {viewing.enrolledCount} learners
                 </p>
               </div>
             </div>
 
             <div>
-              <h4 className="text-sm font-semibold text-[#0F172A]">
+              <h4 className="text-sm font-semibold text-[#111827]">
                 Sample Enrolled Learners
               </h4>
               <div className="mt-2 flex flex-wrap gap-2">

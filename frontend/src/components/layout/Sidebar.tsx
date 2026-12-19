@@ -41,21 +41,21 @@ export default function Sidebar({
     const collapsed = !mobile && isCollapsed;
 
     return (
-      <div className="flex h-full flex-col bg-white border-r border-slate-200/90">
+      <div className="flex h-full flex-col bg-[#111827] text-slate-300 border-r border-white/10">
         {/* Top branding & collapse/close control */}
         <div
-          className={`flex h-16 items-center border-b border-slate-200/80 px-4 ${
+          className={`flex h-16 items-center border-b border-white/10 px-4 ${
             collapsed ? 'justify-center' : 'justify-between'
           }`}
         >
-          <BrandLogo collapsed={collapsed} />
+          <BrandLogo collapsed={collapsed} lightText />
 
           {mobile ? (
             <button
               type="button"
               onClick={onCloseMobile}
               aria-label="Close navigation menu"
-              className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+              className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
@@ -65,7 +65,7 @@ export default function Sidebar({
                 type="button"
                 onClick={onToggleCollapse}
                 aria-label="Collapse sidebar"
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors"
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -80,7 +80,7 @@ export default function Sidebar({
               type="button"
               onClick={onToggleCollapse}
               aria-label="Expand sidebar"
-              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors"
+              className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -101,12 +101,12 @@ export default function Sidebar({
                 onClick={mobile ? onCloseMobile : undefined}
                 title={collapsed ? item.label : undefined}
                 className={({ isActive }) =>
-                  `group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                  `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
                     collapsed ? 'justify-center px-2' : ''
                   } ${
                     isActive
-                      ? 'bg-teal-50/90 text-[#0D9488] ring-1 ring-teal-200/60'
-                      : 'text-slate-600 hover:bg-slate-100/80 hover:text-[#0F172A]'
+                      ? 'bg-[#F97316] text-white shadow-xs'
+                      : 'text-slate-300 hover:bg-white/10 hover:text-white'
                   }`
                 }
               >
@@ -115,8 +115,8 @@ export default function Sidebar({
                     <Icon
                       className={`h-[18px] w-[18px] shrink-0 transition-colors ${
                         isActive
-                          ? 'text-[#0D9488]'
-                          : 'text-slate-400 group-hover:text-slate-700'
+                          ? 'text-white'
+                          : 'text-slate-400 group-hover:text-white'
                       }`}
                     />
                     {!collapsed && <span className="truncate">{item.label}</span>}
@@ -128,18 +128,18 @@ export default function Sidebar({
         </nav>
 
         {/* Bottom user profile & logout */}
-        <div className="border-t border-slate-200/80 p-3">
+        <div className="border-t border-white/10 p-3">
           <div
-            className={`flex items-center gap-3 rounded-lg px-2 py-2 ${
+            className={`flex items-center gap-3 rounded-xl px-2 py-2 ${
               collapsed ? 'justify-center' : ''
             }`}
           >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0F172A] text-xs font-semibold text-white">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F97316] text-xs font-semibold text-white">
               {getInitials(user?.name)}
             </div>
             {!collapsed && (
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-[#0F172A]">
+                <p className="truncate text-sm font-medium text-white">
                   {user?.name}
                 </p>
                 {user?.role && (
@@ -155,7 +155,7 @@ export default function Sidebar({
             type="button"
             onClick={handleLogout}
             title={collapsed ? 'Log out' : undefined}
-            className={`mt-1 flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-rose-600 transition-colors ${
+            className={`mt-1 flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer ${
               collapsed ? 'justify-center px-2' : ''
             }`}
           >
@@ -182,7 +182,7 @@ export default function Sidebar({
       {isMobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-[#111827]/50 backdrop-blur-[1px]"
             onClick={onCloseMobile}
             aria-hidden="true"
           />

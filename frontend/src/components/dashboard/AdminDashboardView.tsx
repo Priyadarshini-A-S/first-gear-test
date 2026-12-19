@@ -21,6 +21,10 @@ import {
   ADMIN_RECENT_ACTIVITY,
   ADMIN_UPCOMING_LESSONS,
 } from '../../data/mockDashboard';
+import {
+  readStoredBookingActualTimes,
+  readStoredInstructorAttendance,
+} from '../../data/csvQueries';
 import { useAuth } from '../../context/AuthContext';
 import type { AlertItem, DashboardStat } from '../../types/dashboard';
 
@@ -58,13 +62,21 @@ const ALERT_STYLES: Record<
   },
   info: {
     container: 'border-slate-200 bg-slate-50/80',
-    iconColor: 'text-[#0D9488]',
+    iconColor: 'text-[#F97316]',
     Icon: Info,
   },
 };
 
 export default function AdminDashboardView() {
   const { user } = useAuth();
+  const empAttendance = readStoredInstructorAttendance();
+  const sessionAttendance = readStoredBookingActualTimes();
+  const presentCount = empAttendance.filter(
+    (r) => r.status === 'PRESENT'
+  ).length;
+  const sessionAttended = sessionAttendance.filter(
+    (s) => s.instructor_attended
+  ).length;
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
@@ -105,11 +117,11 @@ export default function AdminDashboardView() {
                 className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex items-start gap-3">
-                  <span className="mt-0.5 shrink-0 rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-[#0F172A] tabular-nums">
+                  <span className="mt-0.5 shrink-0 rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-[#111827] tabular-nums">
                     {lesson.time}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-[#0F172A]">
+                    <p className="text-sm font-medium text-[#111827]">
                       {lesson.learnerName}{' '}
                       <span className="font-normal text-slate-400">with</span>{' '}
                       {lesson.instructorName}
@@ -146,7 +158,7 @@ export default function AdminDashboardView() {
                     className={`mt-0.5 h-4 w-4 shrink-0 ${style.iconColor}`}
                   />
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-[#0F172A]">
+                    <p className="text-sm font-medium text-[#111827]">
                       {alert.title}
                     </p>
                     <p className="mt-0.5 text-xs text-slate-600">
@@ -160,32 +172,59 @@ export default function AdminDashboardView() {
         </ContentCard>
       </div>
 
-      {/* Recent Activity */}
-      <ContentCard
-        title="Recent Activity"
-        subtitle="Latest updates across learners, bookings, payments, and vehicles"
-      >
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          {ADMIN_RECENT_ACTIVITY.map((item) => (
-            <div
-              key={item.id}
-              className="flex items-start justify-between gap-4 rounded-lg border border-slate-100 bg-[#F8FAFC] p-3.5"
-            >
-              <div className="min-w-0">
-                <p className="text-sm font-medium text-[#0F172A]">
-                  {item.title}
-                </p>
-                <p className="mt-0.5 text-xs text-slate-500">
-                  {item.description}
-                </p>
+      {/* Recent Activity & Attendance Summary */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <ContentCard
+          title="Recent Activity"
+          subtitle="Latest updates across learners, bookings, payments, and vehicles"
+          className="lg:col-span-2"
+        >
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            {ADMIN_RECENT_ACTIVITY.map((item) => (
+              <div
+                key={item.id}
+                className="flex items-start justify-between gap-4 rounded-xl border border-[#E8E7E4] bg-[#F4F2EF]/60 p-3.5"
+              >
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-[#111827]">
+                    {item.title}
+                  </p>
+                  <p className="mt-0.5 text-xs text-[#6B7280]">
+                    {item.description}
+                  </p>
+                </div>
+                <span className="shrink-0 text-[11px] text-[#6B7280]">
+                  {item.timestamp}
+                </span>
               </div>
-              <span className="shrink-0 text-[11px] text-slate-400">
-                {item.timestamp}
-              </span>
+            ))}
+          </div>
+        </ContentCard>
+
+        <ContentCard
+          title="Attendance Snapshot"
+          subtitle="Derived from instructor & session CSVs"
+        >
+          <div className="space-y-3">
+            <div className="rounded-xl border border-[#E8E7E4] bg-[#F4F2EF]/60 p-3.5">
+              <p className="text-xs text-[#6B7280]">
+                Instructor Employment Records
+              </p>
+              <p className="mt-1 text-lg font-semibold text-[#111827] tabular-nums">
+                {presentCount} Present / {empAttendance.length} Total
+              </p>
             </div>
-          ))}
-        </div>
-      </ContentCard>
+            <div className="rounded-xl border border-[#E8E7E4] bg-[#F4F2EF]/60 p-3.5">
+              <p className="text-xs text-[#6B7280]">
+                Lesson Session Attendance
+              </p>
+              <p className="mt-1 text-lg font-semibold text-[#111827] tabular-nums">
+                {sessionAttended} Attended / {sessionAttendance.length} Logged
+              </p>
+            </div>
+          </div>
+        </ContentCard>
+      </div>
     </div>
   );
 }

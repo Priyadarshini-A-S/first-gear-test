@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { AlertCircle, CalendarDays, Clock, List, Plus, RefreshCw, XCircle } from 'lucide-react';
 import DataTable from '../components/common/DataTable';
@@ -195,7 +195,7 @@ export default function Bookings() {
       header: 'Date & Time',
       render: (item) => (
         <div>
-          <p className="font-medium text-[#0F172A]">{item.date}</p>
+          <p className="font-medium text-[#111827]">{item.date}</p>
           <p className="text-xs text-slate-500">
             {item.time} · {item.id}
           </p>
@@ -207,7 +207,7 @@ export default function Bookings() {
       header: 'Learner & Instructor',
       render: (item) => (
         <div>
-          <p className="font-medium text-[#0F172A]">{item.learnerName}</p>
+          <p className="font-medium text-[#111827]">{item.learnerName}</p>
           <p className="text-xs text-slate-500">
             Instructor: {item.instructorName}
           </p>
@@ -221,7 +221,7 @@ export default function Bookings() {
       cellClassName: 'hidden md:table-cell',
       render: (item) => (
         <div>
-          <p className="text-xs font-medium text-[#0F172A]">
+          <p className="text-xs font-medium text-[#111827]">
             {item.lessonType}
           </p>
           <p className="text-[11px] text-slate-400">{item.vehicleLabel}</p>
@@ -285,8 +285,8 @@ export default function Bookings() {
                 onClick={() => setViewMode('list')}
                 className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer ${
                   viewMode === 'list'
-                    ? 'bg-[#0F172A] text-white'
-                    : 'text-slate-600 hover:text-[#0F172A]'
+                    ? 'bg-[#111827] text-white'
+                    : 'text-slate-600 hover:text-[#111827]'
                 }`}
               >
                 <List className="h-3.5 w-3.5" />
@@ -297,8 +297,8 @@ export default function Bookings() {
                 onClick={() => setViewMode('calendar')}
                 className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer ${
                   viewMode === 'calendar'
-                    ? 'bg-[#0F172A] text-white'
-                    : 'text-slate-600 hover:text-[#0F172A]'
+                    ? 'bg-[#111827] text-white'
+                    : 'text-slate-600 hover:text-[#111827]'
                 }`}
               >
                 <CalendarDays className="h-3.5 w-3.5" />
@@ -312,7 +312,7 @@ export default function Bookings() {
                 setCreateError('');
                 setIsCreateOpen(true);
               }}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#0D9488] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#F97316] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#EA580C] cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>Create Booking</span>
@@ -330,7 +330,7 @@ export default function Bookings() {
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             aria-label="Filter by booking status"
-            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
+            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none"
           >
             <option value="all">All Bookings (incl. History)</option>
             <option value="Scheduled">Scheduled</option>
@@ -356,7 +356,7 @@ export default function Bookings() {
               className="rounded-xl border border-slate-200/90 bg-white p-4 shadow-xs"
             >
               <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
-                <span className="text-sm font-semibold text-[#0F172A]">
+                <span className="text-sm font-semibold text-[#111827]">
                   {date}
                 </span>
                 <span className="text-xs text-slate-400">
@@ -367,11 +367,11 @@ export default function Bookings() {
                 {items.map((b) => (
                   <div
                     key={b.id}
-                    className="rounded-lg border border-slate-100 bg-[#F8FAFC] p-3"
+                    className="rounded-lg border border-slate-100 bg-[#F4F2EF] p-3"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F172A]">
-                        <Clock className="h-3 w-3 text-[#0D9488]" />
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#111827]">
+                        <Clock className="h-3 w-3 text-[#F97316]" />
                         {b.time}
                       </span>
                       <StatusBadge
@@ -379,7 +379,7 @@ export default function Bookings() {
                         tone={STATUS_TONE[b.status]}
                       />
                     </div>
-                    <p className="mt-1.5 text-sm font-medium text-[#0F172A]">
+                    <p className="mt-1.5 text-sm font-medium text-[#111827]">
                       {b.learnerName}
                     </p>
                     <p className="text-xs text-slate-500">
@@ -411,7 +411,7 @@ export default function Bookings() {
           )}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Assign Learner
               </label>
               <select
@@ -422,7 +422,7 @@ export default function Bookings() {
                     learnerName: e.target.value,
                   }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               >
                 {MOCK_LEARNERS.map((l) => (
                   <option key={l.id} value={l.name}>
@@ -432,7 +432,7 @@ export default function Bookings() {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Assign Available Instructor
               </label>
               <select
@@ -444,7 +444,7 @@ export default function Bookings() {
                     instructorName: e.target.value,
                   }));
                 }}
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               >
                 {activeInstructors.map((i) => (
                   <option key={i.id} value={i.name}>
@@ -454,7 +454,7 @@ export default function Bookings() {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Assign Available Vehicle
               </label>
               <select
@@ -466,7 +466,7 @@ export default function Bookings() {
                     vehicleLabel: e.target.value,
                   }));
                 }}
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               >
                 {availableVehicles.map((v) => {
                   const label = `${v.model.split(' (')[0]} · ${v.registrationNumber}`;
@@ -479,7 +479,7 @@ export default function Bookings() {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Lesson Type
               </label>
               <input
@@ -492,11 +492,11 @@ export default function Bookings() {
                     lessonType: e.target.value,
                   }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Date
               </label>
               <input
@@ -506,11 +506,11 @@ export default function Bookings() {
                 onChange={(e) =>
                   setCreateForm((prev) => ({ ...prev, date: e.target.value }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Time
               </label>
               <input
@@ -520,7 +520,7 @@ export default function Bookings() {
                 onChange={(e) =>
                   setCreateForm((prev) => ({ ...prev, time: e.target.value }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
             </div>
           </div>
@@ -535,7 +535,7 @@ export default function Bookings() {
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+              className="rounded-lg bg-[#F97316] px-4 py-2 text-sm font-medium text-white hover:bg-[#EA580C] cursor-pointer"
             >
               Create Booking
             </button>
@@ -563,7 +563,7 @@ export default function Bookings() {
             </div>
           )}
           <div>
-            <label className="block text-sm font-medium text-[#0F172A]">
+            <label className="block text-sm font-medium text-[#111827]">
               New Date
             </label>
             <input
@@ -571,11 +571,11 @@ export default function Bookings() {
               type="date"
               value={rescheduleDate}
               onChange={(e) => setRescheduleDate(e.target.value)}
-              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#0F172A]">
+            <label className="block text-sm font-medium text-[#111827]">
               New Time
             </label>
             <input
@@ -583,7 +583,7 @@ export default function Bookings() {
               type="text"
               value={rescheduleTime}
               onChange={(e) => setRescheduleTime(e.target.value)}
-              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
             />
           </div>
           <div className="flex justify-end gap-2.5 border-t border-slate-100 pt-4">
@@ -596,7 +596,7 @@ export default function Bookings() {
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+              className="rounded-lg bg-[#F97316] px-4 py-2 text-sm font-medium text-white hover:bg-[#EA580C] cursor-pointer"
             >
               Confirm Reschedule
             </button>

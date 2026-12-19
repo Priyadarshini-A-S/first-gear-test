@@ -1,6 +1,7 @@
 import {
   BadgeCheck,
   BookOpen,
+  CalendarCheck2,
   CalendarDays,
   Car,
   ClipboardList,
@@ -24,6 +25,7 @@ export const NAVIGATION_BY_ROLE: Record<Role, NavItem[]> = {
     { key: 'instructors', label: 'Instructors', path: '/instructors', icon: UserCheck, permission: 'instructors:manage' },
     { key: 'courses', label: 'Courses', path: '/courses', icon: BookOpen, permission: 'courses:manage' },
     { key: 'bookings', label: 'Bookings', path: '/bookings', icon: CalendarDays, permission: 'bookings:manage' },
+    { key: 'attendance', label: 'Attendance', path: '/attendance', icon: CalendarCheck2, permission: 'attendance:view' },
     { key: 'vehicles', label: 'Vehicles', path: '/vehicles', icon: Car, permission: 'vehicles:manage' },
     { key: 'payments', label: 'Payments', path: '/payments', icon: CreditCard, permission: 'payments:manage' },
     { key: 'licence-tracking', label: 'Licence Tracking', path: '/licence-tracking', icon: BadgeCheck, permission: 'licences:manage' },
@@ -34,6 +36,7 @@ export const NAVIGATION_BY_ROLE: Record<Role, NavItem[]> = {
     { key: 'learners', label: 'Learners', path: '/learners', icon: Users, permission: 'learners:manage' },
     { key: 'courses', label: 'Courses', path: '/courses', icon: BookOpen, permission: 'courses:view' },
     { key: 'bookings', label: 'Bookings', path: '/bookings', icon: CalendarDays, permission: 'bookings:manage' },
+    { key: 'attendance', label: 'Attendance', path: '/attendance', icon: CalendarCheck2, permission: 'attendance:view' },
     { key: 'payments', label: 'Payments', path: '/payments', icon: CreditCard, permission: 'payments:record' },
     { key: 'licence-tracking', label: 'Licence Tracking', path: '/licence-tracking', icon: BadgeCheck, permission: 'licences:manage' },
     { key: 'settings', label: 'Settings', path: '/settings', icon: Settings, permission: 'settings:access' },
@@ -43,6 +46,7 @@ export const NAVIGATION_BY_ROLE: Record<Role, NavItem[]> = {
     { key: 'my-bookings', label: 'My Bookings', path: '/my-bookings', icon: CalendarDays, permission: 'instructor:bookings' },
     { key: 'my-learners', label: 'My Learners', path: '/my-learners', icon: Users, permission: 'instructor:learners' },
     { key: 'lesson-records', label: 'Lesson Records', path: '/lesson-records', icon: ClipboardList, permission: 'instructor:lesson_records' },
+    { key: 'my-attendance', label: 'My Attendance', path: '/my-attendance', icon: CalendarCheck2, permission: 'instructor:attendance' },
     { key: 'my-profile', label: 'My Profile', path: '/my-profile', icon: UserCircle, permission: 'instructor:profile' },
   ],
   [ROLES.LEARNER]: [

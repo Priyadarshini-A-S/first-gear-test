@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import { Eye } from 'lucide-react';
 import DataTable from '../../components/common/DataTable';
 import type { TableColumn } from '../../components/common/DataTable';
@@ -73,7 +73,7 @@ export default function InstructorBookings() {
       header: 'Date & Time',
       render: (item) => (
         <div>
-          <p className="font-medium text-[#0F172A]">{item.date}</p>
+          <p className="font-medium text-[#111827]">{item.date}</p>
           <p className="text-xs text-slate-500">
             {item.startTime} – {item.endTime}
           </p>
@@ -85,7 +85,7 @@ export default function InstructorBookings() {
       header: 'Learner',
       render: (item) => (
         <div>
-          <p className="font-medium text-[#0F172A]">
+          <p className="font-medium text-[#111827]">
             {item.learnerUser?.name || 'Unknown'}
           </p>
           <p className="text-xs text-slate-500">
@@ -100,7 +100,7 @@ export default function InstructorBookings() {
       render: (item) =>
         item.vehicle ? (
           <div>
-            <p className="text-xs font-medium text-[#0F172A]">
+            <p className="text-xs font-medium text-[#111827]">
               {item.vehicle.model}
             </p>
             <p className="text-[11px] text-slate-400">
@@ -157,7 +157,7 @@ export default function InstructorBookings() {
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             aria-label="Filter by booking status"
-            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
+            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none"
           >
             <option value="all">All Statuses</option>
             <option value="SCHEDULED">SCHEDULED</option>
@@ -183,10 +183,10 @@ export default function InstructorBookings() {
       >
         {selected && (
           <div className="space-y-4">
-            <div className="grid grid-cols-1 gap-4 rounded-xl bg-[#F8FAFC] p-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 rounded-xl bg-[#F4F2EF] p-4 sm:grid-cols-2">
               <div>
                 <p className="text-xs text-slate-400">Date &amp; Time</p>
-                <p className="text-sm font-medium text-[#0F172A]">
+                <p className="text-sm font-medium text-[#111827]">
                   {selected.date} · {selected.startTime} – {selected.endTime}
                 </p>
               </div>
@@ -201,7 +201,7 @@ export default function InstructorBookings() {
               </div>
               <div>
                 <p className="text-xs text-slate-400">Learner</p>
-                <p className="text-sm font-medium text-[#0F172A]">
+                <p className="text-sm font-medium text-[#111827]">
                   {selected.learnerUser?.name || 'Unknown'}
                 </p>
                 <p className="text-xs text-slate-500">
@@ -210,7 +210,7 @@ export default function InstructorBookings() {
               </div>
               <div>
                 <p className="text-xs text-slate-400">Vehicle</p>
-                <p className="text-sm font-medium text-[#0F172A]">
+                <p className="text-sm font-medium text-[#111827]">
                   {selected.vehicle
                     ? `${selected.vehicle.model} (${selected.vehicle.registration_number})`
                     : 'Not assigned'}
@@ -225,10 +225,10 @@ export default function InstructorBookings() {
 
             {linkedRecord && (
               <div className="rounded-xl border border-slate-200 p-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#0D9488]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#F97316]">
                   Linked Lesson Record
                 </p>
-                <p className="mt-2 text-sm font-medium text-[#0F172A]">
+                <p className="mt-2 text-sm font-medium text-[#111827]">
                   Topics: {linkedRecord.topics}
                 </p>
                 <p className="mt-1 text-xs text-slate-600">

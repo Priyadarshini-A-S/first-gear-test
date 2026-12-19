@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Plus } from 'lucide-react';
 import EmptyState from '../../components/common/EmptyState';
@@ -135,7 +135,7 @@ export default function InstructorLessonRecords() {
             type="button"
             disabled={eligibleBookings.length === 0}
             onClick={openCreateModal}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#0D9488] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#0F766E] disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#F97316] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#EA580C] disabled:opacity-50 cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>Add Lesson Record</span>
@@ -167,7 +167,7 @@ export default function InstructorLessonRecords() {
               >
                 <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
                   <div>
-                    <p className="font-semibold text-[#0F172A]">
+                    <p className="font-semibold text-[#111827]">
                       {linked?.learnerUser?.name || 'Learner'}
                     </p>
                     <p className="text-xs text-slate-500">
@@ -182,31 +182,31 @@ export default function InstructorLessonRecords() {
 
                 <div>
                   <p className="text-xs font-medium text-slate-400">Topics</p>
-                  <p className="mt-0.5 text-sm text-[#0F172A]">{rec.topics}</p>
+                  <p className="mt-0.5 text-sm text-[#111827]">{rec.topics}</p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 rounded-lg bg-[#F8FAFC] p-3 text-xs">
+                <div className="grid grid-cols-2 gap-2 rounded-lg bg-[#F4F2EF] p-3 text-xs">
                   <div>
                     <span className="text-slate-500">vehicle_control:</span>{' '}
-                    <span className="font-semibold text-[#0F172A]">
+                    <span className="font-semibold text-[#111827]">
                       {rec.skill_scores.vehicle_control}/5
                     </span>
                   </div>
                   <div>
                     <span className="text-slate-500">steering:</span>{' '}
-                    <span className="font-semibold text-[#0F172A]">
+                    <span className="font-semibold text-[#111827]">
                       {rec.skill_scores.steering}/5
                     </span>
                   </div>
                   <div>
                     <span className="text-slate-500">road_awareness:</span>{' '}
-                    <span className="font-semibold text-[#0F172A]">
+                    <span className="font-semibold text-[#111827]">
                       {rec.skill_scores.road_awareness}/5
                     </span>
                   </div>
                   <div>
                     <span className="text-slate-500">parking:</span>{' '}
-                    <span className="font-semibold text-[#0F172A]">
+                    <span className="font-semibold text-[#111827]">
                       {rec.skill_scores.parking}/5
                     </span>
                   </div>
@@ -235,7 +235,7 @@ export default function InstructorLessonRecords() {
       >
         <form onSubmit={handleSaveRecord} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-[#0F172A]">
+            <label className="block text-sm font-medium text-[#111827]">
               Booking
             </label>
             <select
@@ -245,7 +245,7 @@ export default function InstructorLessonRecords() {
                 setBookingId(e.target.value);
                 setConfirmPending(false);
               }}
-              className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+              className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
             >
               {eligibleBookings.map((b) => (
                 <option key={b.booking.id} value={b.booking.id}>
@@ -257,7 +257,7 @@ export default function InstructorLessonRecords() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#0F172A]">
+            <label className="block text-sm font-medium text-[#111827]">
               Topics Covered
             </label>
             <input
@@ -269,12 +269,12 @@ export default function InstructorLessonRecords() {
                 setTopics(e.target.value);
                 setConfirmPending(false);
               }}
-              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
             />
           </div>
 
           <div>
-            <p className="text-sm font-medium text-[#0F172A]">
+            <p className="text-sm font-medium text-[#111827]">
               Skill Scores (1–5)
             </p>
             <div className="mt-2 grid grid-cols-2 gap-3">
@@ -299,7 +299,7 @@ export default function InstructorLessonRecords() {
                         [key]: Math.min(5, Math.max(1, Number(e.target.value))),
                       }))
                     }
-                    className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-1.5 text-sm focus:border-[#0D9488] focus:outline-none"
+                    className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-1.5 text-sm focus:border-[#F97316] focus:outline-none"
                   />
                 </div>
               ))}
@@ -308,7 +308,7 @@ export default function InstructorLessonRecords() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="sm:col-span-2">
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Instructor Remarks
               </label>
               <input
@@ -316,11 +316,11 @@ export default function InstructorLessonRecords() {
                 value={remarks}
                 onChange={(e) => setRemarks(e.target.value)}
                 placeholder="e.g. Work on mirror checks"
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Session Rating (1–5)
               </label>
               <input
@@ -331,7 +331,7 @@ export default function InstructorLessonRecords() {
                 onChange={(e) =>
                   setRating(Math.min(5, Math.max(1, Number(e.target.value))))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
             </div>
           </div>
@@ -357,7 +357,7 @@ export default function InstructorLessonRecords() {
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+              className="rounded-lg bg-[#F97316] px-4 py-2 text-sm font-medium text-white hover:bg-[#EA580C] cursor-pointer"
             >
               {confirmPending ? 'Confirm & Save' : 'Save Lesson Record'}
             </button>

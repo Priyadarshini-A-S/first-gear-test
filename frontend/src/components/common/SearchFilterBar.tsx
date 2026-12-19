@@ -15,16 +15,16 @@ export default function SearchFilterBar({
   filters,
 }: SearchFilterBarProps) {
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-slate-200/90 bg-white p-3.5 shadow-xs md:flex-row md:items-center md:justify-between">
+    <div className="flex flex-col gap-3 rounded-2xl border border-[#E8E7E4] bg-white p-3.5 shadow-xs md:flex-row md:items-center md:justify-between">
       <div className="relative flex-1 md:max-w-sm">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
         <input
           type="text"
           value={searchValue}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder={searchPlaceholder}
           aria-label={searchPlaceholder}
-          className="block h-9.5 w-full rounded-lg border border-slate-200 bg-[#F8FAFC] pl-9 pr-3 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#0D9488] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20 transition-colors"
+          className="block h-9.5 w-full rounded-xl border border-[#E8E7E4] bg-[#F4F2EF]/60 pl-9 pr-3 text-sm text-[#111827] placeholder:text-[#6B7280] focus:border-[#F97316] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/20 transition-colors"
         />
       </div>
 

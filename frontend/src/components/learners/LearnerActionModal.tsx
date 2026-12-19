@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { AlertTriangle, ShieldCheck } from 'lucide-react';
 import Modal from '../common/Modal';
@@ -109,7 +109,7 @@ export default function LearnerActionModal({
         {actionType === 'training' && (
           <>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Training Eligibility
               </label>
               <select
@@ -117,7 +117,7 @@ export default function LearnerActionModal({
                 onChange={(e) =>
                   setTrainingTarget(e.target.value as TrainingAccess)
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               >
                 <option value="Allowed">Allowed</option>
                 <option value="On Hold">On Hold</option>
@@ -136,7 +136,7 @@ export default function LearnerActionModal({
             )}
 
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Reason *
               </label>
               <textarea
@@ -151,7 +151,7 @@ export default function LearnerActionModal({
                     ? 'e.g. Installment plan approved by management...'
                     : 'e.g. Placed on hold pending document verification...'
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
               {error && <p className="mt-1 text-xs text-rose-600">{error}</p>}
             </div>
@@ -161,7 +161,7 @@ export default function LearnerActionModal({
         {actionType === 'payment' && (
           <div className="space-y-3">
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 New Payment Status
               </label>
               <select
@@ -169,7 +169,7 @@ export default function LearnerActionModal({
                 onChange={(e) =>
                   setPaymentStatus(e.target.value as LearnerPaymentStatus)
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               >
                 <option value="Paid">Paid</option>
                 <option value="Partial">Partial</option>
@@ -189,7 +189,7 @@ export default function LearnerActionModal({
 
         {actionType === 'licence' && (
           <div>
-            <label className="block text-sm font-medium text-[#0F172A]">
+            <label className="block text-sm font-medium text-[#111827]">
               New Licence Status
             </label>
             <select
@@ -197,7 +197,7 @@ export default function LearnerActionModal({
               onChange={(e) =>
                 setLicenceStatus(e.target.value as LearnerLicenceStatus)
               }
-              className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+              className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
             >
               <option value="Not Applied">Not Applied</option>
               <option value="Applied">Applied</option>
@@ -234,7 +234,7 @@ export default function LearnerActionModal({
           </button>
           <button
             type="submit"
-            className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+            className="rounded-lg bg-[#F97316] px-4 py-2 text-sm font-medium text-white hover:bg-[#EA580C] cursor-pointer"
           >
             Confirm Update
           </button>

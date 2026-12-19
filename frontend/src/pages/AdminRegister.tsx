@@ -116,13 +116,13 @@ export default function AdminRegister() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col justify-center bg-[#F8FAFC] px-4 py-12 sm:px-6 lg:px-8">
+    <div className="relative flex min-h-screen flex-col justify-center bg-[#F4F2EF] px-4 py-12 sm:px-6 lg:px-8">
       <div className="relative mx-auto w-full max-w-[460px]">
         <div className="mb-8 text-center">
           <div className="flex justify-center">
             <BrandLogo size="lg" />
           </div>
-          <h1 className="mt-5 text-2xl font-semibold tracking-tight text-[#0F172A]">
+          <h1 className="mt-5 text-2xl font-semibold tracking-tight text-[#111827]">
             Administrator Registration
           </h1>
           <p className="mt-1.5 text-sm text-slate-500">
@@ -137,11 +137,11 @@ export default function AdminRegister() {
                 <CheckCircle2 className="h-6 w-6" />
               </div>
               <div>
-                <h2 className="text-lg font-semibold text-[#0F172A]">
+                <h2 className="text-lg font-semibold text-[#111827]">
                   Admin Account Created (Mock State)
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">
-                  <span className="font-medium text-[#0F172A]">
+                  <span className="font-medium text-[#111827]">
                     {registeredEmail}
                   </span>{' '}
                   has been registered with the fixed <strong>Admin</strong>{' '}
@@ -154,7 +154,7 @@ export default function AdminRegister() {
               </div>
               <Link
                 to="/login"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0D9488] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#0F766E] transition-colors"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F97316] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#EA580C] transition-colors"
               >
                 <span>Proceed to Sign In</span>
               </Link>
@@ -189,7 +189,7 @@ export default function AdminRegister() {
                 <div>
                   <label
                     htmlFor="invite-code"
-                    className="block text-sm font-medium text-[#0F172A]"
+                    className="block text-sm font-medium text-[#111827]"
                   >
                     Authorized Invitation Code
                   </label>
@@ -204,7 +204,7 @@ export default function AdminRegister() {
                         if (inviteError) setInviteError('');
                       }}
                       placeholder="Enter invitation code"
-                      className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3.5 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20"
+                      className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3.5 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
                     />
                   </div>
                   <p className="mt-1.5 text-[11px] text-slate-400">
@@ -214,7 +214,7 @@ export default function AdminRegister() {
 
                 <button
                   type="submit"
-                  className="w-full rounded-lg bg-[#0F172A] px-4 py-2.5 text-sm font-medium text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                  className="w-full rounded-lg bg-[#111827] px-4 py-2.5 text-sm font-medium text-white hover:bg-slate-800 transition-colors cursor-pointer"
                 >
                   Verify Invitation
                 </button>
@@ -233,18 +233,18 @@ export default function AdminRegister() {
               )}
 
               {/* Fixed non-editable role */}
-              <div className="flex items-center justify-between rounded-lg border border-teal-200 bg-teal-50/70 px-3.5 py-2.5">
-                <div className="flex items-center gap-2 text-xs font-medium text-[#0F172A]">
-                  <ShieldCheck className="h-4 w-4 text-[#0D9488]" />
+              <div className="flex items-center justify-between rounded-lg border border-orange-200 bg-orange-50/70 px-3.5 py-2.5">
+                <div className="flex items-center gap-2 text-xs font-medium text-[#111827]">
+                  <ShieldCheck className="h-4 w-4 text-[#F97316]" />
                   <span>Assigned Role</span>
                 </div>
-                <span className="rounded-full border border-teal-200 bg-white px-2.5 py-0.5 text-xs font-semibold text-[#0D9488]">
+                <span className="rounded-full border border-orange-200 bg-white px-2.5 py-0.5 text-xs font-semibold text-[#F97316]">
                   Admin (Fixed)
                 </span>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#0F172A]">
+                <label className="block text-sm font-medium text-[#111827]">
                   Full Name
                 </label>
                 <div className="relative mt-1.5">
@@ -254,7 +254,7 @@ export default function AdminRegister() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Jordan Vance"
-                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3.5 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20"
+                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3.5 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
                   />
                 </div>
                 {fieldErrors.name && (
@@ -263,7 +263,7 @@ export default function AdminRegister() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#0F172A]">
+                <label className="block text-sm font-medium text-[#111827]">
                   Email Address
                 </label>
                 <div className="relative mt-1.5">
@@ -273,7 +273,7 @@ export default function AdminRegister() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="new.admin@firstgear.com"
-                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3.5 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20"
+                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3.5 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
                   />
                 </div>
                 {fieldErrors.email && (
@@ -282,7 +282,7 @@ export default function AdminRegister() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#0F172A]">
+                <label className="block text-sm font-medium text-[#111827]">
                   Phone Number
                 </label>
                 <div className="relative mt-1.5">
@@ -292,7 +292,7 @@ export default function AdminRegister() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+1 (555) 234-5678"
-                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3.5 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20"
+                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3.5 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
                   />
                 </div>
                 {fieldErrors.phone && (
@@ -301,7 +301,7 @@ export default function AdminRegister() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#0F172A]">
+                <label className="block text-sm font-medium text-[#111827]">
                   Password
                 </label>
                 <div className="relative mt-1.5">
@@ -311,7 +311,7 @@ export default function AdminRegister() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="At least 8 characters"
-                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-10 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20"
+                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-10 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
                   />
                   <button
                     type="button"
@@ -334,7 +334,7 @@ export default function AdminRegister() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#0F172A]">
+                <label className="block text-sm font-medium text-[#111827]">
                   Confirm Password
                 </label>
                 <div className="relative mt-1.5">
@@ -344,7 +344,7 @@ export default function AdminRegister() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Re-enter password"
-                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3.5 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20"
+                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3.5 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
                   />
                 </div>
                 {fieldErrors.confirmPassword && (
@@ -357,7 +357,7 @@ export default function AdminRegister() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full rounded-lg bg-[#0D9488] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#0F766E] disabled:opacity-60 transition-colors cursor-pointer"
+                className="w-full rounded-xl bg-[#F97316] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#EA580C] disabled:opacity-60 transition-colors cursor-pointer"
               >
                 {isSubmitting ? 'Registering...' : 'Complete Admin Registration'}
               </button>
@@ -368,7 +368,7 @@ export default function AdminRegister() {
         <div className="mt-5 text-center">
           <Link
             to="/login"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-[#0F172A] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-[#111827] transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Sign In</span>

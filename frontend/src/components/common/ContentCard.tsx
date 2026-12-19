@@ -22,18 +22,18 @@ export default function ContentCard({
 }: ContentCardProps) {
   return (
     <section
-      className={`rounded-xl border border-slate-200/90 bg-white shadow-xs ${className}`}
+      className={`rounded-2xl border border-[#E8E7E4] bg-white shadow-xs ${className}`}
     >
       {(title || headerAction) && (
-        <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[#E8E7E4]/70 px-5 py-4">
           <div className="min-w-0">
             {title && (
-              <h3 className="text-base font-semibold tracking-tight text-[#0F172A]">
+              <h3 className="text-base font-semibold tracking-tight text-[#111827]">
                 {title}
               </h3>
             )}
             {subtitle && (
-              <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>
+              <p className="mt-0.5 text-xs text-[#6B7280]">{subtitle}</p>
             )}
           </div>
           {headerAction ? (

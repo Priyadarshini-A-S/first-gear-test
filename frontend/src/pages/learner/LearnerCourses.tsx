@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+﻿import { useMemo } from 'react';
 import EmptyState from '../../components/common/EmptyState';
 import PageHeader from '../../components/common/PageHeader';
 import StatusBadge from '../../components/common/StatusBadge';
@@ -62,7 +62,7 @@ export default function LearnerCourses() {
               >
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
                   <div>
-                    <h3 className="text-lg font-semibold text-[#0F172A]">
+                    <h3 className="text-lg font-semibold text-[#111827]">
                       {course?.name || 'Course'}
                     </h3>
                     <p className="text-xs text-slate-500">
@@ -82,19 +82,19 @@ export default function LearnerCourses() {
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
                   <div>
                     <p className="text-xs text-slate-400">Course Price</p>
-                    <p className="mt-0.5 text-sm font-semibold text-[#0F172A]">
+                    <p className="mt-0.5 text-sm font-semibold text-[#111827]">
                       ₹{course ? course.price.toLocaleString() : '—'}
                     </p>
                   </div>
                   <div>
                     <p className="text-xs text-slate-400">Agreed Price</p>
-                    <p className="mt-0.5 text-sm font-semibold text-[#0F172A]">
+                    <p className="mt-0.5 text-sm font-semibold text-[#111827]">
                       ₹{enrollment.agreed_price.toLocaleString()}
                     </p>
                   </div>
                   <div>
                     <p className="text-xs text-slate-400">Total Lessons</p>
-                    <p className="mt-0.5 text-sm font-semibold text-[#0F172A]">
+                    <p className="mt-0.5 text-sm font-semibold text-[#111827]">
                       {enrollment.total_lessons}
                     </p>
                   </div>
@@ -106,7 +106,7 @@ export default function LearnerCourses() {
                   </div>
                   <div>
                     <p className="text-xs text-slate-400">Remaining</p>
-                    <p className="mt-0.5 text-sm font-semibold text-[#0D9488]">
+                    <p className="mt-0.5 text-sm font-semibold text-[#F97316]">
                       {remainingLessons}
                     </p>
                   </div>
@@ -115,11 +115,11 @@ export default function LearnerCourses() {
                 <div>
                   <div className="flex items-center justify-between text-xs text-slate-500">
                     <span>Lesson Progress</span>
-                    <span className="font-medium text-[#0F172A]">{pct}%</span>
+                    <span className="font-medium text-[#111827]">{pct}%</span>
                   </div>
                   <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
                     <div
-                      className="h-full rounded-full bg-[#0D9488]"
+                      className="h-full rounded-full bg-[#F97316]"
                       style={{ width: `${pct}%` }}
                     />
                   </div>

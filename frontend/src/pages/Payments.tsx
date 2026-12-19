@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { CreditCard, DollarSign, Plus, Receipt, RotateCcw } from 'lucide-react';
 import DataTable from '../components/common/DataTable';
@@ -154,7 +154,7 @@ export default function Payments() {
       header: 'Transaction & Learner',
       render: (item) => (
         <div>
-          <p className="font-medium text-[#0F172A]">
+          <p className="font-medium text-[#111827]">
             {item.learnerName}{' '}
             <span className="ml-1 text-xs font-normal text-slate-400">
               {item.id}
@@ -173,7 +173,7 @@ export default function Payments() {
         const balance = Math.max(item.totalFee - item.amountPaid, 0);
         return (
           <div>
-            <p className="font-medium text-[#0F172A]">
+            <p className="font-medium text-[#111827]">
               ${item.amountPaid}{' '}
               <span className="text-xs font-normal text-slate-400">
                 / ${item.totalFee}
@@ -274,7 +274,7 @@ export default function Payments() {
           <button
             type="button"
             onClick={() => setIsRecordOpen(true)}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#0D9488] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#F97316] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#EA580C] cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>Record Payment</span>
@@ -313,7 +313,7 @@ export default function Payments() {
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               aria-label="Filter by payment status"
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none"
             >
               <option value="all">All Payment Statuses</option>
               <option value="Paid">Paid</option>
@@ -326,7 +326,7 @@ export default function Payments() {
               value={refundFilter}
               onChange={(e) => setRefundFilter(e.target.value)}
               aria-label="Filter by refund status"
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none"
             >
               <option value="all">All Refund Statuses</option>
               <option value="None">None</option>
@@ -353,7 +353,7 @@ export default function Payments() {
         <form onSubmit={handleRecordPayment} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Learner
               </label>
               <select
@@ -361,7 +361,7 @@ export default function Payments() {
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, learnerName: e.target.value }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               >
                 {MOCK_LEARNERS.map((l) => (
                   <option key={l.id} value={l.name}>
@@ -371,7 +371,7 @@ export default function Payments() {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Course
               </label>
               <select
@@ -386,7 +386,7 @@ export default function Payments() {
                     totalFee: selected ? selected.fee : prev.totalFee,
                   }));
                 }}
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               >
                 {MOCK_COURSES.map((c) => (
                   <option key={c.id} value={c.title}>
@@ -396,7 +396,7 @@ export default function Payments() {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Total Fee ($)
               </label>
               <input
@@ -409,11 +409,11 @@ export default function Payments() {
                     totalFee: Number(e.target.value),
                   }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#0F172A]">
+              <label className="block text-sm font-medium text-[#111827]">
                 Amount Paid ($)
               </label>
               <input
@@ -426,13 +426,13 @@ export default function Payments() {
                     amountPaid: Number(e.target.value),
                   }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#0F172A]">
+            <label className="block text-sm font-medium text-[#111827]">
               Payment Method
             </label>
             <select
@@ -443,7 +443,7 @@ export default function Payments() {
                   method: e.target.value as PaymentMethod,
                 }))
               }
-              className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+              className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
             >
               <option value="Card">Card</option>
               <option value="Bank Transfer">Bank Transfer</option>
@@ -452,7 +452,7 @@ export default function Payments() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#0F172A]">
+            <label className="block text-sm font-medium text-[#111827]">
               Notes (optional)
             </label>
             <input
@@ -462,7 +462,7 @@ export default function Payments() {
                 setForm((prev) => ({ ...prev, notes: e.target.value }))
               }
               placeholder="Installment reference..."
-              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
             />
           </div>
 
@@ -476,7 +476,7 @@ export default function Payments() {
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+              className="rounded-lg bg-[#F97316] px-4 py-2 text-sm font-medium text-white hover:bg-[#EA580C] cursor-pointer"
             >
               Save Payment
             </button>
@@ -497,7 +497,7 @@ export default function Payments() {
       >
         <form onSubmit={handleRequestRefund} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-[#0F172A]">
+            <label className="block text-sm font-medium text-[#111827]">
               Refund Request Note
             </label>
             <textarea
@@ -506,7 +506,7 @@ export default function Payments() {
               value={refundNote}
               onChange={(e) => setRefundNote(e.target.value)}
               placeholder="Reason for refund request..."
-              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
             />
           </div>
           <div className="flex justify-end gap-2.5 border-t border-slate-100 pt-4">
@@ -519,7 +519,7 @@ export default function Payments() {
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+              className="rounded-lg bg-[#F97316] px-4 py-2 text-sm font-medium text-white hover:bg-[#EA580C] cursor-pointer"
             >
               Submit Request
             </button>

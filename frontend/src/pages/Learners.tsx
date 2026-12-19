@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import { Eye, Pencil, Plus, ShieldCheck } from 'lucide-react';
 import DataTable from '../components/common/DataTable';
 import type { TableColumn } from '../components/common/DataTable';
@@ -348,7 +348,7 @@ export default function Learners() {
       header: 'Learner',
       render: (item) => (
         <div>
-          <p className="font-medium text-[#0F172A]">
+          <p className="font-medium text-[#111827]">
             {item.name}{' '}
             <span className="ml-1 text-xs font-normal text-slate-400">
               {item.id}
@@ -362,7 +362,7 @@ export default function Learners() {
       key: 'course',
       header: 'Enrolled Course',
       render: (item) => (
-        <span className="text-xs font-medium text-[#0F172A]">
+        <span className="text-xs font-medium text-[#111827]">
           {item.courseName}
         </span>
       ),
@@ -377,14 +377,14 @@ export default function Learners() {
         return (
           <div className="min-w-[110px]">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-[#0F172A]">
+              <span className="font-medium text-[#111827]">
                 {item.lessonsCompleted}/{item.totalLessons}
               </span>
               <span className="text-[11px] text-slate-400">{pct}%</span>
             </div>
             <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
               <div
-                className="h-full rounded-full bg-[#0D9488]"
+                className="h-full rounded-full bg-[#F97316]"
                 style={{ width: `${pct}%` }}
               />
             </div>
@@ -470,7 +470,7 @@ export default function Learners() {
                 setActionType('training');
               }}
               title="Change training eligibility"
-              className="inline-flex items-center gap-1 rounded-lg border border-teal-200 bg-teal-50/70 px-2.5 py-1.5 text-xs font-medium text-[#0D9488] hover:bg-teal-100/70 cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-lg border border-orange-200 bg-orange-50/70 px-2.5 py-1.5 text-xs font-medium text-[#F97316] hover:bg-teal-100/70 cursor-pointer"
             >
               <ShieldCheck className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Training</span>
@@ -493,7 +493,7 @@ export default function Learners() {
               setEditingLearner(null);
               setIsFormOpen(true);
             }}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#0D9488] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#0F766E] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#F97316] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#EA580C] transition-colors cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>Add Learner</span>
@@ -511,7 +511,7 @@ export default function Learners() {
               value={courseFilter}
               onChange={(e) => setCourseFilter(e.target.value)}
               aria-label="Filter by course"
-              className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
+              className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-[#111827] focus:border-[#F97316] focus:outline-none"
             >
               <option value="all">All Courses</option>
               {courseOptions.map((c) => (
@@ -525,7 +525,7 @@ export default function Learners() {
               value={paymentFilter}
               onChange={(e) => setPaymentFilter(e.target.value)}
               aria-label="Filter by payment status"
-              className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
+              className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-[#111827] focus:border-[#F97316] focus:outline-none"
             >
               <option value="all">All Payments</option>
               <option value="Paid">Paid</option>
@@ -538,7 +538,7 @@ export default function Learners() {
               value={licenceFilter}
               onChange={(e) => setLicenceFilter(e.target.value)}
               aria-label="Filter by licence status"
-              className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
+              className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-[#111827] focus:border-[#F97316] focus:outline-none"
             >
               <option value="all">All Licences</option>
               <option value="Not Applied">Not Applied</option>
@@ -553,7 +553,7 @@ export default function Learners() {
               value={trainingFilter}
               onChange={(e) => setTrainingFilter(e.target.value)}
               aria-label="Filter by training eligibility"
-              className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
+              className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-[#111827] focus:border-[#F97316] focus:outline-none"
             >
               <option value="all">All Training</option>
               <option value="Allowed">Allowed</option>
@@ -564,7 +564,7 @@ export default function Learners() {
               value={accountFilter}
               onChange={(e) => setAccountFilter(e.target.value)}
               aria-label="Filter by account status"
-              className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
+              className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-[#111827] focus:border-[#F97316] focus:outline-none"
             >
               <option value="all">All Accounts</option>
               <option value="Active">Active</option>
@@ -575,7 +575,7 @@ export default function Learners() {
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
               aria-label="Sort learners"
-              className="rounded-lg border border-slate-200 bg-[#F8FAFC] px-2.5 py-2 text-xs font-medium text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
+              className="rounded-lg border border-slate-200 bg-[#F4F2EF] px-2.5 py-2 text-xs font-medium text-[#111827] focus:border-[#F97316] focus:outline-none"
             >
               <option value="name-asc">Sort: Name (A–Z)</option>
               <option value="name-desc">Sort: Name (Z–A)</option>

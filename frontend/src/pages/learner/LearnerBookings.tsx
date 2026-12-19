@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+﻿import { useMemo } from 'react';
 import DataTable from '../../components/common/DataTable';
 import type { TableColumn } from '../../components/common/DataTable';
 import EmptyState from '../../components/common/EmptyState';
@@ -46,7 +46,7 @@ export default function LearnerBookings() {
       header: 'Date & Time',
       render: (item) => (
         <div>
-          <p className="font-medium text-[#0F172A]">{item.date}</p>
+          <p className="font-medium text-[#111827]">{item.date}</p>
           <p className="text-xs text-slate-500">
             {item.startTime} – {item.endTime}
           </p>
@@ -57,7 +57,7 @@ export default function LearnerBookings() {
       key: 'instructor',
       header: 'Instructor',
       render: (item) => (
-        <span className="text-sm font-medium text-[#0F172A]">
+        <span className="text-sm font-medium text-[#111827]">
           {item.instructorUser?.name || 'Assigned Instructor'}
         </span>
       ),
@@ -68,7 +68,7 @@ export default function LearnerBookings() {
       render: (item) =>
         item.vehicle ? (
           <div>
-            <p className="text-xs font-medium text-[#0F172A]">
+            <p className="text-xs font-medium text-[#111827]">
               {item.vehicle.model}
             </p>
             <p className="text-[11px] text-slate-400">

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { CheckSquare, Square } from 'lucide-react';
 import Modal from '../common/Modal';
@@ -239,12 +239,12 @@ export default function LearnerFormModal({
       <form onSubmit={handleSubmit} noValidate className="space-y-6">
         {/* 1. Personal Details */}
         <section className="space-y-3">
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-[#0D9488]">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-[#F97316]">
             1. Personal Details
           </h4>
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-medium text-[#0F172A]">
+              <label className="block text-xs font-medium text-[#111827]">
                 Full Name *
               </label>
               <input
@@ -253,14 +253,14 @@ export default function LearnerFormModal({
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, name: e.target.value }))
                 }
-                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
               {errors.name && (
                 <p className="mt-1 text-xs text-rose-600">{errors.name}</p>
               )}
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#0F172A]">
+              <label className="block text-xs font-medium text-[#111827]">
                 Email Address *
               </label>
               <input
@@ -269,14 +269,14 @@ export default function LearnerFormModal({
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, email: e.target.value }))
                 }
-                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
               {errors.email && (
                 <p className="mt-1 text-xs text-rose-600">{errors.email}</p>
               )}
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#0F172A]">
+              <label className="block text-xs font-medium text-[#111827]">
                 Phone Number *
               </label>
               <input
@@ -286,14 +286,14 @@ export default function LearnerFormModal({
                   setForm((prev) => ({ ...prev, phone: e.target.value }))
                 }
                 placeholder="+1 (555) 000-0000"
-                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
               {errors.phone && (
                 <p className="mt-1 text-xs text-rose-600">{errors.phone}</p>
               )}
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#0F172A]">
+              <label className="block text-xs font-medium text-[#111827]">
                 Address
               </label>
               <input
@@ -302,7 +302,7 @@ export default function LearnerFormModal({
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, address: e.target.value }))
                 }
-                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
             </div>
           </div>
@@ -310,12 +310,12 @@ export default function LearnerFormModal({
 
         {/* 2. Emergency Contact */}
         <section className="space-y-3 border-t border-slate-100 pt-4">
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-[#0D9488]">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-[#F97316]">
             2. Emergency Contact
           </h4>
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
             <div>
-              <label className="block text-xs font-medium text-[#0F172A]">
+              <label className="block text-xs font-medium text-[#111827]">
                 Contact Name
               </label>
               <input
@@ -327,11 +327,11 @@ export default function LearnerFormModal({
                     emergencyContactName: e.target.value,
                   }))
                 }
-                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#0F172A]">
+              <label className="block text-xs font-medium text-[#111827]">
                 Relationship
               </label>
               <input
@@ -344,11 +344,11 @@ export default function LearnerFormModal({
                     emergencyContactRelation: e.target.value,
                   }))
                 }
-                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#0F172A]">
+              <label className="block text-xs font-medium text-[#111827]">
                 Contact Phone
               </label>
               <input
@@ -360,7 +360,7 @@ export default function LearnerFormModal({
                     emergencyContactPhone: e.target.value,
                   }))
                 }
-                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
             </div>
           </div>
@@ -368,18 +368,18 @@ export default function LearnerFormModal({
 
         {/* 3. Course Enrolment */}
         <section className="space-y-3 border-t border-slate-100 pt-4">
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-[#0D9488]">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-[#F97316]">
             3. Course Enrolment
           </h4>
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-medium text-[#0F172A]">
+              <label className="block text-xs font-medium text-[#111827]">
                 Enrolled Course
               </label>
               <select
                 value={form.courseName}
                 onChange={(e) => handleCourseChange(e.target.value)}
-                className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               >
                 {MOCK_COURSES.map((c) => (
                   <option key={c.id} value={c.title}>
@@ -389,7 +389,7 @@ export default function LearnerFormModal({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#0F172A]">
+              <label className="block text-xs font-medium text-[#111827]">
                 Enrolment Date
               </label>
               <input
@@ -398,11 +398,11 @@ export default function LearnerFormModal({
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, enrolledDate: e.target.value }))
                 }
-                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#0F172A]">
+              <label className="block text-xs font-medium text-[#111827]">
                 Lessons Completed / Total ({form.totalLessons})
               </label>
               <input
@@ -416,7 +416,7 @@ export default function LearnerFormModal({
                     lessonsCompleted: Number(e.target.value),
                   }))
                 }
-                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
               {errors.lessonsCompleted && (
                 <p className="mt-1 text-xs text-rose-600">
@@ -425,7 +425,7 @@ export default function LearnerFormModal({
               )}
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#0F172A]">
+              <label className="block text-xs font-medium text-[#111827]">
                 Account Status
               </label>
               <select
@@ -436,7 +436,7 @@ export default function LearnerFormModal({
                     accountStatus: e.target.value as LearnerAccountStatus,
                   }))
                 }
-                className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               >
                 <option value="Active">Active</option>
                 <option value="Inactive">Inactive</option>
@@ -447,12 +447,12 @@ export default function LearnerFormModal({
 
         {/* 4. Payment Information */}
         <section className="space-y-3 border-t border-slate-100 pt-4">
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-[#0D9488]">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-[#F97316]">
             4. Payment Information
           </h4>
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
             <div>
-              <label className="block text-xs font-medium text-[#0F172A]">
+              <label className="block text-xs font-medium text-[#111827]">
                 Course Fee ($)
               </label>
               <input
@@ -465,11 +465,11 @@ export default function LearnerFormModal({
                     totalFee: Number(e.target.value),
                   }))
                 }
-                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#0F172A]">
+              <label className="block text-xs font-medium text-[#111827]">
                 Amount Paid ($)
               </label>
               <input
@@ -477,14 +477,14 @@ export default function LearnerFormModal({
                 min={0}
                 value={form.amountPaid}
                 onChange={(e) => handleAmountPaidChange(Number(e.target.value))}
-                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
               {errors.amountPaid && (
                 <p className="mt-1 text-xs text-rose-600">{errors.amountPaid}</p>
               )}
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#0F172A]">
+              <label className="block text-xs font-medium text-[#111827]">
                 Payment Status
               </label>
               <select
@@ -495,7 +495,7 @@ export default function LearnerFormModal({
                     paymentStatus: e.target.value as LearnerPaymentStatus,
                   }))
                 }
-                className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               >
                 <option value="Paid">Paid</option>
                 <option value="Partial">Partial</option>
@@ -508,7 +508,7 @@ export default function LearnerFormModal({
 
         {/* 5. Licence Information (optional at registration) */}
         <section className="space-y-3 border-t border-slate-100 pt-4">
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-[#0D9488]">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-[#F97316]">
             5. Licence Information{' '}
             <span className="font-normal normal-case text-slate-400">
               (optional at registration)
@@ -516,7 +516,7 @@ export default function LearnerFormModal({
           </h4>
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
             <div>
-              <label className="block text-xs font-medium text-[#0F172A]">
+              <label className="block text-xs font-medium text-[#111827]">
                 Licence Status
               </label>
               <select
@@ -527,7 +527,7 @@ export default function LearnerFormModal({
                     licenceStatus: e.target.value as LearnerLicenceStatus,
                   }))
                 }
-                className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               >
                 <option value="Not Applied">Not Applied</option>
                 <option value="Applied">Applied</option>
@@ -538,7 +538,7 @@ export default function LearnerFormModal({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#0F172A]">
+              <label className="block text-xs font-medium text-[#111827]">
                 Permit / Licence #
               </label>
               <input
@@ -548,11 +548,11 @@ export default function LearnerFormModal({
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, licenceNumber: e.target.value }))
                 }
-                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#0F172A]">
+              <label className="block text-xs font-medium text-[#111827]">
                 Scheduled Test Date
               </label>
               <input
@@ -561,7 +561,7 @@ export default function LearnerFormModal({
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, testDate: e.target.value }))
                 }
-                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#0D9488] focus:outline-none"
+                className="mt-1 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
               />
             </div>
           </div>
@@ -569,7 +569,7 @@ export default function LearnerFormModal({
 
         {/* 6. Documents */}
         <section className="space-y-2.5 border-t border-slate-100 pt-4">
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-[#0D9488]">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-[#F97316]">
             6. Documents
           </h4>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -578,10 +578,10 @@ export default function LearnerFormModal({
                 key={doc.name}
                 type="button"
                 onClick={() => toggleDoc(doc.name)}
-                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-[#F8FAFC] px-3 py-2 text-left text-xs font-medium text-[#0F172A] hover:border-[#0D9488]/40 cursor-pointer"
+                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-[#F4F2EF] px-3 py-2 text-left text-xs font-medium text-[#111827] hover:border-[#F97316]/40 cursor-pointer"
               >
                 {doc.verified ? (
-                  <CheckSquare className="h-4 w-4 shrink-0 text-[#0D9488]" />
+                  <CheckSquare className="h-4 w-4 shrink-0 text-[#F97316]" />
                 ) : (
                   <Square className="h-4 w-4 shrink-0 text-slate-400" />
                 )}
@@ -601,7 +601,7 @@ export default function LearnerFormModal({
           </button>
           <button
             type="submit"
-            className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] cursor-pointer"
+            className="rounded-lg bg-[#F97316] px-4 py-2 text-sm font-medium text-white hover:bg-[#EA580C] cursor-pointer"
           >
             {editingLearner ? 'Save Changes' : 'Add Learner'}
           </button>

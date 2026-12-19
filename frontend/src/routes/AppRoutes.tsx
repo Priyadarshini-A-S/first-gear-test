@@ -5,12 +5,14 @@ import { NAVIGATION_BY_ROLE, getNavigationForRole } from '../config/navigation';
 import { ROLE_META, ROLES } from '../config/roles';
 import { useAuth } from '../context/AuthContext';
 import AdminRegister from '../pages/AdminRegister';
+import Attendance from '../pages/Attendance';
 import Bookings from '../pages/Bookings';
 import Courses from '../pages/Courses';
 import Dashboard from '../pages/Dashboard';
+import Home from '../pages/Home';
 import Instructors from '../pages/Instructors';
-import Learners from '../pages/Learners';
 import LearnerRegister from '../pages/LearnerRegister';
+import Learners from '../pages/Learners';
 import LicenceTracking from '../pages/LicenceTracking';
 import Login from '../pages/Login';
 import ModulePlaceholder from '../pages/ModulePlaceholder';
@@ -18,6 +20,7 @@ import NotFound from '../pages/NotFound';
 import Payments from '../pages/Payments';
 import Settings from '../pages/Settings';
 import Vehicles from '../pages/Vehicles';
+import InstructorAttendance from '../pages/instructor/InstructorAttendance';
 import InstructorBookings from '../pages/instructor/InstructorBookings';
 import InstructorLearners from '../pages/instructor/InstructorLearners';
 import InstructorLessonRecords from '../pages/instructor/InstructorLessonRecords';
@@ -53,6 +56,8 @@ function renderPageForPath(path: string, role?: Role): ReactElement {
         return <Courses />;
       case '/bookings':
         return <Bookings />;
+      case '/attendance':
+        return <Attendance />;
       case '/vehicles':
         return <Vehicles />;
       case '/payments':
@@ -74,6 +79,8 @@ function renderPageForPath(path: string, role?: Role): ReactElement {
         return <InstructorLearners />;
       case '/lesson-records':
         return <InstructorLessonRecords />;
+      case '/my-attendance':
+        return <InstructorAttendance />;
       case '/my-profile':
         return <InstructorProfile />;
       default:
@@ -134,6 +141,17 @@ export default function AppRoutes() {
   return (
     <Routes>
       <Route
+        path="/"
+        element={
+          <PublicOnlyRoute>
+            <Home />
+          </PublicOnlyRoute>
+        }
+      />
+
+      <Route path="/home" element={<Home />} />
+
+      <Route
         path="/login"
         element={
           <PublicOnlyRoute>
@@ -167,8 +185,6 @@ export default function AppRoutes() {
           </ProtectedRoute>
         }
       >
-        <Route index element={<Navigate to={landingPath} replace />} />
-
         {ALL_MODULE_PATHS.map((path) => (
           <Route
             key={path}

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+﻿import type { ReactNode } from 'react';
 import { X } from 'lucide-react';
 
 interface ModalProps {
@@ -35,7 +35,7 @@ export default function Modal({
       >
         <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
-            <h3 className="text-lg font-semibold text-[#0F172A]">{title}</h3>
+            <h3 className="text-lg font-semibold text-[#111827]">{title}</h3>
             {subtitle && (
               <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>
             )}

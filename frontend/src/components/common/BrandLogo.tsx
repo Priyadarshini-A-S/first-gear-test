@@ -1,54 +1,40 @@
 interface BrandLogoProps {
   collapsed?: boolean;
   size?: 'md' | 'lg';
+  lightText?: boolean;
 }
 
 export default function BrandLogo({
   collapsed = false,
   size = 'md',
+  lightText = false,
 }: BrandLogoProps) {
-  const iconSize = size === 'lg' ? 36 : 30;
+  if (collapsed) {
+    return (
+      <div
+        aria-label="FirstGear"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white px-1 shadow-xs select-none"
+      >
+        <span className="text-xs font-extrabold tracking-tight text-[#111827]">
+          F<span className="text-[#F97316]">G</span>
+        </span>
+      </div>
+    );
+  }
+
+  const heightClass = size === 'lg' ? 'h-12 sm:h-14' : 'h-9 sm:h-11';
 
   return (
-    <div className="inline-flex items-center gap-2.5 select-none">
-      <svg
-        width={iconSize}
-        height={iconSize}
-        viewBox="0 0 36 36"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className="shrink-0"
-      >
-        {/* Outer rounded badge */}
-        <rect width="36" height="36" rx="10" fill="#0F172A" />
-        {/* Stylized gear/steering ring */}
-        <circle
-          cx="18"
-          cy="18"
-          r="9"
-          stroke="#14B8A6"
-          strokeWidth="2.25"
-        />
-        {/* Gear/shift spoke & center */}
-        <path
-          d="M18 9V14.5M18 21.5V27M9 18H14.5M21.5 18H27"
-          stroke="#14B8A6"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <circle cx="18" cy="18" r="2.75" fill="#F8FAFC" />
-      </svg>
-
-      {!collapsed && (
-        <span
-          className={`font-semibold tracking-tight text-[#0F172A] ${
-            size === 'lg' ? 'text-2xl' : 'text-lg'
-          }`}
-        >
-          First<span className="text-[#0D9488]">Gear</span>
-        </span>
-      )}
+    <div
+      className={`inline-flex items-center select-none ${
+        lightText ? 'rounded-xl bg-white px-2.5 py-1 shadow-xs' : ''
+      }`}
+    >
+      <img
+        src="/images/firstgear-logo.png"
+        alt="FirstGear"
+        className={`${heightClass} w-auto object-contain`}
+      />
     </div>
   );
 }

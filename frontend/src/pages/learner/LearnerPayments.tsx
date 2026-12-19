@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+﻿import { useMemo } from 'react';
 import DataTable from '../../components/common/DataTable';
 import type { TableColumn } from '../../components/common/DataTable';
 import EmptyState from '../../components/common/EmptyState';
@@ -38,7 +38,7 @@ export default function LearnerPayments() {
       key: 'date',
       header: 'Payment Date',
       render: (item) => (
-        <span className="font-medium text-[#0F172A]">
+        <span className="font-medium text-[#111827]">
           {formatIsoDate(item.payment.payment_date)}
         </span>
       ),
@@ -48,7 +48,7 @@ export default function LearnerPayments() {
       header: 'Related Enrollment',
       render: (item) => (
         <div>
-          <p className="text-sm font-medium text-[#0F172A]">
+          <p className="text-sm font-medium text-[#111827]">
             {item.course?.name || 'Enrollment'}
           </p>
           <p className="text-[11px] font-mono text-slate-400">
@@ -61,7 +61,7 @@ export default function LearnerPayments() {
       key: 'amount',
       header: 'Amount',
       render: (item) => (
-        <span className="font-semibold text-[#0F172A]">
+        <span className="font-semibold text-[#111827]">
           ₹{item.payment.amount.toLocaleString()}
         </span>
       ),
@@ -100,7 +100,7 @@ export default function LearnerPayments() {
           <p className="text-xs font-medium text-slate-500">
             Total Successful Payments (Derived)
           </p>
-          <p className="mt-1.5 text-2xl font-semibold text-[#0F172A]">
+          <p className="mt-1.5 text-2xl font-semibold text-[#111827]">
             ₹{totalSuccessful.toLocaleString()}
           </p>
         </div>
@@ -108,7 +108,7 @@ export default function LearnerPayments() {
           <p className="text-xs font-medium text-slate-500">
             Payment Records Count
           </p>
-          <p className="mt-1.5 text-2xl font-semibold text-[#0F172A]">
+          <p className="mt-1.5 text-2xl font-semibold text-[#111827]">
             {payments.length}
           </p>
         </div>

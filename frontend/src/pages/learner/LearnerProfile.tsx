@@ -1,4 +1,4 @@
-import EmptyState from '../../components/common/EmptyState';
+﻿import EmptyState from '../../components/common/EmptyState';
 import PageHeader from '../../components/common/PageHeader';
 import StatusBadge from '../../components/common/StatusBadge';
 import { useAuth } from '../../context/AuthContext';
@@ -27,7 +27,7 @@ export default function LearnerProfile() {
       <div className="rounded-xl border border-slate-200/90 bg-white p-6 shadow-xs space-y-5">
         <div className="flex items-center justify-between border-b border-slate-100 pb-4">
           <div>
-            <h3 className="text-lg font-semibold text-[#0F172A]">
+            <h3 className="text-lg font-semibold text-[#111827]">
               {csvUser?.name || user?.name}
             </h3>
             <p className="text-xs text-slate-400">Learner ID: {learner.id}</p>
@@ -38,37 +38,37 @@ export default function LearnerProfile() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <p className="text-xs text-slate-400">Email</p>
-            <p className="mt-0.5 text-sm font-medium text-[#0F172A]">
+            <p className="mt-0.5 text-sm font-medium text-[#111827]">
               {csvUser?.email || user?.email}
             </p>
           </div>
           <div>
             <p className="text-xs text-slate-400">Phone</p>
-            <p className="mt-0.5 text-sm font-medium text-[#0F172A]">
+            <p className="mt-0.5 text-sm font-medium text-[#111827]">
               {csvUser?.phone || user?.phone || '—'}
             </p>
           </div>
           <div>
             <p className="text-xs text-slate-400">Date of Birth</p>
-            <p className="mt-0.5 text-sm font-medium text-[#0F172A]">
+            <p className="mt-0.5 text-sm font-medium text-[#111827]">
               {learner.dob || '—'}
             </p>
           </div>
           <div>
             <p className="text-xs text-slate-400">Address</p>
-            <p className="mt-0.5 text-sm font-medium text-[#0F172A]">
+            <p className="mt-0.5 text-sm font-medium text-[#111827]">
               {learner.address || '—'}
             </p>
           </div>
           <div>
             <p className="text-xs text-slate-400">Guardian Name</p>
-            <p className="mt-0.5 text-sm font-medium text-[#0F172A]">
+            <p className="mt-0.5 text-sm font-medium text-[#111827]">
               {learner.guardian_name || '—'}
             </p>
           </div>
           <div>
             <p className="text-xs text-slate-400">Guardian Phone</p>
-            <p className="mt-0.5 text-sm font-medium text-[#0F172A]">
+            <p className="mt-0.5 text-sm font-medium text-[#111827]">
               {learner.guardian_phone || '—'}
             </p>
           </div>

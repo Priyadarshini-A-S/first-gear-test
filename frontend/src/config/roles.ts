@@ -11,7 +11,7 @@ export const ROLE_META: Record<Role, RoleMeta> = {
   [ROLES.ADMIN]: {
     label: 'Admin',
     defaultPath: '/dashboard',
-    badgeClass: 'bg-teal-50 text-teal-700 border-teal-200',
+    badgeClass: 'bg-orange-50 text-[#EA580C] border-orange-200',
     description: 'Full platform oversight, operations, and user administration.',
   },
   [ROLES.STAFF]: {

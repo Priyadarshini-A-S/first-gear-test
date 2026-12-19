@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import {
   CheckCircle2,
@@ -210,7 +210,7 @@ export default function Settings() {
         const isSelf = item.id === currentUser?.id;
         return (
           <div>
-            <p className="font-medium text-[#0F172A]">
+            <p className="font-medium text-[#111827]">
               {item.name}
               {isSelf && (
                 <span className="ml-2 text-xs font-normal text-slate-400">
@@ -278,7 +278,7 @@ export default function Settings() {
                 className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-45 ${
                   item.status === 'active'
                     ? 'border-rose-200 bg-rose-50/70 text-rose-700 hover:bg-rose-100/70'
-                    : 'border-teal-200 bg-teal-50/70 text-[#0D9488] hover:bg-teal-100/70'
+                    : 'border-orange-200 bg-orange-50/70 text-[#F97316] hover:bg-teal-100/70'
                 }`}
               >
                 {item.status === 'active' ? (
@@ -310,7 +310,7 @@ export default function Settings() {
             <button
               type="button"
               onClick={openAddModal}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0D9488] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#0F766E] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#F97316] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#EA580C] transition-colors cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>Add User</span>
@@ -326,7 +326,7 @@ export default function Settings() {
           onClick={() => setActiveTab('users')}
           className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer ${
             activeTab === 'users'
-              ? 'bg-[#0F172A] text-white'
+              ? 'bg-[#111827] text-white'
               : 'bg-white text-slate-600 hover:bg-slate-100'
           }`}
         >
@@ -339,7 +339,7 @@ export default function Settings() {
           onClick={() => setActiveTab('profile')}
           className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer ${
             activeTab === 'profile'
-              ? 'bg-[#0F172A] text-white'
+              ? 'bg-[#111827] text-white'
               : 'bg-white text-slate-600 hover:bg-slate-100'
           }`}
         >
@@ -352,7 +352,7 @@ export default function Settings() {
           onClick={() => setActiveTab('system')}
           className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer ${
             activeTab === 'system'
-              ? 'bg-[#0F172A] text-white'
+              ? 'bg-[#111827] text-white'
               : 'bg-white text-slate-600 hover:bg-slate-100'
           }`}
         >
@@ -399,7 +399,7 @@ export default function Settings() {
               Showing {filteredUsers.length} of {users.length} accounts
             </span>
             <span className="inline-flex items-center gap-1.5 text-slate-500">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#0D9488]" />
+              <ShieldCheck className="h-3.5 w-3.5 text-[#F97316]" />
               Admin roles &amp; statuses are protected
             </span>
           </div>
@@ -414,7 +414,7 @@ export default function Settings() {
                   value={roleFilter}
                   onChange={(e) => setRoleFilter(e.target.value as 'all' | Role)}
                   aria-label="Filter by role"
-                  className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20"
+                  className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
                 >
                   <option value="all">All Roles</option>
                   {Object.values(ROLES).map((roleKey) => (
@@ -430,7 +430,7 @@ export default function Settings() {
                     setStatusFilter(e.target.value as 'all' | AccountStatus)
                   }
                   aria-label="Filter by status"
-                  className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20"
+                  className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
                 >
                   <option value="all">All Statuses</option>
                   <option value="active">Active</option>
@@ -461,7 +461,7 @@ export default function Settings() {
             <div>
               <label
                 htmlFor="admin-name"
-                className="block text-sm font-medium text-[#0F172A]"
+                className="block text-sm font-medium text-[#111827]"
               >
                 Full Name
               </label>
@@ -472,7 +472,7 @@ export default function Settings() {
                 onChange={(e) =>
                   setAdminProfile((prev) => ({ ...prev, name: e.target.value }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
               />
             </div>
 
@@ -480,7 +480,7 @@ export default function Settings() {
               <div>
                 <label
                   htmlFor="admin-email"
-                  className="block text-sm font-medium text-[#0F172A]"
+                  className="block text-sm font-medium text-[#111827]"
                 >
                   Email Address
                 </label>
@@ -494,14 +494,14 @@ export default function Settings() {
                       email: e.target.value,
                     }))
                   }
-                  className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20"
+                  className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="admin-phone"
-                  className="block text-sm font-medium text-[#0F172A]"
+                  className="block text-sm font-medium text-[#111827]"
                 >
                   Phone Number
                 </label>
@@ -515,7 +515,7 @@ export default function Settings() {
                       phone: e.target.value,
                     }))
                   }
-                  className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20"
+                  className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
                 />
               </div>
             </div>
@@ -531,7 +531,7 @@ export default function Settings() {
               )}
               <button
                 type="submit"
-                className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] transition-colors cursor-pointer"
+                className="rounded-lg bg-[#F97316] px-4 py-2 text-sm font-medium text-white hover:bg-[#EA580C] transition-colors cursor-pointer"
               >
                 Save Profile
               </button>
@@ -551,7 +551,7 @@ export default function Settings() {
               <div>
                 <label
                   htmlFor="school-name"
-                  className="block text-sm font-medium text-[#0F172A]"
+                  className="block text-sm font-medium text-[#111827]"
                 >
                   Driving School Name
                 </label>
@@ -565,14 +565,14 @@ export default function Settings() {
                       schoolName: e.target.value,
                     }))
                   }
-                  className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20"
+                  className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="support-email"
-                  className="block text-sm font-medium text-[#0F172A]"
+                  className="block text-sm font-medium text-[#111827]"
                 >
                   Support Email
                 </label>
@@ -586,14 +586,14 @@ export default function Settings() {
                       supportEmail: e.target.value,
                     }))
                   }
-                  className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20"
+                  className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="lesson-duration"
-                  className="block text-sm font-medium text-[#0F172A]"
+                  className="block text-sm font-medium text-[#111827]"
                 >
                   Default Lesson Duration
                 </label>
@@ -606,7 +606,7 @@ export default function Settings() {
                       defaultLessonDuration: e.target.value,
                     }))
                   }
-                  className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20"
+                  className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
                 >
                   <option value="45">45 minutes</option>
                   <option value="60">60 minutes</option>
@@ -617,7 +617,7 @@ export default function Settings() {
               <div>
                 <label
                   htmlFor="cancel-notice"
-                  className="block text-sm font-medium text-[#0F172A]"
+                  className="block text-sm font-medium text-[#111827]"
                 >
                   Cancellation Notice (Hours)
                 </label>
@@ -633,12 +633,12 @@ export default function Settings() {
                       cancellationNoticeHours: e.target.value,
                     }))
                   }
-                  className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/20"
+                  className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
                 />
               </div>
             </div>
 
-            <label className="flex items-center gap-2.5 pt-1 text-sm text-[#0F172A] cursor-pointer">
+            <label className="flex items-center gap-2.5 pt-1 text-sm text-[#111827] cursor-pointer">
               <input
                 type="checkbox"
                 checked={systemSettings.allowOnlineRequests}
@@ -648,7 +648,7 @@ export default function Settings() {
                     allowOnlineRequests: e.target.checked,
                   }))
                 }
-                className="h-4 w-4 rounded border-slate-300 text-[#0D9488] focus:ring-[#0D9488]"
+                className="h-4 w-4 rounded border-slate-300 text-[#F97316] focus:ring-[#F97316]"
               />
               <span>Allow learners to submit online booking requests</span>
             </label>
@@ -664,7 +664,7 @@ export default function Settings() {
               )}
               <button
                 type="submit"
-                className="rounded-lg bg-[#0D9488] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] transition-colors cursor-pointer"
+                className="rounded-lg bg-[#F97316] px-4 py-2 text-sm font-medium text-white hover:bg-[#EA580C] transition-colors cursor-pointer"
               >
                 Save Settings
               </button>

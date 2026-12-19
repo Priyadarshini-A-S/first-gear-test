@@ -25,10 +25,10 @@ export default function DataTable<T>({
   emptyDescription = 'Try adjusting your search or filter criteria.',
 }: DataTableProps<T>) {
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-xs">
+    <div className="overflow-hidden rounded-2xl border border-[#E8E7E4] bg-white shadow-xs">
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-left text-sm">
-          <thead className="border-b border-slate-200/80 bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+          <thead className="border-b border-[#E8E7E4] bg-[#F4F2EF]/60 text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
             <tr>
               {columns.map((col) => (
                 <th
