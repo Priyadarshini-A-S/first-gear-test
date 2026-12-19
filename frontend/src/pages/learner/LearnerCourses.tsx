@@ -62,10 +62,10 @@ export default function LearnerCourses() {
               >
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
                   <div>
-                    <h3 className="text-lg font-semibold text-[#111827]">
+                    <h3 className="text-lg font-semibold text-[#2D3A47]">
                       {course?.name || 'Course'}
                     </h3>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#374151]">
                       Enrolled on {enrollment.enrolled_at} ·{' '}
                       {course
                         ? `${course.vehicle_type} · ${course.lesson_duration} mins/lesson`
@@ -81,45 +81,45 @@ export default function LearnerCourses() {
 
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
                   <div>
-                    <p className="text-xs text-slate-400">Course Price</p>
-                    <p className="mt-0.5 text-sm font-semibold text-[#111827]">
+                    <p className="text-xs text-[#374151]">Course Price</p>
+                    <p className="mt-0.5 text-sm font-semibold text-[#2D3A47]">
                       ₹{course ? course.price.toLocaleString() : '—'}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-slate-400">Agreed Price</p>
-                    <p className="mt-0.5 text-sm font-semibold text-[#111827]">
+                    <p className="text-xs text-[#374151]">Agreed Price</p>
+                    <p className="mt-0.5 text-sm font-semibold text-[#2D3A47]">
                       ₹{enrollment.agreed_price.toLocaleString()}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-slate-400">Total Lessons</p>
-                    <p className="mt-0.5 text-sm font-semibold text-[#111827]">
+                    <p className="text-xs text-[#374151]">Total Lessons</p>
+                    <p className="mt-0.5 text-sm font-semibold text-[#2D3A47]">
                       {enrollment.total_lessons}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-slate-400">Completed</p>
+                    <p className="text-xs text-[#374151]">Completed</p>
                     <p className="mt-0.5 text-sm font-semibold text-emerald-700">
                       {enrollment.completed_lessons}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-slate-400">Remaining</p>
-                    <p className="mt-0.5 text-sm font-semibold text-[#F97316]">
+                    <p className="text-xs text-[#374151]">Remaining</p>
+                    <p className="mt-0.5 text-sm font-semibold text-[#B46A72]">
                       {remainingLessons}
                     </p>
                   </div>
                 </div>
 
                 <div>
-                  <div className="flex items-center justify-between text-xs text-slate-500">
+                  <div className="flex items-center justify-between text-xs text-[#374151]">
                     <span>Lesson Progress</span>
-                    <span className="font-medium text-[#111827]">{pct}%</span>
+                    <span className="font-medium text-[#2D3A47]">{pct}%</span>
                   </div>
                   <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
                     <div
-                      className="h-full rounded-full bg-[#F97316]"
+                      className="h-full rounded-full bg-[#B46A72]"
                       style={{ width: `${pct}%` }}
                     />
                   </div>

@@ -33,4 +33,9 @@ export type Permission =
   | 'learner:progress'
   | 'learner:payments'
   | 'learner:licences'
-  | 'learner:profile';
+  | 'learner:profile'
+  | 'leave:manage'
+  | 'leave:staff_self'
+  | 'leave:instructor'
+  | 'leave:learner_self'
+  | 'learners:assign_instructor';

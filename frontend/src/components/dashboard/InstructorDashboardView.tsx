@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+﻿import { useMemo } from 'react';
 import {
   CalendarCheck2,
   CalendarClock,
@@ -136,10 +136,10 @@ export default function InstructorDashboardView() {
                   className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-[#111827]">
+                    <p className="text-sm font-medium text-[#2D3A47]">
                       {item.learnerUser?.name || 'Unknown Learner'}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#374151]">
                       {item.date} · {item.startTime} – {item.endTime}
                       {item.vehicle
                         ? ` · ${item.vehicle.model} (${item.vehicle.registration_number})`
@@ -170,20 +170,20 @@ export default function InstructorDashboardView() {
                 return (
                   <div
                     key={rec.id}
-                    className="rounded-lg border border-slate-100 bg-[#F4F2EF] p-3"
+                    className="rounded-lg border border-slate-100 bg-[#FFF7E6] p-3"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-xs font-semibold text-[#111827]">
+                      <p className="text-xs font-semibold text-[#2D3A47]">
                         {linked?.learnerUser?.name || 'Learner'}
                       </p>
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[11px] text-[#374151]">
                         {linked ? formatIsoDate(linked.booking.start_at) : '—'}
                       </span>
                     </div>
-                    <p className="mt-1 line-clamp-1 text-xs text-slate-600">
+                    <p className="mt-1 line-clamp-1 text-xs text-[#2D3A47]">
                       {rec.topics}
                     </p>
-                    <p className="mt-1 text-[11px] text-slate-500">
+                    <p className="mt-1 text-[11px] text-[#374151]">
                       Remarks: {rec.remarks || '—'} · Rating: {rec.rating}/5
                     </p>
                   </div>

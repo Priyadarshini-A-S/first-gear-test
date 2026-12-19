@@ -57,8 +57,8 @@ export default function LearnerLicences() {
             >
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
                 <div>
-                  <p className="text-xs text-slate-400">Licence Number</p>
-                  <h3 className="text-lg font-semibold text-[#111827]">
+                  <p className="text-xs text-[#374151]">Licence Number</p>
+                  <h3 className="text-lg font-semibold text-[#2D3A47]">
                     {lic.licence_number}
                   </h3>
                 </div>
@@ -71,20 +71,20 @@ export default function LearnerLicences() {
 
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div>
-                  <p className="text-xs text-slate-400">Issue Date</p>
-                  <p className="mt-0.5 text-sm font-medium text-[#111827]">
+                  <p className="text-xs text-[#374151]">Issue Date</p>
+                  <p className="mt-0.5 text-sm font-medium text-[#2D3A47]">
                     {lic.issue_date || '—'}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-slate-400">Expiry Date</p>
-                  <p className="mt-0.5 text-sm font-medium text-[#111827]">
+                  <p className="text-xs text-[#374151]">Expiry Date</p>
+                  <p className="mt-0.5 text-sm font-medium text-[#2D3A47]">
                     {lic.expiry_date || '—'}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-slate-400">Test Date</p>
-                  <p className="mt-0.5 text-sm font-medium text-[#111827]">
+                  <p className="text-xs text-[#374151]">Test Date</p>
+                  <p className="mt-0.5 text-sm font-medium text-[#2D3A47]">
                     {lic.test_date || '—'}
                   </p>
                 </div>

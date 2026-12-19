@@ -1,4 +1,4 @@
-import {
+﻿import {
   AlertTriangle,
   BadgeCheck,
   CalendarDays,
@@ -62,7 +62,7 @@ const ALERT_STYLES: Record<
   },
   info: {
     container: 'border-slate-200 bg-slate-50/80',
-    iconColor: 'text-[#F97316]',
+    iconColor: 'text-[#B46A72]',
     Icon: Info,
   },
 };
@@ -117,16 +117,16 @@ export default function AdminDashboardView() {
                 className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex items-start gap-3">
-                  <span className="mt-0.5 shrink-0 rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-[#111827] tabular-nums">
+                  <span className="mt-0.5 shrink-0 rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-[#2D3A47] tabular-nums">
                     {lesson.time}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-[#111827]">
+                    <p className="text-sm font-medium text-[#2D3A47]">
                       {lesson.learnerName}{' '}
-                      <span className="font-normal text-slate-400">with</span>{' '}
+                      <span className="font-normal text-[#374151]">with</span>{' '}
                       {lesson.instructorName}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#374151]">
                       {lesson.lessonType} · {lesson.vehicleLabel}
                     </p>
                   </div>
@@ -158,10 +158,10 @@ export default function AdminDashboardView() {
                     className={`mt-0.5 h-4 w-4 shrink-0 ${style.iconColor}`}
                   />
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-[#111827]">
+                    <p className="text-sm font-medium text-[#2D3A47]">
                       {alert.title}
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-600">
+                    <p className="mt-0.5 text-xs text-[#2D3A47]">
                       {alert.description}
                     </p>
                   </div>
@@ -183,17 +183,17 @@ export default function AdminDashboardView() {
             {ADMIN_RECENT_ACTIVITY.map((item) => (
               <div
                 key={item.id}
-                className="flex items-start justify-between gap-4 rounded-xl border border-[#E8E7E4] bg-[#F4F2EF]/60 p-3.5"
+                className="flex items-start justify-between gap-4 rounded-xl border border-[#E4DCCB] bg-[#FFF7E6]/60 p-3.5"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-[#111827]">
+                  <p className="text-sm font-medium text-[#2D3A47]">
                     {item.title}
                   </p>
-                  <p className="mt-0.5 text-xs text-[#6B7280]">
+                  <p className="mt-0.5 text-xs text-[#374151]">
                     {item.description}
                   </p>
                 </div>
-                <span className="shrink-0 text-[11px] text-[#6B7280]">
+                <span className="shrink-0 text-[11px] text-[#374151]">
                   {item.timestamp}
                 </span>
               </div>
@@ -206,19 +206,19 @@ export default function AdminDashboardView() {
           subtitle="Derived from instructor & session CSVs"
         >
           <div className="space-y-3">
-            <div className="rounded-xl border border-[#E8E7E4] bg-[#F4F2EF]/60 p-3.5">
-              <p className="text-xs text-[#6B7280]">
+            <div className="rounded-xl border border-[#E4DCCB] bg-[#FFF7E6]/60 p-3.5">
+              <p className="text-xs text-[#374151]">
                 Instructor Employment Records
               </p>
-              <p className="mt-1 text-lg font-semibold text-[#111827] tabular-nums">
+              <p className="mt-1 text-lg font-semibold text-[#2D3A47] tabular-nums">
                 {presentCount} Present / {empAttendance.length} Total
               </p>
             </div>
-            <div className="rounded-xl border border-[#E8E7E4] bg-[#F4F2EF]/60 p-3.5">
-              <p className="text-xs text-[#6B7280]">
+            <div className="rounded-xl border border-[#E4DCCB] bg-[#FFF7E6]/60 p-3.5">
+              <p className="text-xs text-[#374151]">
                 Lesson Session Attendance
               </p>
-              <p className="mt-1 text-lg font-semibold text-[#111827] tabular-nums">
+              <p className="mt-1 text-lg font-semibold text-[#2D3A47] tabular-nums">
                 {sessionAttended} Attended / {sessionAttendance.length} Logged
               </p>
             </div>

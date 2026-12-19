@@ -10,6 +10,7 @@ import {
   Lock,
   Mail,
 } from 'lucide-react';
+import DrivingIllustration from '../components/auth/DrivingIllustration';
 import BrandLogo from '../components/common/BrandLogo';
 import { ROLE_META } from '../config/roles';
 import { MOCK_AUTH_USERS } from '../data/mockUsers';
@@ -22,7 +23,7 @@ interface FieldErrors {
 }
 
 export default function Login() {
-  const { login, isAuthenticated } = useAuth();
+  const { login } = useAuth();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState('');
@@ -80,186 +81,171 @@ export default function Login() {
   };
 
   return (
-    <div className="grid min-h-screen bg-[#F4F2EF] lg:grid-cols-2">
-      {/* Left visual panel */}
-      <div className="relative hidden overflow-hidden bg-[#111827] lg:flex lg:flex-col lg:justify-between lg:p-12">
-        <img
-          src="/images/hero-driving.jpg"
-          alt="FirstGear driving training session"
-          className="absolute inset-0 h-full w-full object-cover opacity-45"
-        />
-        <div
+    <div className="relative flex min-h-screen flex-col overflow-x-hidden bg-[#2D3A47] lg:flex-row">
+      {/* Left Section (~56%): Vanilla Cream panel with sweeping S-curve matching reference */}
+      <div className="relative flex flex-col justify-between bg-[#FFF7E6] px-6 py-6 sm:px-10 sm:py-8 lg:w-[56%] lg:px-12 lg:py-9">
+        {/* Sweeping S-curve boundary transitioning into Midnight Lagoon */}
+        <svg
+          viewBox="0 0 180 900"
+          preserveAspectRatio="none"
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#111827] via-[#111827]/70 to-[#111827]/40"
-        />
+          className="pointer-events-none absolute inset-y-0 -right-px hidden h-full w-32 lg:block"
+        >
+          {/* Soft Blush Petal under-wave */}
+          <path
+            d="M180 0V900H14C128 690 -18 460 72 225C108 130 78 52 14 0H180Z"
+            fill="#F7C8D3"
+            fillOpacity="0.55"
+          />
+          {/* Main Midnight Lagoon sweeping S-curve */}
+          <path
+            d="M180 0V900H32C142 695 2 465 92 230C126 135 94 54 32 0H180Z"
+            fill="#2D3A47"
+          />
+        </svg>
 
-        <div className="relative z-10">
-          <Link to="/" aria-label="Back to FirstGear home">
-            <BrandLogo size="lg" lightText />
+        {/* Top Branding + Back to Home */}
+        <div className="relative z-10 flex items-center justify-between gap-4">
+          <Link to="/" aria-label="FirstGear Home">
+            <BrandLogo size="lg" />
+          </Link>
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#E4DCCB] bg-white px-4 py-2 text-xs font-semibold text-[#2D3A47] hover:bg-[#F7C8D3]/35 transition-colors"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Back to Home</span>
           </Link>
         </div>
 
-        <div className="relative z-10 max-w-md">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" />
-            Driving School Platform
-          </span>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-white">
-            Your Journey Starts Here.
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300">
-            Access your lessons, schedules, progress evaluations, and driving
-            school operations in one unified workspace.
-          </p>
+        {/* Center Driving Illustration */}
+        <div className="relative z-10 my-4 flex flex-1 flex-col items-center justify-center lg:pr-12">
+          <DrivingIllustration />
+        </div>
+
+        <div className="relative z-10 flex items-center justify-between text-xs font-medium text-[#374151]">
+          <span>FirstGear Driving School Management System</span>
         </div>
       </div>
 
-      {/* Right login form */}
-      <div className="flex flex-col justify-center px-4 py-10 sm:px-8 lg:px-14">
-        <div className="mx-auto w-full max-w-[420px]">
-          <div className="mb-6 flex items-center justify-between">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6B7280] hover:text-[#111827] transition-colors"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Back to Home</span>
-            </Link>
-            <div className="lg:hidden">
-              <BrandLogo />
-            </div>
-          </div>
-
-          <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
-            Sign in to FirstGear
+      {/* Right Section (~44%): Midnight Lagoon Login Panel */}
+      <div className="flex flex-1 flex-col justify-center bg-[#2D3A47] px-6 py-10 sm:px-10 lg:w-[44%] lg:px-12">
+        <div className="mx-auto w-full max-w-[380px]">
+          <h1 className="text-3xl font-bold tracking-tight text-white">
+            Welcome Back
           </h1>
-          <p className="mt-1.5 text-sm text-[#6B7280]">
-            Enter your account credentials to open your dashboard.
+          <p className="mt-1.5 text-sm text-[#FFF7E6]/90">
+            Your driving journey continues here.
           </p>
 
-          <div className="mt-6 rounded-2xl border border-[#E8E7E4] bg-white p-6 sm:p-8 shadow-xs">
-            {error && (
-              <div
-                role="alert"
-                className="mb-5 flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700"
+          {error && (
+            <div
+              role="alert"
+              className="mt-5 flex items-start gap-2.5 rounded-2xl border border-rose-300 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-900"
+            >
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+            <div>
+              <label
+                htmlFor="email"
+                className="block text-sm font-medium text-[#FFF7E6]"
               >
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>{error}</span>
+                Email Address
+              </label>
+              <div className="relative mt-1.5">
+                <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#374151]" />
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (fieldErrors.email) {
+                      setFieldErrors((prev) => ({ ...prev, email: '' }));
+                    }
+                  }}
+                  placeholder="Enter your email"
+                  className={`block w-full rounded-full border bg-white py-2.5 pl-11 pr-4 text-[15px] text-[#2D3A47] placeholder:text-[#4B5563] focus:outline-none focus:ring-2 transition-colors ${
+                    fieldErrors.email
+                      ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/25'
+                      : 'border-white/20 focus:border-[#F7C8D3] focus:ring-[#F7C8D3]/30'
+                  }`}
+                />
               </div>
-            )}
-
-            <form onSubmit={handleSubmit} noValidate className="space-y-5">
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium text-[#111827]"
-                >
-                  Email address
-                </label>
-                <div className="relative mt-1.5">
-                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      if (fieldErrors.email) {
-                        setFieldErrors((prev) => ({ ...prev, email: '' }));
-                      }
-                    }}
-                    placeholder="you@firstgear.com"
-                    className={`block w-full rounded-xl border bg-white py-2.5 pl-10 pr-3.5 text-sm text-[#111827] placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-colors ${
-                      fieldErrors.email
-                        ? 'border-rose-300 focus:border-rose-500 focus:ring-rose-500/20'
-                        : 'border-[#E8E7E4] focus:border-[#F97316] focus:ring-[#F97316]/20'
-                    }`}
-                  />
-                </div>
-                {fieldErrors.email && (
-                  <p className="mt-1.5 text-xs text-rose-600">
-                    {fieldErrors.email}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label
-                  htmlFor="password"
-                  className="block text-sm font-medium text-[#111827]"
-                >
-                  Password
-                </label>
-                <div className="relative mt-1.5">
-                  <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
-                  <input
-                    id="password"
-                    name="password"
-                    type={showPassword ? 'text' : 'password'}
-                    autoComplete="current-password"
-                    value={password}
-                    onChange={(e) => {
-                      setPassword(e.target.value);
-                      if (fieldErrors.password) {
-                        setFieldErrors((prev) => ({ ...prev, password: '' }));
-                      }
-                    }}
-                    placeholder="Enter your password"
-                    className={`block w-full rounded-xl border bg-white py-2.5 pl-10 pr-10 text-sm text-[#111827] placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-colors ${
-                      fieldErrors.password
-                        ? 'border-rose-300 focus:border-rose-500 focus:ring-rose-500/20'
-                        : 'border-[#E8E7E4] focus:border-[#F97316] focus:ring-[#F97316]/20'
-                    }`}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((prev) => !prev)}
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-[#6B7280] hover:text-[#111827] transition-colors cursor-pointer"
-                  >
-                    {showPassword ? (
-                      <EyeOff className="h-4 w-4" />
-                    ) : (
-                      <Eye className="h-4 w-4" />
-                    )}
-                  </button>
-                </div>
-                {fieldErrors.password && (
-                  <p className="mt-1.5 text-xs text-rose-600">
-                    {fieldErrors.password}
-                  </p>
-                )}
-              </div>
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#F97316] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#EA580C] focus:outline-none focus:ring-2 focus:ring-[#F97316]/40 disabled:opacity-60 transition-colors cursor-pointer"
-              >
-                <span>{isSubmitting ? 'Signing in...' : 'Sign in'}</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </form>
-
-            {!isAuthenticated && (
-              <div className="mt-5 border-t border-[#E8E7E4] pt-4 text-center">
-                <p className="text-xs text-[#6B7280]">
-                  New student?{' '}
-                  <Link
-                    to="/register"
-                    className="font-semibold text-[#F97316] hover:text-[#EA580C] transition-colors"
-                  >
-                    Create Learner Account
-                  </Link>
+              {fieldErrors.email && (
+                <p className="mt-1.5 text-xs font-medium text-[#F7C8D3]">
+                  {fieldErrors.email}
                 </p>
-              </div>
-            )}
-          </div>
+              )}
+            </div>
 
-          <div className="mt-5 rounded-2xl border border-[#E8E7E4] bg-white p-4">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
+            <div>
+              <label
+                htmlFor="password"
+                className="block text-sm font-medium text-[#FFF7E6]"
+              >
+                Password
+              </label>
+              <div className="relative mt-1.5">
+                <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#374151]" />
+                <input
+                  id="password"
+                  name="password"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    if (fieldErrors.password) {
+                      setFieldErrors((prev) => ({ ...prev, password: '' }));
+                    }
+                  }}
+                  placeholder="Enter your password"
+                  className={`block w-full rounded-full border bg-white py-2.5 pl-11 pr-11 text-[15px] text-[#2D3A47] placeholder:text-[#4B5563] focus:outline-none focus:ring-2 transition-colors ${
+                    fieldErrors.password
+                      ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/25'
+                      : 'border-white/20 focus:border-[#F7C8D3] focus:ring-[#F7C8D3]/30'
+                  }`}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded p-1 text-[#374151] hover:text-[#2D3A47] transition-colors cursor-pointer"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
+              {fieldErrors.password && (
+                <p className="mt-1.5 text-xs font-medium text-[#F7C8D3]">
+                  {fieldErrors.password}
+                </p>
+              )}
+            </div>
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#B46A72] px-5 py-3 text-sm font-semibold text-white hover:bg-[#9C565E] focus:outline-none focus:ring-2 focus:ring-[#F7C8D3]/40 disabled:opacity-60 transition-colors cursor-pointer"
+            >
+              <span>{isSubmitting ? 'Signing in...' : 'Sign In'}</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </form>
+
+          {/* Demo accounts quick-fill */}
+          <div className="mt-6 rounded-2xl border border-white/15 bg-white/10 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#FFF7E6]/90">
               Demo Accounts (Click to fill)
             </p>
             <div className="mt-2.5 grid grid-cols-2 gap-2">
@@ -270,12 +256,10 @@ export default function Login() {
                     key={account.id}
                     type="button"
                     onClick={() => fillDemoAccount(account)}
-                    className="flex items-center justify-between rounded-xl border border-[#E8E7E4] bg-[#F4F2EF]/60 px-3 py-2 text-left text-xs hover:border-[#F97316]/60 hover:bg-orange-50/50 transition-colors cursor-pointer"
+                    className="flex items-center justify-between rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-left text-xs text-white hover:bg-[#FFF7E6] hover:text-[#2D3A47] transition-colors cursor-pointer"
                   >
-                    <span className="font-medium text-[#111827]">
-                      {meta?.label}
-                    </span>
-                    <span className="text-[11px] text-[#6B7280]">Fill</span>
+                    <span className="font-semibold">{meta?.label}</span>
+                    <span className="text-[11px] opacity-85">Fill</span>
                   </button>
                 );
               })}

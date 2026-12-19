@@ -25,6 +25,8 @@ export const ADMIN_PERMISSIONS: readonly Permission[] = [
   'settings:access',
   'settings:profile_self',
   'settings:system',
+  'leave:manage',
+  'learners:assign_instructor',
 ];
 
 export const STAFF_PERMISSIONS: readonly Permission[] = [
@@ -38,6 +40,8 @@ export const STAFF_PERMISSIONS: readonly Permission[] = [
   'licences:manage',
   'settings:access',
   'settings:profile_self',
+  'leave:staff_self',
+  'learners:assign_instructor',
 ];
 
 export const INSTRUCTOR_PERMISSIONS: readonly Permission[] = [
@@ -47,6 +51,7 @@ export const INSTRUCTOR_PERMISSIONS: readonly Permission[] = [
   'instructor:lesson_records',
   'instructor:attendance',
   'instructor:profile',
+  'leave:instructor',
 ];
 
 export const LEARNER_PERMISSIONS: readonly Permission[] = [
@@ -57,6 +62,7 @@ export const LEARNER_PERMISSIONS: readonly Permission[] = [
   'learner:payments',
   'learner:licences',
   'learner:profile',
+  'leave:learner_self',
 ];
 
 export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {

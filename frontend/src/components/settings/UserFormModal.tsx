@@ -99,7 +99,7 @@ export default function UserFormModal({
         <div className="flex items-center justify-between border-b border-slate-100 pb-4">
           <h3
             id="user-modal-title"
-            className="text-lg font-semibold text-[#111827]"
+            className="text-lg font-semibold text-[#2D3A47]"
           >
             {editingUser ? 'Edit User' : 'Add New User'}
           </h3>
@@ -107,7 +107,7 @@ export default function UserFormModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors cursor-pointer"
+            className="rounded-lg p-1.5 text-[#374151] hover:bg-slate-100 hover:text-slate-700 transition-colors cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -126,7 +126,7 @@ export default function UserFormModal({
           <div>
             <label
               htmlFor="user-name"
-              className="block text-sm font-medium text-[#111827]"
+              className="block text-sm font-medium text-[#2D3A47]"
             >
               Full Name
             </label>
@@ -139,7 +139,7 @@ export default function UserFormModal({
                 if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
               }}
               placeholder="e.g. Jordan Taylor"
-              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
+              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#2D3A47] focus:border-[#B46A72] focus:outline-none focus:ring-2 focus:ring-[#B46A72]/20"
             />
             {errors.name && (
               <p className="mt-1 text-xs text-rose-600">{errors.name}</p>
@@ -149,7 +149,7 @@ export default function UserFormModal({
           <div>
             <label
               htmlFor="user-email"
-              className="block text-sm font-medium text-[#111827]"
+              className="block text-sm font-medium text-[#2D3A47]"
             >
               Email Address
             </label>
@@ -162,7 +162,7 @@ export default function UserFormModal({
                 if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
               }}
               placeholder="jordan@firstgear.com"
-              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
+              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#2D3A47] focus:border-[#B46A72] focus:outline-none focus:ring-2 focus:ring-[#B46A72]/20"
             />
             {errors.email && (
               <p className="mt-1 text-xs text-rose-600">{errors.email}</p>
@@ -172,10 +172,10 @@ export default function UserFormModal({
           <div>
             <label
               htmlFor="user-phone"
-              className="block text-sm font-medium text-[#111827]"
+              className="block text-sm font-medium text-[#2D3A47]"
             >
               Phone{' '}
-              <span className="text-xs font-normal text-slate-400">
+              <span className="text-xs font-normal text-[#374151]">
                 (optional)
               </span>
             </label>
@@ -187,7 +187,7 @@ export default function UserFormModal({
                 setValues((prev) => ({ ...prev, phone: e.target.value }))
               }
               placeholder="+1 (555) 000-0000"
-              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
+              className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#2D3A47] focus:border-[#B46A72] focus:outline-none focus:ring-2 focus:ring-[#B46A72]/20"
             />
           </div>
 
@@ -195,7 +195,7 @@ export default function UserFormModal({
             <div>
               <label
                 htmlFor="user-role"
-                className="block text-sm font-medium text-[#111827]"
+                className="block text-sm font-medium text-[#2D3A47]"
               >
                 Role
               </label>
@@ -209,7 +209,7 @@ export default function UserFormModal({
                     role: e.target.value as Role,
                   }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#2D3A47] focus:border-[#B46A72] focus:outline-none focus:ring-2 focus:ring-[#B46A72]/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-[#374151]"
               >
                 {isEditingAdmin ? (
                   <option value={ROLES.ADMIN}>{ROLE_META[ROLES.ADMIN].label}</option>
@@ -226,7 +226,7 @@ export default function UserFormModal({
             <div>
               <label
                 htmlFor="user-status"
-                className="block text-sm font-medium text-[#111827]"
+                className="block text-sm font-medium text-[#2D3A47]"
               >
                 Status
               </label>
@@ -240,7 +240,7 @@ export default function UserFormModal({
                     status: e.target.value as AccountStatus,
                   }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-[#2D3A47] focus:border-[#B46A72] focus:outline-none focus:ring-2 focus:ring-[#B46A72]/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-[#374151]"
               >
                 <option value="active">Active</option>
                 <option value="inactive">Inactive</option>
@@ -249,9 +249,9 @@ export default function UserFormModal({
           </div>
 
           {!editingUser && values.role === ROLES.INSTRUCTOR && (
-            <div className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200 bg-[#F4F2EF] p-3.5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200 bg-[#FFF7E6] p-3.5 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-medium text-[#111827]">
+                <label className="block text-xs font-medium text-[#2D3A47]">
                   Gender (Instructor Profile)
                 </label>
                 <select
@@ -259,14 +259,14 @@ export default function UserFormModal({
                   onChange={(e) =>
                     setValues((prev) => ({ ...prev, gender: e.target.value }))
                   }
-                  className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
+                  className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
                 >
                   <option value="MALE">MALE</option>
                   <option value="FEMALE">FEMALE</option>
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#111827]">
+                <label className="block text-xs font-medium text-[#2D3A47]">
                   Qualification
                 </label>
                 <input
@@ -279,14 +279,14 @@ export default function UserFormModal({
                     }))
                   }
                   placeholder="e.g. LMV, MCWG"
-                  className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
+                  className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
                 />
               </div>
             </div>
           )}
 
           {!editingUser && (
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-[#374151]">
               Account invitation emails and employee password setup will be
               enabled once backend &amp; email services are connected.
             </p>
@@ -296,13 +296,13 @@ export default function UserFormModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer"
+              className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#2D3A47] hover:bg-slate-50 transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-[#F97316] px-4 py-2 text-sm font-medium text-white hover:bg-[#EA580C] transition-colors cursor-pointer"
+              className="rounded-lg bg-[#B46A72] px-4 py-2 text-sm font-medium text-white hover:bg-[#9C565E] transition-colors cursor-pointer"
             >
               {editingUser ? 'Save Changes' : 'Create User'}
             </button>

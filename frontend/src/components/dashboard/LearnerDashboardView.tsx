@@ -145,12 +145,12 @@ export default function LearnerDashboardView() {
               {upcomingBookings.map((item) => (
                 <div key={item.booking.id} className="py-3 first:pt-0 last:pb-0">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-medium text-[#111827]">
+                    <p className="text-sm font-medium text-[#2D3A47]">
                       {item.date} · {item.startTime} – {item.endTime}
                     </p>
                     <StatusBadge label={item.booking.status} tone="teal" />
                   </div>
-                  <p className="mt-0.5 text-xs text-slate-500">
+                  <p className="mt-0.5 text-xs text-[#374151]">
                     Instructor: {item.instructorUser?.name || 'Assigned'}
                     {item.vehicle
                       ? ` · ${item.vehicle.model} (${item.vehicle.registration_number})`
@@ -174,20 +174,20 @@ export default function LearnerDashboardView() {
               {lessonRecords.slice(0, 3).map((item) => (
                 <div
                   key={item.record.id}
-                  className="rounded-lg border border-slate-100 bg-[#F4F2EF] p-3"
+                  className="rounded-lg border border-slate-100 bg-[#FFF7E6] p-3"
                 >
                   <div className="flex items-center justify-between">
-                    <p className="text-xs font-semibold text-[#111827]">
+                    <p className="text-xs font-semibold text-[#2D3A47]">
                       {item.date} · {item.instructorUser?.name || 'Instructor'}
                     </p>
-                    <span className="text-xs font-medium text-[#F97316]">
+                    <span className="text-xs font-medium text-[#B46A72]">
                       Rating: {item.record.rating}/5
                     </span>
                   </div>
                   <p className="mt-1 text-xs text-slate-700">
                     {item.record.topics}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-slate-500">
+                  <p className="mt-0.5 text-[11px] text-[#374151]">
                     Remarks: {item.record.remarks || '—'}
                   </p>
                 </div>
@@ -208,11 +208,11 @@ export default function LearnerDashboardView() {
             <EmptyState title="No payment records" />
           ) : (
             <div className="space-y-3">
-              <div className="flex items-center justify-between rounded-lg bg-[#F4F2EF] p-3.5">
-                <span className="text-xs font-medium text-slate-500">
+              <div className="flex items-center justify-between rounded-lg bg-[#FFF7E6] p-3.5">
+                <span className="text-xs font-medium text-[#374151]">
                   Total Successful Payments
                 </span>
-                <span className="text-lg font-semibold text-[#111827] tabular-nums">
+                <span className="text-lg font-semibold text-[#2D3A47] tabular-nums">
                   ₹{totalPaid.toLocaleString()}
                 </span>
               </div>
@@ -223,11 +223,11 @@ export default function LearnerDashboardView() {
                     className="flex items-center justify-between py-2.5 text-xs"
                   >
                     <div>
-                      <p className="font-medium text-[#111827]">
+                      <p className="font-medium text-[#2D3A47]">
                         ₹{item.payment.amount.toLocaleString()} ·{' '}
                         {item.payment.method}
                       </p>
-                      <p className="text-slate-400">
+                      <p className="text-[#374151]">
                         {formatIsoDate(item.payment.payment_date)}
                       </p>
                     </div>
@@ -252,15 +252,15 @@ export default function LearnerDashboardView() {
           {!latestLicence ? (
             <EmptyState title="No licence record linked" />
           ) : (
-            <div className="grid grid-cols-2 gap-4 rounded-lg bg-[#F4F2EF] p-4 text-sm">
+            <div className="grid grid-cols-2 gap-4 rounded-lg bg-[#FFF7E6] p-4 text-sm">
               <div>
-                <p className="text-xs text-slate-400">Licence Number</p>
-                <p className="mt-0.5 font-semibold text-[#111827]">
+                <p className="text-xs text-[#374151]">Licence Number</p>
+                <p className="mt-0.5 font-semibold text-[#2D3A47]">
                   {latestLicence.licence_number}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-400">Test Result</p>
+                <p className="text-xs text-[#374151]">Test Result</p>
                 <div className="mt-1">
                   <StatusBadge
                     label={latestLicence.test_result}
@@ -269,14 +269,14 @@ export default function LearnerDashboardView() {
                 </div>
               </div>
               <div>
-                <p className="text-xs text-slate-400">Test Date</p>
-                <p className="mt-0.5 font-medium text-[#111827]">
+                <p className="text-xs text-[#374151]">Test Date</p>
+                <p className="mt-0.5 font-medium text-[#2D3A47]">
                   {latestLicence.test_date || '—'}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-400">Expiry Date</p>
-                <p className="mt-0.5 font-medium text-[#111827]">
+                <p className="text-xs text-[#374151]">Expiry Date</p>
+                <p className="mt-0.5 font-medium text-[#2D3A47]">
                   {latestLicence.expiry_date || '—'}
                 </p>
               </div>

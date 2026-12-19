@@ -14,6 +14,7 @@ export type VehicleCategory = 'Manual' | 'Automatic';
 export interface LearnerDocument {
   name: string;
   verified: boolean;
+  fileName?: string;
 }
 
 export interface EmergencyContact {
@@ -35,6 +36,23 @@ export interface LearnerActivityItem {
   date: string;
   action: string;
   actor: string;
+}
+
+export type TrainingDay =
+  | 'Monday'
+  | 'Tuesday'
+  | 'Wednesday'
+  | 'Thursday'
+  | 'Friday'
+  | 'Saturday'
+  | 'Sunday';
+
+export type TrainingTimePeriod = 'Morning' | 'Afternoon' | 'Evening';
+
+export interface LearnerTrainingPreferences {
+  preferredDays: TrainingDay[];
+  preferredTimePeriods: TrainingTimePeriod[];
+  lessonsPerWeek: number;
 }
 
 export interface LearnerRecord {
@@ -60,6 +78,9 @@ export interface LearnerRecord {
   testDate: string;
   documents: LearnerDocument[];
   activityHistory: LearnerActivityItem[];
+  trainingPreferences?: LearnerTrainingPreferences;
+  primaryInstructorId?: string;
+  primaryInstructorName?: string;
 }
 
 export type InstructorStatus = 'Active' | 'On Leave' | 'Inactive';
@@ -77,6 +98,8 @@ export interface InstructorRecord {
   name: string;
   email: string;
   phone: string;
+  gender?: 'Male' | 'Female' | 'Other';
+  courses?: string[];
   transmission: 'Manual' | 'Automatic' | 'Both';
   status: InstructorStatus;
   availabilityDays: string[];

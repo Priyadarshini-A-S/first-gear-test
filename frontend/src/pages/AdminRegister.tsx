@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
@@ -116,16 +116,16 @@ export default function AdminRegister() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col justify-center bg-[#F4F2EF] px-4 py-12 sm:px-6 lg:px-8">
+    <div className="relative flex min-h-screen flex-col justify-center bg-[#FFF7E6] px-4 py-12 sm:px-6 lg:px-8">
       <div className="relative mx-auto w-full max-w-[460px]">
         <div className="mb-8 text-center">
           <div className="flex justify-center">
             <BrandLogo size="lg" />
           </div>
-          <h1 className="mt-5 text-2xl font-semibold tracking-tight text-[#111827]">
+          <h1 className="mt-5 text-2xl font-semibold tracking-tight text-[#2D3A47]">
             Administrator Registration
           </h1>
-          <p className="mt-1.5 text-sm text-slate-500">
+          <p className="mt-1.5 text-sm text-[#374151]">
             Restricted setup for authorized FirstGear administrators.
           </p>
         </div>
@@ -137,24 +137,24 @@ export default function AdminRegister() {
                 <CheckCircle2 className="h-6 w-6" />
               </div>
               <div>
-                <h2 className="text-lg font-semibold text-[#111827]">
+                <h2 className="text-lg font-semibold text-[#2D3A47]">
                   Admin Account Created (Mock State)
                 </h2>
-                <p className="mt-1 text-sm text-slate-600">
-                  <span className="font-medium text-[#111827]">
+                <p className="mt-1 text-sm text-[#2D3A47]">
+                  <span className="font-medium text-[#2D3A47]">
                     {registeredEmail}
                   </span>{' '}
                   has been registered with the fixed <strong>Admin</strong>{' '}
                   role for this session.
                 </p>
-                <p className="mt-2 rounded-lg bg-slate-50 p-3 text-xs text-slate-500">
+                <p className="mt-2 rounded-lg bg-slate-50 p-3 text-xs text-[#374151]">
                   Note: Persistence across page refreshes and real registration
                   security require backend API integration.
                 </p>
               </div>
               <Link
                 to="/login"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F97316] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#EA580C] transition-colors"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#B46A72] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#9C565E] transition-colors"
               >
                 <span>Proceed to Sign In</span>
               </Link>
@@ -189,12 +189,12 @@ export default function AdminRegister() {
                 <div>
                   <label
                     htmlFor="invite-code"
-                    className="block text-sm font-medium text-[#111827]"
+                    className="block text-sm font-medium text-[#2D3A47]"
                   >
                     Authorized Invitation Code
                   </label>
                   <div className="relative mt-1.5">
-                    <KeyRound className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                    <KeyRound className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#374151]" />
                     <input
                       id="invite-code"
                       type="text"
@@ -204,17 +204,17 @@ export default function AdminRegister() {
                         if (inviteError) setInviteError('');
                       }}
                       placeholder="Enter invitation code"
-                      className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3.5 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
+                      className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3.5 text-sm text-[#2D3A47] focus:border-[#B46A72] focus:outline-none focus:ring-2 focus:ring-[#B46A72]/20"
                     />
                   </div>
-                  <p className="mt-1.5 text-[11px] text-slate-400">
+                  <p className="mt-1.5 text-[11px] text-[#374151]">
                     Demo invite code: <code>{ADMIN_INVITE_CODE}</code>
                   </p>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full rounded-lg bg-[#111827] px-4 py-2.5 text-sm font-medium text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                  className="w-full rounded-lg bg-[#2D3A47] px-4 py-2.5 text-sm font-medium text-white hover:bg-slate-800 transition-colors cursor-pointer"
                 >
                   Verify Invitation
                 </button>
@@ -233,28 +233,28 @@ export default function AdminRegister() {
               )}
 
               {/* Fixed non-editable role */}
-              <div className="flex items-center justify-between rounded-lg border border-orange-200 bg-orange-50/70 px-3.5 py-2.5">
-                <div className="flex items-center gap-2 text-xs font-medium text-[#111827]">
-                  <ShieldCheck className="h-4 w-4 text-[#F97316]" />
+              <div className="flex items-center justify-between rounded-lg border border-[#B46A72]/40 bg-[#F7C8D3]/40/70 px-3.5 py-2.5">
+                <div className="flex items-center gap-2 text-xs font-medium text-[#2D3A47]">
+                  <ShieldCheck className="h-4 w-4 text-[#B46A72]" />
                   <span>Assigned Role</span>
                 </div>
-                <span className="rounded-full border border-orange-200 bg-white px-2.5 py-0.5 text-xs font-semibold text-[#F97316]">
+                <span className="rounded-full border border-[#B46A72]/40 bg-white px-2.5 py-0.5 text-xs font-semibold text-[#B46A72]">
                   Admin (Fixed)
                 </span>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#111827]">
+                <label className="block text-sm font-medium text-[#2D3A47]">
                   Full Name
                 </label>
                 <div className="relative mt-1.5">
-                  <UserIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <UserIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#374151]" />
                   <input
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Jordan Vance"
-                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3.5 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
+                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3.5 text-sm text-[#2D3A47] focus:border-[#B46A72] focus:outline-none focus:ring-2 focus:ring-[#B46A72]/20"
                   />
                 </div>
                 {fieldErrors.name && (
@@ -263,17 +263,17 @@ export default function AdminRegister() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#111827]">
+                <label className="block text-sm font-medium text-[#2D3A47]">
                   Email Address
                 </label>
                 <div className="relative mt-1.5">
-                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#374151]" />
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="new.admin@firstgear.com"
-                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3.5 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
+                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3.5 text-sm text-[#2D3A47] focus:border-[#B46A72] focus:outline-none focus:ring-2 focus:ring-[#B46A72]/20"
                   />
                 </div>
                 {fieldErrors.email && (
@@ -282,17 +282,17 @@ export default function AdminRegister() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#111827]">
+                <label className="block text-sm font-medium text-[#2D3A47]">
                   Phone Number
                 </label>
                 <div className="relative mt-1.5">
-                  <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#374151]" />
                   <input
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+1 (555) 234-5678"
-                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3.5 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
+                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3.5 text-sm text-[#2D3A47] focus:border-[#B46A72] focus:outline-none focus:ring-2 focus:ring-[#B46A72]/20"
                   />
                 </div>
                 {fieldErrors.phone && (
@@ -301,23 +301,23 @@ export default function AdminRegister() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#111827]">
+                <label className="block text-sm font-medium text-[#2D3A47]">
                   Password
                 </label>
                 <div className="relative mt-1.5">
-                  <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#374151]" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="At least 8 characters"
-                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-10 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
+                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-10 text-sm text-[#2D3A47] focus:border-[#B46A72] focus:outline-none focus:ring-2 focus:ring-[#B46A72]/20"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 hover:text-slate-700"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-[#374151] hover:text-slate-700"
                   >
                     {showPassword ? (
                       <EyeOff className="h-4 w-4" />
@@ -334,17 +334,17 @@ export default function AdminRegister() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#111827]">
+                <label className="block text-sm font-medium text-[#2D3A47]">
                   Confirm Password
                 </label>
                 <div className="relative mt-1.5">
-                  <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#374151]" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Re-enter password"
-                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3.5 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
+                    className="block w-full rounded-lg border border-slate-200 py-2.5 pl-10 pr-3.5 text-sm text-[#2D3A47] focus:border-[#B46A72] focus:outline-none focus:ring-2 focus:ring-[#B46A72]/20"
                   />
                 </div>
                 {fieldErrors.confirmPassword && (
@@ -357,7 +357,7 @@ export default function AdminRegister() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full rounded-xl bg-[#F97316] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#EA580C] disabled:opacity-60 transition-colors cursor-pointer"
+                className="w-full rounded-xl bg-[#B46A72] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#9C565E] disabled:opacity-60 transition-colors cursor-pointer"
               >
                 {isSubmitting ? 'Registering...' : 'Complete Admin Registration'}
               </button>
@@ -368,7 +368,7 @@ export default function AdminRegister() {
         <div className="mt-5 text-center">
           <Link
             to="/login"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-[#111827] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#374151] hover:text-[#2D3A47] transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Sign In</span>

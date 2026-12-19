@@ -7,4 +7,5 @@ export interface NavItem {
   path: string;
   icon: LucideIcon;
   permission?: Permission;
+  children?: NavItem[];
 }

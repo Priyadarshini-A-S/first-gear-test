@@ -73,12 +73,12 @@ export default function SelfProfileSettings() {
       <div className="rounded-xl border border-slate-200/90 bg-white p-6 shadow-xs">
         <div className="flex items-center justify-between border-b border-slate-100 pb-4">
           <div className="flex items-center gap-2.5">
-            <UserCog className="h-5 w-5 text-[#F97316]" />
+            <UserCog className="h-5 w-5 text-[#B46A72]" />
             <div>
-              <h3 className="text-base font-semibold text-[#111827]">
+              <h3 className="text-base font-semibold text-[#2D3A47]">
                 My Profile
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#374151]">
                 Role assignment and system settings are managed by an Admin.
               </p>
             </div>
@@ -89,7 +89,7 @@ export default function SelfProfileSettings() {
         <form onSubmit={handleSaveProfile} className="mt-5 space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-sm font-medium text-[#111827]">
+              <label className="block text-sm font-medium text-[#2D3A47]">
                 Full Name
               </label>
               <input
@@ -99,11 +99,11 @@ export default function SelfProfileSettings() {
                 onChange={(e) =>
                   setProfile((prev) => ({ ...prev, name: e.target.value }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#2D3A47] focus:border-[#B46A72] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#111827]">
+              <label className="block text-sm font-medium text-[#2D3A47]">
                 Email Address
               </label>
               <input
@@ -113,11 +113,11 @@ export default function SelfProfileSettings() {
                 onChange={(e) =>
                   setProfile((prev) => ({ ...prev, email: e.target.value }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#2D3A47] focus:border-[#B46A72] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#111827]">
+              <label className="block text-sm font-medium text-[#2D3A47]">
                 Phone Number
               </label>
               <input
@@ -126,7 +126,7 @@ export default function SelfProfileSettings() {
                 onChange={(e) =>
                   setProfile((prev) => ({ ...prev, phone: e.target.value }))
                 }
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#111827] focus:border-[#F97316] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-[#2D3A47] focus:border-[#B46A72] focus:outline-none"
               />
             </div>
           </div>
@@ -142,7 +142,7 @@ export default function SelfProfileSettings() {
             )}
             <button
               type="submit"
-              className="rounded-lg bg-[#F97316] px-4 py-2 text-sm font-medium text-white hover:bg-[#EA580C] cursor-pointer"
+              className="rounded-lg bg-[#B46A72] px-4 py-2 text-sm font-medium text-white hover:bg-[#9C565E] cursor-pointer"
             >
               Save Profile
             </button>
@@ -153,12 +153,12 @@ export default function SelfProfileSettings() {
       {/* Password Card */}
       <div className="rounded-xl border border-slate-200/90 bg-white p-6 shadow-xs">
         <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
-          <Lock className="h-5 w-5 text-[#F97316]" />
+          <Lock className="h-5 w-5 text-[#B46A72]" />
           <div>
-            <h3 className="text-base font-semibold text-[#111827]">
+            <h3 className="text-base font-semibold text-[#2D3A47]">
               Change Password
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#374151]">
               Updates your mock session password for this browser session.
             </p>
           </div>
@@ -174,36 +174,36 @@ export default function SelfProfileSettings() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label className="block text-sm font-medium text-[#111827]">
+              <label className="block text-sm font-medium text-[#2D3A47]">
                 Current Password
               </label>
               <input
                 type="password"
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#111827]">
+              <label className="block text-sm font-medium text-[#2D3A47]">
                 New Password
               </label>
               <input
                 type="password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#111827]">
+              <label className="block text-sm font-medium text-[#2D3A47]">
                 Confirm Password
               </label>
               <input
                 type="password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#F97316] focus:outline-none"
+                className="mt-1.5 block w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-[#B46A72] focus:outline-none"
               />
             </div>
           </div>
@@ -219,7 +219,7 @@ export default function SelfProfileSettings() {
             )}
             <button
               type="submit"
-              className="rounded-lg bg-[#111827] px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 cursor-pointer"
+              className="rounded-lg bg-[#2D3A47] px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 cursor-pointer"
             >
               Update Password
             </button>

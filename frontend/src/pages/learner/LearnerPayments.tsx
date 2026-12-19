@@ -38,7 +38,7 @@ export default function LearnerPayments() {
       key: 'date',
       header: 'Payment Date',
       render: (item) => (
-        <span className="font-medium text-[#111827]">
+        <span className="font-medium text-[#2D3A47]">
           {formatIsoDate(item.payment.payment_date)}
         </span>
       ),
@@ -48,10 +48,10 @@ export default function LearnerPayments() {
       header: 'Related Enrollment',
       render: (item) => (
         <div>
-          <p className="text-sm font-medium text-[#111827]">
+          <p className="text-sm font-medium text-[#2D3A47]">
             {item.course?.name || 'Enrollment'}
           </p>
-          <p className="text-[11px] font-mono text-slate-400">
+          <p className="text-[11px] font-mono text-[#374151]">
             {item.payment.enrollment_id.slice(0, 8)}
           </p>
         </div>
@@ -61,7 +61,7 @@ export default function LearnerPayments() {
       key: 'amount',
       header: 'Amount',
       render: (item) => (
-        <span className="font-semibold text-[#111827]">
+        <span className="font-semibold text-[#2D3A47]">
           ₹{item.payment.amount.toLocaleString()}
         </span>
       ),
@@ -70,7 +70,7 @@ export default function LearnerPayments() {
       key: 'method',
       header: 'Method',
       render: (item) => (
-        <span className="text-xs font-medium text-slate-600">
+        <span className="text-xs font-medium text-[#2D3A47]">
           {item.payment.method}
         </span>
       ),
@@ -97,18 +97,18 @@ export default function LearnerPayments() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
-          <p className="text-xs font-medium text-slate-500">
+          <p className="text-xs font-medium text-[#374151]">
             Total Successful Payments (Derived)
           </p>
-          <p className="mt-1.5 text-2xl font-semibold text-[#111827]">
+          <p className="mt-1.5 text-2xl font-semibold text-[#2D3A47]">
             ₹{totalSuccessful.toLocaleString()}
           </p>
         </div>
         <div className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
-          <p className="text-xs font-medium text-slate-500">
+          <p className="text-xs font-medium text-[#374151]">
             Payment Records Count
           </p>
-          <p className="mt-1.5 text-2xl font-semibold text-[#111827]">
+          <p className="mt-1.5 text-2xl font-semibold text-[#2D3A47]">
             {payments.length}
           </p>
         </div>
