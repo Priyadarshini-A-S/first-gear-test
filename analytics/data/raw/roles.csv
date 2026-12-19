@@ -1,0 +1,7 @@
+role_id,role_name,description,is_active
+1,admin,Full system administration access,True
+2,receptionist,"Manage enquiries, learners, enrolments and payments",True
+3,instructor,View assigned lessons and update training records,True
+4,learner,Book lessons and view own progress,True
+5,parent,View linked learner progress and payment status,True
+6,accountant,"Manage invoices, payments, expenses and payroll",True
