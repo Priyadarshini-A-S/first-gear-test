@@ -10,6 +10,11 @@ import {
   Users,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import ContentCard from '../common/ContentCard';
+import PageHeader from '../common/PageHeader';
+import StatCard from '../common/StatCard';
+import type { StatTone } from '../common/StatCard';
+import StatusBadge from '../common/StatusBadge';
 import {
   ADMIN_ALERTS,
   ADMIN_DASHBOARD_STATS,
@@ -26,6 +31,15 @@ const STAT_ICONS: Record<DashboardStat['iconKey'], LucideIcon> = {
   payments: CreditCard,
   vehicles: Car,
   licences: BadgeCheck,
+};
+
+const STAT_TONES: Record<DashboardStat['iconKey'], StatTone> = {
+  learners: 'teal',
+  instructors: 'navy',
+  bookings: 'teal',
+  payments: 'amber',
+  vehicles: 'emerald',
+  licences: 'teal',
 };
 
 const ALERT_STYLES: Record<
@@ -54,76 +68,47 @@ export default function AdminDashboardView() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
-      {/* Header */}
-      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-xl font-semibold tracking-tight text-[#0F172A] sm:text-2xl">
-            Welcome back, {user?.name}
-          </h2>
-          <p className="mt-0.5 text-sm text-slate-500">
-            Daily overview of learners, instructors, fleet availability, and schedules.
-          </p>
-        </div>
-        <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-medium text-[#0D9488]">
-          Mock Operational Data
-        </span>
-      </div>
+      <PageHeader
+        title={`Welcome back, ${user?.name}`}
+        description="Daily overview of learners, instructors, fleet availability, and schedules."
+        actions={<StatusBadge label="Admin Operations" tone="teal" dot />}
+      />
 
       {/* 6 Summary Cards */}
       <section aria-label="Key metrics">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {ADMIN_DASHBOARD_STATS.map((stat) => {
-            const Icon = STAT_ICONS[stat.iconKey];
-            return (
-              <div
-                key={stat.id}
-                className="flex items-start justify-between rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs"
-              >
-                <div>
-                  <p className="text-sm font-medium text-slate-500">
-                    {stat.label}
-                  </p>
-                  <p className="mt-2 text-2xl font-semibold tracking-tight text-[#0F172A]">
-                    {stat.value}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-400">{stat.detail}</p>
-                </div>
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-[#0D9488]">
-                  <Icon className="h-5 w-5" />
-                </div>
-              </div>
-            );
-          })}
+          {ADMIN_DASHBOARD_STATS.map((stat) => (
+            <StatCard
+              key={stat.id}
+              label={stat.label}
+              value={stat.value}
+              detail={stat.detail}
+              icon={STAT_ICONS[stat.iconKey]}
+              tone={STAT_TONES[stat.iconKey]}
+            />
+          ))}
         </div>
       </section>
 
       {/* Upcoming Lessons + Important Alerts */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {/* Upcoming Lessons */}
-        <section className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs lg:col-span-2">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
-            <div>
-              <h3 className="text-base font-semibold text-[#0F172A]">
-                Upcoming Lessons
-              </h3>
-              <p className="text-xs text-slate-500">
-                Scheduled driving sessions for today
-              </p>
-            </div>
-            <Clock className="h-4 w-4 text-slate-400" />
-          </div>
-
-          <div className="mt-3 divide-y divide-slate-100">
+        <ContentCard
+          title="Upcoming Lessons"
+          subtitle="Scheduled driving sessions for today"
+          icon={Clock}
+          className="lg:col-span-2"
+        >
+          <div className="divide-y divide-slate-100">
             {ADMIN_UPCOMING_LESSONS.map((lesson) => (
               <div
                 key={lesson.id}
-                className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex items-start gap-3">
-                  <span className="mt-0.5 rounded-md bg-slate-100 px-2 py-1 text-xs font-semibold text-[#0F172A]">
+                  <span className="mt-0.5 shrink-0 rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-[#0F172A] tabular-nums">
                     {lesson.time}
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-sm font-medium text-[#0F172A]">
                       {lesson.learnerName}{' '}
                       <span className="font-normal text-slate-400">with</span>{' '}
@@ -135,32 +120,20 @@ export default function AdminDashboardView() {
                   </div>
                 </div>
 
-                <span
-                  className={`inline-flex w-fit items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${
-                    lesson.status === 'Confirmed'
-                      ? 'border-teal-200 bg-teal-50 text-[#0D9488]'
-                      : 'border-amber-200 bg-amber-50 text-amber-700'
-                  }`}
-                >
-                  {lesson.status}
-                </span>
+                <StatusBadge
+                  label={lesson.status}
+                  tone={lesson.status === 'Confirmed' ? 'teal' : 'amber'}
+                />
               </div>
             ))}
           </div>
-        </section>
+        </ContentCard>
 
-        {/* Important Alerts */}
-        <section className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
-          <div className="border-b border-slate-100 pb-3.5">
-            <h3 className="text-base font-semibold text-[#0F172A]">
-              Important Alerts
-            </h3>
-            <p className="text-xs text-slate-500">
-              Items requiring admin attention
-            </p>
-          </div>
-
-          <div className="mt-4 space-y-3">
+        <ContentCard
+          title="Important Alerts"
+          subtitle="Items requiring admin attention"
+        >
+          <div className="space-y-3">
             {ADMIN_ALERTS.map((alert) => {
               const style = ALERT_STYLES[alert.severity];
               const AlertIcon = style.Icon;
@@ -172,7 +145,7 @@ export default function AdminDashboardView() {
                   <AlertIcon
                     className={`mt-0.5 h-4 w-4 shrink-0 ${style.iconColor}`}
                   />
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-sm font-medium text-[#0F172A]">
                       {alert.title}
                     </p>
@@ -184,27 +157,21 @@ export default function AdminDashboardView() {
               );
             })}
           </div>
-        </section>
+        </ContentCard>
       </div>
 
       {/* Recent Activity */}
-      <section className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
-        <div className="border-b border-slate-100 pb-3.5">
-          <h3 className="text-base font-semibold text-[#0F172A]">
-            Recent Activity
-          </h3>
-          <p className="text-xs text-slate-500">
-            Latest updates across learners, bookings, payments, and vehicles
-          </p>
-        </div>
-
-        <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
+      <ContentCard
+        title="Recent Activity"
+        subtitle="Latest updates across learners, bookings, payments, and vehicles"
+      >
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {ADMIN_RECENT_ACTIVITY.map((item) => (
             <div
               key={item.id}
               className="flex items-start justify-between gap-4 rounded-lg border border-slate-100 bg-[#F8FAFC] p-3.5"
             >
-              <div>
+              <div className="min-w-0">
                 <p className="text-sm font-medium text-[#0F172A]">
                   {item.title}
                 </p>
@@ -218,7 +185,7 @@ export default function AdminDashboardView() {
             </div>
           ))}
         </div>
-      </section>
+      </ContentCard>
     </div>
   );
 }

@@ -6,7 +6,10 @@ import {
   ClipboardList,
   Users,
 } from 'lucide-react';
+import ContentCard from '../common/ContentCard';
 import EmptyState from '../common/EmptyState';
+import PageHeader from '../common/PageHeader';
+import StatCard from '../common/StatCard';
 import StatusBadge from '../common/StatusBadge';
 import type { BadgeTone } from '../common/StatusBadge';
 import { useAuth } from '../../context/AuthContext';
@@ -70,108 +73,61 @@ export default function InstructorDashboardView() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
-      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-xl font-semibold tracking-tight text-[#0F172A] sm:text-2xl">
-            Welcome back, {user?.name}
-          </h2>
-          <p className="mt-0.5 text-sm text-slate-500">
-            Qualification: {instructor.qualification} · Status:{' '}
-            {instructor.status}
-          </p>
-        </div>
-        <span className="inline-flex w-fit items-center rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-medium text-sky-700">
-          Instructor Workspace
-        </span>
-      </div>
+      <PageHeader
+        title={`Welcome back, ${user?.name}`}
+        description={`Qualification: ${instructor.qualification} · Status: ${instructor.status}`}
+        actions={<StatusBadge label="Instructor Workspace" tone="sky" dot />}
+      />
 
       {/* Summary Cards derived strictly from CSV records */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="flex items-start justify-between rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
-          <div>
-            <p className="text-sm font-medium text-slate-500">
-              Assigned Bookings
-            </p>
-            <p className="mt-2 text-2xl font-semibold text-[#0F172A]">
-              {bookings.length}
-            </p>
-          </div>
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-[#0D9488]">
-            <CalendarDays className="h-5 w-5" />
-          </div>
-        </div>
-
-        <div className="flex items-start justify-between rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
-          <div>
-            <p className="text-sm font-medium text-slate-500">
-              Upcoming Bookings
-            </p>
-            <p className="mt-2 text-2xl font-semibold text-[#0F172A]">
-              {upcomingBookings.length}
-            </p>
-          </div>
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-[#0D9488]">
-            <CalendarClock className="h-5 w-5" />
-          </div>
-        </div>
-
-        <div className="flex items-start justify-between rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
-          <div>
-            <p className="text-sm font-medium text-slate-500">
-              Completed Bookings
-            </p>
-            <p className="mt-2 text-2xl font-semibold text-[#0F172A]">
-              {completedBookings.length}
-            </p>
-          </div>
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
-            <CalendarCheck2 className="h-5 w-5" />
-          </div>
-        </div>
-
-        <div className="flex items-start justify-between rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
-          <div>
-            <p className="text-sm font-medium text-slate-500">
-              Assigned Learners
-            </p>
-            <p className="mt-2 text-2xl font-semibold text-[#0F172A]">
-              {learners.length}
-            </p>
-          </div>
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-[#0F172A]">
-            <Users className="h-5 w-5" />
-          </div>
-        </div>
+        <StatCard
+          label="Assigned Bookings"
+          value={bookings.length}
+          icon={CalendarDays}
+          tone="teal"
+        />
+        <StatCard
+          label="Upcoming Bookings"
+          value={upcomingBookings.length}
+          icon={CalendarClock}
+          tone="teal"
+        />
+        <StatCard
+          label="Completed Bookings"
+          value={completedBookings.length}
+          icon={CalendarCheck2}
+          tone="emerald"
+        />
+        <StatCard
+          label="Assigned Learners"
+          value={learners.length}
+          icon={Users}
+          tone="navy"
+        />
       </div>
 
       {/* Upcoming Schedule + Recent Lesson Records */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <section className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs lg:col-span-2">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
-            <div>
-              <h3 className="text-base font-semibold text-[#0F172A]">
-                Upcoming Lesson Schedule
-              </h3>
-              <p className="text-xs text-slate-500">
-                Scheduled bookings assigned to you
-              </p>
-            </div>
-            <CalendarClock className="h-4 w-4 text-slate-400" />
-          </div>
-
+        <ContentCard
+          title="Upcoming Lesson Schedule"
+          subtitle="Scheduled bookings assigned to you"
+          icon={CalendarClock}
+          className="lg:col-span-2"
+        >
           {upcomingBookings.length === 0 ? (
             <EmptyState
               title="No upcoming bookings"
               description="You have no scheduled sessions at the moment."
             />
           ) : (
-            <div className="mt-3 divide-y divide-slate-100">
+            <div className="divide-y divide-slate-100">
               {upcomingBookings.slice(0, 6).map((item) => (
                 <div
                   key={item.booking.id}
-                  className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
                 >
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-sm font-medium text-[#0F172A]">
                       {item.learnerUser?.name || 'Unknown Learner'}
                     </p>
@@ -190,25 +146,17 @@ export default function InstructorDashboardView() {
               ))}
             </div>
           )}
-        </section>
+        </ContentCard>
 
-        <section className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
-            <div>
-              <h3 className="text-base font-semibold text-[#0F172A]">
-                Recent Lesson Records
-              </h3>
-              <p className="text-xs text-slate-500">
-                Latest logged session evaluations
-              </p>
-            </div>
-            <ClipboardList className="h-4 w-4 text-slate-400" />
-          </div>
-
+        <ContentCard
+          title="Recent Lesson Records"
+          subtitle="Latest logged session evaluations"
+          icon={ClipboardList}
+        >
           {lessonRecords.length === 0 ? (
             <EmptyState title="No lesson records yet" />
           ) : (
-            <div className="mt-3 space-y-3">
+            <div className="space-y-3">
               {lessonRecords.slice(0, 4).map((rec) => {
                 const linked = bookingMap.get(rec.booking_id);
                 return (
@@ -235,7 +183,7 @@ export default function InstructorDashboardView() {
               })}
             </div>
           )}
-        </section>
+        </ContentCard>
       </div>
     </div>
   );

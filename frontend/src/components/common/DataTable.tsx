@@ -27,13 +27,13 @@ export default function DataTable<T>({
   return (
     <div className="overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-xs">
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-slate-200/80 bg-[#F8FAFC] text-xs font-medium uppercase tracking-wider text-slate-500">
+        <table className="w-full border-collapse text-left text-sm">
+          <thead className="border-b border-slate-200/80 bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-wider text-slate-500">
             <tr>
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  className={`px-5 py-3.5 ${col.headerClassName || ''}`}
+                  className={`whitespace-nowrap px-5 py-3.5 ${col.headerClassName || ''}`}
                 >
                   {col.header}
                 </th>
@@ -54,12 +54,12 @@ export default function DataTable<T>({
               data.map((row) => (
                 <tr
                   key={keyExtractor(row)}
-                  className="hover:bg-slate-50/70 transition-colors"
+                  className="hover:bg-slate-50/80 transition-colors"
                 >
                   {columns.map((col) => (
                     <td
                       key={col.key}
-                      className={`px-5 py-3.5 ${col.cellClassName || ''}`}
+                      className={`px-5 py-3.5 align-middle ${col.cellClassName || ''}`}
                     >
                       {col.render(row)}
                     </td>

@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   Pencil,
   Plus,
+  Shield,
   ShieldCheck,
   Sliders,
   UserCheck,
@@ -11,10 +12,13 @@ import {
   UserX,
   Users,
 } from 'lucide-react';
+import ContentCard from '../components/common/ContentCard';
 import DataTable from '../components/common/DataTable';
 import type { TableColumn } from '../components/common/DataTable';
 import PageHeader from '../components/common/PageHeader';
+import RoleBadge from '../components/common/RoleBadge';
 import SearchFilterBar from '../components/common/SearchFilterBar';
+import StatCard from '../components/common/StatCard';
 import StatusBadge from '../components/common/StatusBadge';
 import SelfProfileSettings from '../components/settings/SelfProfileSettings';
 import UserFormModal from '../components/settings/UserFormModal';
@@ -195,6 +199,8 @@ export default function Settings() {
   };
 
   const activeCount = users.filter((u) => u.status === 'active').length;
+  const inactiveCount = users.length - activeCount;
+  const roleCount = Object.keys(ROLE_META).length;
 
   const userColumns: TableColumn<ManagedUser>[] = [
     {
@@ -220,16 +226,7 @@ export default function Settings() {
     {
       key: 'role',
       header: 'Role',
-      render: (item) => {
-        const roleInfo = ROLE_META[item.role];
-        return (
-          <span
-            className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium ${roleInfo.badgeClass}`}
-          >
-            {roleInfo.label}
-          </span>
-        );
-      },
+      render: (item) => <RoleBadge role={item.role} />,
     },
     {
       key: 'status',
@@ -365,10 +362,41 @@ export default function Settings() {
       </div>
 
       {activeTab === 'users' && (
-        <div className="space-y-4">
+        <div className="space-y-5">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <StatCard
+              label="Total Users"
+              value={users.length}
+              detail="All registered accounts"
+              icon={Users}
+              tone="navy"
+            />
+            <StatCard
+              label="Active Users"
+              value={activeCount}
+              detail="Enabled for sign-in"
+              icon={UserCheck}
+              tone="emerald"
+            />
+            <StatCard
+              label="Inactive Users"
+              value={inactiveCount}
+              detail="Deactivated accounts"
+              icon={UserX}
+              tone="amber"
+            />
+            <StatCard
+              label="Configured Roles"
+              value={roleCount}
+              detail="Admin, Staff, Instructor, Learner"
+              icon={Shield}
+              tone="teal"
+            />
+          </div>
+
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
             <span>
-              Showing {filteredUsers.length} of {users.length} accounts ({activeCount} active)
+              Showing {filteredUsers.length} of {users.length} accounts
             </span>
             <span className="inline-flex items-center gap-1.5 text-slate-500">
               <ShieldCheck className="h-3.5 w-3.5 text-[#0D9488]" />
@@ -423,20 +451,13 @@ export default function Settings() {
       )}
 
       {activeTab === 'profile' && (
-        <div className="max-w-2xl rounded-xl border border-slate-200/90 bg-white p-6 shadow-xs">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-            <div>
-              <h3 className="text-base font-semibold text-[#0F172A]">
-                Admin Profile Information
-              </h3>
-              <p className="text-xs text-slate-500">
-                Update your permitted contact details. Role assignment is locked.
-              </p>
-            </div>
-            <StatusBadge label="Admin" tone="teal" />
-          </div>
-
-          <form onSubmit={handleProfileSave} className="mt-5 space-y-4">
+        <ContentCard
+          title="Admin Profile Information"
+          subtitle="Update your permitted contact details. Role assignment is locked."
+          headerAction={<StatusBadge label="Admin" tone="teal" />}
+          className="max-w-2xl"
+        >
+          <form onSubmit={handleProfileSave} className="space-y-4">
             <div>
               <label
                 htmlFor="admin-name"
@@ -516,21 +537,16 @@ export default function Settings() {
               </button>
             </div>
           </form>
-        </div>
+        </ContentCard>
       )}
 
       {activeTab === 'system' && (
-        <div className="max-w-2xl rounded-xl border border-slate-200/90 bg-white p-6 shadow-xs">
-          <div className="border-b border-slate-100 pb-4">
-            <h3 className="text-base font-semibold text-[#0F172A]">
-              Basic System Settings
-            </h3>
-            <p className="text-xs text-slate-500">
-              General driving school configuration (mock frontend state).
-            </p>
-          </div>
-
-          <form onSubmit={handleSystemSave} className="mt-5 space-y-4">
+        <ContentCard
+          title="Basic System Settings"
+          subtitle="General driving school configuration (mock frontend state)."
+          className="max-w-2xl"
+        >
+          <form onSubmit={handleSystemSave} className="space-y-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label
@@ -654,7 +670,7 @@ export default function Settings() {
               </button>
             </div>
           </form>
-        </div>
+        </ContentCard>
       )}
 
       <UserFormModal

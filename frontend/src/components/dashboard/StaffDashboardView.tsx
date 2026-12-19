@@ -8,6 +8,11 @@ import {
   Users,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import ContentCard from '../common/ContentCard';
+import PageHeader from '../common/PageHeader';
+import StatCard from '../common/StatCard';
+import type { StatTone } from '../common/StatCard';
+import StatusBadge from '../common/StatusBadge';
 import {
   ADMIN_UPCOMING_LESSONS,
   STAFF_ATTENTION_LEARNERS,
@@ -27,79 +32,61 @@ const STAT_ICONS: Record<DashboardStat['iconKey'], LucideIcon> = {
   licences: BadgeCheck,
 };
 
+const STAT_TONES: Record<DashboardStat['iconKey'], StatTone> = {
+  learners: 'teal',
+  instructors: 'navy',
+  bookings: 'teal',
+  payments: 'amber',
+  vehicles: 'emerald',
+  licences: 'navy',
+};
+
 export default function StaffDashboardView() {
   const { user } = useAuth();
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
-      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-xl font-semibold tracking-tight text-[#0F172A] sm:text-2xl">
-            Welcome back, {user?.name}
-          </h2>
-          <p className="mt-0.5 text-sm text-slate-500">
-            Front-desk overview of active learners, bookings, payments, and learner follow-ups.
-          </p>
-        </div>
-        <span className="inline-flex w-fit items-center rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600">
-          Staff Operations View
-        </span>
-      </div>
+      <PageHeader
+        title={`Welcome back, ${user?.name}`}
+        description="Front-desk overview of active learners, bookings, payments, and learner follow-ups."
+        actions={<StatusBadge label="Staff Operations" tone="slate" dot />}
+      />
 
       {/* Summary Cards */}
       <section aria-label="Staff operational summary">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {STAFF_DASHBOARD_STATS.map((stat) => {
-            const Icon = STAT_ICONS[stat.iconKey];
-            return (
-              <div
-                key={stat.id}
-                className="flex items-start justify-between rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs"
-              >
-                <div>
-                  <p className="text-sm font-medium text-slate-500">
-                    {stat.label}
-                  </p>
-                  <p className="mt-2 text-2xl font-semibold tracking-tight text-[#0F172A]">
-                    {stat.value}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-400">{stat.detail}</p>
-                </div>
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-[#0D9488]">
-                  <Icon className="h-5 w-5" />
-                </div>
-              </div>
-            );
-          })}
+          {STAFF_DASHBOARD_STATS.map((stat) => (
+            <StatCard
+              key={stat.id}
+              label={stat.label}
+              value={stat.value}
+              detail={stat.detail}
+              icon={STAT_ICONS[stat.iconKey]}
+              tone={STAT_TONES[stat.iconKey]}
+            />
+          ))}
         </div>
       </section>
 
       {/* Upcoming Lessons + Learners Requiring Attention */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <section className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs lg:col-span-2">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
-            <div>
-              <h3 className="text-base font-semibold text-[#0F172A]">
-                Upcoming Lessons
-              </h3>
-              <p className="text-xs text-slate-500">
-                Today&apos;s scheduled driving lessons
-              </p>
-            </div>
-            <Clock className="h-4 w-4 text-slate-400" />
-          </div>
-
-          <div className="mt-3 divide-y divide-slate-100">
+        <ContentCard
+          title="Upcoming Lessons"
+          subtitle="Today's scheduled driving lessons"
+          icon={Clock}
+          className="lg:col-span-2"
+        >
+          <div className="divide-y divide-slate-100">
             {ADMIN_UPCOMING_LESSONS.map((lesson) => (
               <div
                 key={lesson.id}
-                className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex items-start gap-3">
-                  <span className="mt-0.5 rounded-md bg-slate-100 px-2 py-1 text-xs font-semibold text-[#0F172A]">
+                  <span className="mt-0.5 shrink-0 rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-[#0F172A] tabular-nums">
                     {lesson.time}
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-sm font-medium text-[#0F172A]">
                       {lesson.learnerName}{' '}
                       <span className="font-normal text-slate-400">with</span>{' '}
@@ -111,32 +98,20 @@ export default function StaffDashboardView() {
                   </div>
                 </div>
 
-                <span
-                  className={`inline-flex w-fit items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${
-                    lesson.status === 'Confirmed'
-                      ? 'border-teal-200 bg-teal-50 text-[#0D9488]'
-                      : 'border-amber-200 bg-amber-50 text-amber-700'
-                  }`}
-                >
-                  {lesson.status}
-                </span>
+                <StatusBadge
+                  label={lesson.status}
+                  tone={lesson.status === 'Confirmed' ? 'teal' : 'amber'}
+                />
               </div>
             ))}
           </div>
-        </section>
+        </ContentCard>
 
-        {/* Learners Requiring Attention */}
-        <section className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
-          <div className="border-b border-slate-100 pb-3.5">
-            <h3 className="text-base font-semibold text-[#0F172A]">
-              Learners Requiring Attention
-            </h3>
-            <p className="text-xs text-slate-500">
-              Pending payments, documents, or follow-ups
-            </p>
-          </div>
-
-          <div className="mt-4 space-y-3">
+        <ContentCard
+          title="Learners Requiring Attention"
+          subtitle="Pending payments, documents, or follow-ups"
+        >
+          <div className="space-y-3">
             {STAFF_ATTENTION_LEARNERS.map((item) => (
               <div
                 key={item.id}
@@ -146,36 +121,29 @@ export default function StaffDashboardView() {
                   <p className="text-sm font-medium text-[#0F172A]">
                     {item.name}
                   </p>
-                  <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700">
-                    {item.tag}
-                  </span>
+                  <StatusBadge label={item.tag} tone="amber" />
                 </div>
                 <p className="mt-1 text-xs text-slate-500">{item.issue}</p>
               </div>
             ))}
           </div>
-        </section>
+        </ContentCard>
       </div>
 
       {/* Recent Office Activities + Notifications */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <section className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs lg:col-span-2">
-          <div className="border-b border-slate-100 pb-3.5">
-            <h3 className="text-base font-semibold text-[#0F172A]">
-              Recent Office Activities
-            </h3>
-            <p className="text-xs text-slate-500">
-              Front-desk updates across learners, bookings, and payments
-            </p>
-          </div>
-
-          <div className="mt-3 space-y-2.5">
+        <ContentCard
+          title="Recent Office Activities"
+          subtitle="Front-desk updates across learners, bookings, and payments"
+          className="lg:col-span-2"
+        >
+          <div className="space-y-2.5">
             {STAFF_OFFICE_ACTIVITIES.map((act) => (
               <div
                 key={act.id}
                 className="flex items-start justify-between gap-4 rounded-lg border border-slate-100 bg-[#F8FAFC] p-3.5"
               >
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-medium text-[#0F172A]">
                     {act.title}
                   </p>
@@ -189,17 +157,13 @@ export default function StaffDashboardView() {
               </div>
             ))}
           </div>
-        </section>
+        </ContentCard>
 
-        <section className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
-          <div className="border-b border-slate-100 pb-3.5">
-            <h3 className="text-base font-semibold text-[#0F172A]">
-              Operational Notifications
-            </h3>
-            <p className="text-xs text-slate-500">Reminders for today</p>
-          </div>
-
-          <div className="mt-4 space-y-3">
+        <ContentCard
+          title="Operational Notifications"
+          subtitle="Reminders for today"
+        >
+          <div className="space-y-3">
             {STAFF_NOTIFICATIONS.map((note) => (
               <div
                 key={note.id}
@@ -214,7 +178,7 @@ export default function StaffDashboardView() {
                 ) : (
                   <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]" />
                 )}
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-medium text-[#0F172A]">
                     {note.title}
                   </p>
@@ -225,7 +189,7 @@ export default function StaffDashboardView() {
               </div>
             ))}
           </div>
-        </section>
+        </ContentCard>
       </div>
     </div>
   );

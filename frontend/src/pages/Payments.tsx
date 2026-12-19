@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
-import { Plus, RotateCcw } from 'lucide-react';
+import { CreditCard, DollarSign, Plus, Receipt, RotateCcw } from 'lucide-react';
 import DataTable from '../components/common/DataTable';
 import type { TableColumn } from '../components/common/DataTable';
 import Modal from '../components/common/Modal';
 import PageHeader from '../components/common/PageHeader';
 import SearchFilterBar from '../components/common/SearchFilterBar';
+import StatCard from '../components/common/StatCard';
 import StatusBadge from '../components/common/StatusBadge';
 import type { BadgeTone } from '../components/common/StatusBadge';
 import { hasPermission } from '../config/permissions';
@@ -268,7 +269,7 @@ export default function Payments() {
     <div className="mx-auto max-w-7xl space-y-6">
       <PageHeader
         title="Payments"
-        description={`Track learner payments, partial installments, and refunds. Collected: $${totals.collected.toLocaleString()} · Outstanding: $${totals.outstanding.toLocaleString()}`}
+        description="Track learner payments, partial installments, and refund requests."
         actions={
           <button
             type="button"
@@ -280,6 +281,27 @@ export default function Payments() {
           </button>
         }
       />
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <StatCard
+          label="Total Collected"
+          value={`$${totals.collected.toLocaleString()}`}
+          icon={DollarSign}
+          tone="emerald"
+        />
+        <StatCard
+          label="Outstanding Balance"
+          value={`$${totals.outstanding.toLocaleString()}`}
+          icon={CreditCard}
+          tone="amber"
+        />
+        <StatCard
+          label="Transactions"
+          value={payments.length}
+          icon={Receipt}
+          tone="navy"
+        />
+      </div>
 
       <SearchFilterBar
         searchValue={search}

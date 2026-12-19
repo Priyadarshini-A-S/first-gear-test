@@ -6,11 +6,15 @@ import {
   CheckCircle2,
   CreditCard,
 } from 'lucide-react';
+import ContentCard from '../common/ContentCard';
 import EmptyState from '../common/EmptyState';
+import PageHeader from '../common/PageHeader';
+import StatCard from '../common/StatCard';
 import StatusBadge from '../common/StatusBadge';
 import type { BadgeTone } from '../common/StatusBadge';
 import { useAuth } from '../../context/AuthContext';
 import {
+  formatIsoDate,
   getBookingsForLearner,
   getEnrollmentsForLearner,
   getLearnerByUserId,
@@ -64,8 +68,10 @@ export default function LearnerDashboardView() {
     );
   }
 
-  const activeEnrollment =
-    enrollments.find((e) => e.enrollment.status === 'ACTIVE') || enrollments[0];
+  const activeEnrollments = enrollments.filter(
+    (e) => e.enrollment.status === 'ACTIVE'
+  );
+  const primaryEnrollment = activeEnrollments[0] || enrollments[0];
   const upcomingBookings = bookings.filter(
     (b) => b.booking.status === 'SCHEDULED'
   );
@@ -76,131 +82,69 @@ export default function LearnerDashboardView() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
-      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-xl font-semibold tracking-tight text-[#0F172A] sm:text-2xl">
-            Welcome back, {user?.name}
-          </h2>
-          <p className="mt-0.5 text-sm text-slate-500">
-            {activeEnrollment?.course
-              ? `Enrolled in ${activeEnrollment.course.name} (${activeEnrollment.enrollment.status})`
-              : 'Your driving course and lesson overview.'}
-          </p>
-        </div>
-        <span className="inline-flex w-fit items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
-          Learner Portal
-        </span>
-      </div>
+      <PageHeader
+        title={`Welcome back, ${user?.name}`}
+        description={
+          primaryEnrollment?.course
+            ? `Enrolled in ${primaryEnrollment.course.name} (${primaryEnrollment.enrollment.status})`
+            : 'Your driving course and lesson overview.'
+        }
+        actions={<StatusBadge label="Learner Portal" tone="emerald" dot />}
+      />
 
-      {/* Summary Cards */}
+      {/* 4 Summary Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="flex items-start justify-between rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
-          <div>
-            <p className="text-sm font-medium text-slate-500">
-              Completed Lessons
-            </p>
-            <p className="mt-2 text-2xl font-semibold text-[#0F172A]">
-              {activeEnrollment
-                ? `${activeEnrollment.enrollment.completed_lessons} / ${activeEnrollment.enrollment.total_lessons}`
-                : '0 / 0'}
-            </p>
-            <p className="mt-1 text-xs text-slate-400">
-              {activeEnrollment
-                ? `${activeEnrollment.remainingLessons} remaining`
-                : 'No active enrollment'}
-            </p>
-          </div>
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-[#0D9488]">
-            <BookOpen className="h-5 w-5" />
-          </div>
-        </div>
-
-        <div className="flex items-start justify-between rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
-          <div>
-            <p className="text-sm font-medium text-slate-500">
-              Upcoming Bookings
-            </p>
-            <p className="mt-2 text-2xl font-semibold text-[#0F172A]">
-              {upcomingBookings.length}
-            </p>
-            <p className="mt-1 text-xs text-slate-400">
-              {bookings.length} total bookings
-            </p>
-          </div>
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-[#0D9488]">
-            <CalendarClock className="h-5 w-5" />
-          </div>
-        </div>
-
-        <div className="flex items-start justify-between rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
-          <div>
-            <p className="text-sm font-medium text-slate-500">
-              Payments Recorded
-            </p>
-            <p className="mt-2 text-2xl font-semibold text-[#0F172A]">
-              ₹{totalPaid.toLocaleString()}
-            </p>
-            <p className="mt-1 text-xs text-slate-400">
-              From {payments.length} payment record(s)
-            </p>
-          </div>
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
-            <CreditCard className="h-5 w-5" />
-          </div>
-        </div>
-
-        <div className="flex items-start justify-between rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
-          <div>
-            <p className="text-sm font-medium text-slate-500">
-              Licence Test Result
-            </p>
-            <div className="mt-2">
-              {latestLicence ? (
-                <StatusBadge
-                  label={latestLicence.test_result}
-                  tone={TEST_TONE[latestLicence.test_result]}
-                />
-              ) : (
-                <span className="text-sm font-medium text-slate-500">
-                  No record
-                </span>
-              )}
-            </div>
-            <p className="mt-1.5 text-xs text-slate-400">
-              {latestLicence
-                ? `${latestLicence.licence_number} · Test: ${latestLicence.test_date}`
-                : 'No licence linked'}
-            </p>
-          </div>
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-[#0F172A]">
-            <BadgeCheck className="h-5 w-5" />
-          </div>
-        </div>
+        <StatCard
+          label="Active Enrollments"
+          value={activeEnrollments.length}
+          detail={`${enrollments.length} total enrollment(s)`}
+          icon={BookOpen}
+          tone="navy"
+        />
+        <StatCard
+          label="Completed Lessons"
+          value={
+            primaryEnrollment
+              ? `${primaryEnrollment.enrollment.completed_lessons} / ${primaryEnrollment.enrollment.total_lessons}`
+              : '0 / 0'
+          }
+          detail={primaryEnrollment?.course?.name || 'No active course'}
+          icon={CheckCircle2}
+          tone="emerald"
+        />
+        <StatCard
+          label="Remaining Lessons"
+          value={primaryEnrollment ? primaryEnrollment.remainingLessons : 0}
+          detail="Calculated from enrollment counts"
+          icon={BookOpen}
+          tone="teal"
+        />
+        <StatCard
+          label="Upcoming Bookings"
+          value={upcomingBookings.length}
+          detail={`${bookings.length} total booking(s)`}
+          icon={CalendarClock}
+          tone="teal"
+        />
       </div>
 
       {/* Upcoming Bookings + Recent Lesson Records */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <section className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
-            <div>
-              <h3 className="text-base font-semibold text-[#0F172A]">
-                Upcoming Bookings
-              </h3>
-              <p className="text-xs text-slate-500">Your scheduled lessons</p>
-            </div>
-            <CalendarClock className="h-4 w-4 text-slate-400" />
-          </div>
-
+        <ContentCard
+          title="Upcoming Bookings"
+          subtitle="Your scheduled lessons"
+          icon={CalendarClock}
+        >
           {upcomingBookings.length === 0 ? (
             <EmptyState
               title="No upcoming bookings"
               description="You have no scheduled bookings right now."
             />
           ) : (
-            <div className="mt-3 divide-y divide-slate-100">
+            <div className="divide-y divide-slate-100">
               {upcomingBookings.map((item) => (
-                <div key={item.booking.id} className="py-3">
-                  <div className="flex items-center justify-between">
+                <div key={item.booking.id} className="py-3 first:pt-0 last:pb-0">
+                  <div className="flex items-center justify-between gap-2">
                     <p className="text-sm font-medium text-[#0F172A]">
                       {item.date} · {item.startTime} – {item.endTime}
                     </p>
@@ -216,25 +160,17 @@ export default function LearnerDashboardView() {
               ))}
             </div>
           )}
-        </section>
+        </ContentCard>
 
-        <section className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
-            <div>
-              <h3 className="text-base font-semibold text-[#0F172A]">
-                Recent Lesson Records
-              </h3>
-              <p className="text-xs text-slate-500">
-                Latest topics and instructor remarks
-              </p>
-            </div>
-            <CheckCircle2 className="h-4 w-4 text-slate-400" />
-          </div>
-
+        <ContentCard
+          title="Recent Lesson Records"
+          subtitle="Latest topics and instructor remarks"
+          icon={CheckCircle2}
+        >
           {lessonRecords.length === 0 ? (
             <EmptyState title="No lesson records yet" />
           ) : (
-            <div className="mt-3 space-y-3">
+            <div className="space-y-3">
               {lessonRecords.slice(0, 3).map((item) => (
                 <div
                   key={item.record.id}
@@ -258,7 +194,95 @@ export default function LearnerDashboardView() {
               ))}
             </div>
           )}
-        </section>
+        </ContentCard>
+      </div>
+
+      {/* Payment Overview + Licence Information */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <ContentCard
+          title="Payment Overview"
+          subtitle="Derived from your available payment records"
+          icon={CreditCard}
+        >
+          {payments.length === 0 ? (
+            <EmptyState title="No payment records" />
+          ) : (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between rounded-lg bg-[#F8FAFC] p-3.5">
+                <span className="text-xs font-medium text-slate-500">
+                  Total Successful Payments
+                </span>
+                <span className="text-lg font-semibold text-[#0F172A] tabular-nums">
+                  ₹{totalPaid.toLocaleString()}
+                </span>
+              </div>
+              <div className="divide-y divide-slate-100">
+                {payments.slice(0, 3).map((item) => (
+                  <div
+                    key={item.payment.id}
+                    className="flex items-center justify-between py-2.5 text-xs"
+                  >
+                    <div>
+                      <p className="font-medium text-[#0F172A]">
+                        ₹{item.payment.amount.toLocaleString()} ·{' '}
+                        {item.payment.method}
+                      </p>
+                      <p className="text-slate-400">
+                        {formatIsoDate(item.payment.payment_date)}
+                      </p>
+                    </div>
+                    <StatusBadge
+                      label={item.payment.status}
+                      tone={
+                        item.payment.status === 'SUCCESS' ? 'emerald' : 'rose'
+                      }
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </ContentCard>
+
+        <ContentCard
+          title="Licence Information"
+          subtitle="Latest licence record linked to your profile"
+          icon={BadgeCheck}
+        >
+          {!latestLicence ? (
+            <EmptyState title="No licence record linked" />
+          ) : (
+            <div className="grid grid-cols-2 gap-4 rounded-lg bg-[#F8FAFC] p-4 text-sm">
+              <div>
+                <p className="text-xs text-slate-400">Licence Number</p>
+                <p className="mt-0.5 font-semibold text-[#0F172A]">
+                  {latestLicence.licence_number}
+                </p>
+              </div>
+              <div>
+                <p className="text-xs text-slate-400">Test Result</p>
+                <div className="mt-1">
+                  <StatusBadge
+                    label={latestLicence.test_result}
+                    tone={TEST_TONE[latestLicence.test_result]}
+                  />
+                </div>
+              </div>
+              <div>
+                <p className="text-xs text-slate-400">Test Date</p>
+                <p className="mt-0.5 font-medium text-[#0F172A]">
+                  {latestLicence.test_date || '—'}
+                </p>
+              </div>
+              <div>
+                <p className="text-xs text-slate-400">Expiry Date</p>
+                <p className="mt-0.5 font-medium text-[#0F172A]">
+                  {latestLicence.expiry_date || '—'}
+                </p>
+              </div>
+            </div>
+          )}
+        </ContentCard>
       </div>
     </div>
   );

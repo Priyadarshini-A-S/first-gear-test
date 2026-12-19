@@ -1,8 +1,8 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, LogOut, X } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo';
+import RoleBadge from '../common/RoleBadge';
 import { getNavigationForRole } from '../../config/navigation';
-import { ROLE_META } from '../../config/roles';
 import { useAuth } from '../../context/AuthContext';
 
 interface SidebarProps {
@@ -31,10 +31,6 @@ export default function Sidebar({
   const navigate = useNavigate();
 
   const navItems = getNavigationForRole(user?.role);
-  const roleInfo = (user && ROLE_META[user.role]) || {
-    label: user?.role || 'User',
-    badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
-  };
 
   const handleLogout = () => {
     logout();
@@ -109,7 +105,7 @@ export default function Sidebar({
                     collapsed ? 'justify-center px-2' : ''
                   } ${
                     isActive
-                      ? 'bg-teal-50/90 text-[#0D9488]'
+                      ? 'bg-teal-50/90 text-[#0D9488] ring-1 ring-teal-200/60'
                       : 'text-slate-600 hover:bg-slate-100/80 hover:text-[#0F172A]'
                   }`
                 }
@@ -146,11 +142,11 @@ export default function Sidebar({
                 <p className="truncate text-sm font-medium text-[#0F172A]">
                   {user?.name}
                 </p>
-                <span
-                  className={`mt-0.5 inline-block rounded-full border px-2 py-0.5 text-[11px] font-medium ${roleInfo.badgeClass}`}
-                >
-                  {roleInfo.label}
-                </span>
+                {user?.role && (
+                  <div className="mt-0.5">
+                    <RoleBadge role={user.role} />
+                  </div>
+                )}
               </div>
             )}
           </div>
